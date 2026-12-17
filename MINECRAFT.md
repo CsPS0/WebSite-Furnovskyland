@@ -21,6 +21,8 @@ The changes were made and tested in Horizon (a Minecraft 26.3 client). Test on a
 - Two dugouts with benches and a painted technical area.
 - Both round dressing rooms furnished: benches, lockers, tactics board, physio bed, showers.
 - Floodlights hung from the roof on all four sides, plus hidden light over the pitch.
+- Hidden light blocks over every stand tier, walkway and the concourse (about 5,600), so the whole bowl is lit at night, with or without shaders.
+- Hidden light blocks over every stand tier, walkway and the concourse (about 5,600), so the whole bowl is lit at night, with or without shaders.
 - Big screen under the south roof (x 1338–1368, y 80–108, z -94):
   - lamp digits for the score and the match minute;
   - a live mini-map of the pitch with one dot per player and the ball.
@@ -113,7 +115,7 @@ Every undo only reverts blocks that are still exactly as they were placed, so it
 
 | What | Command |
 |---|---|
-| Whole stadium redesign | `/function st:undo_all` (single phases: `/function st:undo_p1_surrounds` … `st:undo_p9_entrances`) |
+| Whole stadium redesign | `/function st:undo_all` (single phases: `/function st:undo_p1_surrounds` … `st:undo_p9_entrances`, `st:undo_p10_lighting`) |
 | Stadium control room | `/function fb:room_undo` |
 | Football match pack | `/function fb:uninstall`, then disable `football.zip` |
 | Spawn island | `/function si:undo_0` and `/function si:undo_1` |
