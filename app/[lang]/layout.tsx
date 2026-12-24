@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Merriweather } from "next/font/google";
-import { ViewTransition } from "react";
+import { Suspense, ViewTransition } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { LoginNotice } from "@/components/login-notice";
 import { getDictionary, getLocale, locales } from "@/lib/i18n";
+import { siteUrl } from "@/lib/metadata";
 import "../globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
@@ -16,13 +18,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDictionary();
-  const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
   return {
-    metadataBase: new URL(site),
+    metadataBase: new URL(siteUrl()),
     title: { template: "%s | Furnovskyland", default: "Furnovskyland" },
     description: t.intro.description.replace(/<[^>]+>/g, ""),
     manifest: "/manifest.json",
-    icons: { icon: "/IMG/banner.webp" },
     openGraph: { type: "website", siteName: "Furnovskyland", images: ["/IMG/banner.webp"] },
   };
 }
@@ -33,14 +33,21 @@ export const viewport: Viewport = { themeColor: "#3d0812" };
 const themeScript = `try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+  const t = await getDictionary();
   return (
-    <html lang={await getLocale()} className={`${inter.variable} ${merriweather.variable}`} suppressHydrationWarning>
+    <html lang={await getLocale()} className={`${inter.variable} ${merriweather.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <a href="#main" className="skip-link">
+          {t.nav.skip}
+        </a>
         <Header />
-        <main className="flex-1">
+        <Suspense>
+          <LoginNotice text={t.auth.loginError} />
+        </Suspense>
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
           <ViewTransition>{children}</ViewTransition>
         </main>
         <Footer />

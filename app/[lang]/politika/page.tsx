@@ -19,10 +19,20 @@ export async function generateMetadata() {
 
 async function InteractiveParliamentSection() {
   await connection();
-  const [seats, user] = await Promise.all([listParliamentSeats(), getSessionUser()]);
+  const [seats, user, t, locale] = [await listParliamentSeats(), await getSessionUser(), await getDictionary(), await getLocale()];
   const member = user ? await getMember(user.id).catch(() => null) : null;
   const canManage = canManageParliament(member);
-  return <ParliamentChamber seats={seats} canManage={canManage} />;
+  return (
+    <ParliamentChamber
+      seats={seats}
+      canManage={canManage}
+      lang={locale}
+      t={t.parliament}
+      colors={t.colors}
+      seatForms={t.vote.seats}
+      failed={t.vote.error}
+    />
+  );
 }
 
 export default async function PoliticsPage() {
@@ -71,7 +81,7 @@ export default async function PoliticsPage() {
 
         <article className="space-y-4">
           <div>
-            <p className="eyebrow">III. Federal Parliament · 15 seats, D&apos;Hondt</p>
+            <p className="eyebrow">{dict.parliament.eyebrow}</p>
             <h2 className="mb-2 text-2xl">{extras.parliamentCompositionTitle}</h2>
             <p className="text-sm text-muted">{extras.parliamentCompositionDesc}</p>
           </div>
@@ -85,7 +95,7 @@ export default async function PoliticsPage() {
             {t.current_gov.title}
           </h2>
           <div className="table-wrapper" role="region" aria-labelledby="gov-table-heading" tabIndex={0}>
-            <table className="data-table">
+            <table className="data-table stack-table">
               <thead>
                 <tr>
                   <th>{t.current_gov.table.role}</th>
@@ -97,8 +107,8 @@ export default async function PoliticsPage() {
                 {government.map((row) => (
                   <tr key={row.name}>
                     <td className="font-semibold text-heading">{t.roles[row.role]}</td>
-                    <td>{row.name}</td>
-                    <td>{t.duties[row.duty]}</td>
+                    <td data-label={t.current_gov.table.name}>{row.name}</td>
+                    <td data-label={t.current_gov.table.responsibilities}>{t.duties[row.duty]}</td>
                   </tr>
                 ))}
               </tbody>

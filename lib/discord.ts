@@ -1,5 +1,5 @@
 import "server-only";
-import { DISCORD_ROLES } from "./governance-config";
+import { DISCORD_ROLE_NAMES, DISCORD_ROLES } from "./governance-config";
 
 const API = "https://discord.com/api/v10";
 
@@ -52,10 +52,11 @@ export const canLogin = (m: Member | null) => {
   return allowed.length === 0 || m.roles.some((r) => allowed.includes(r));
 };
 
-async function bot(path: string) {
+async function bot(path: string, signal?: AbortSignal) {
   return fetch(`${API}${path}`, {
     headers: { Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}` },
     cache: "no-store",
+    signal,
   });
 }
 
@@ -85,7 +86,7 @@ export async function getMember(userId: string): Promise<Member | null> {
 }
 
 /** All server roles except @everyone, highest first, for the admin form. */
-export async function getGuildRoles(): Promise<GuildRole[]> {
+export async function getGuildRoles(signal?: AbortSignal): Promise<GuildRole[]> {
   if (devFake) {
     return [
       { id: "admin", name: "Admin" },
@@ -93,13 +94,26 @@ export async function getGuildRoles(): Promise<GuildRole[]> {
       { id: "senator", name: "Senator" },
     ];
   }
-  const res = await bot(`/guilds/${process.env.DISCORD_GUILD_ID}/roles`);
+  const res = await bot(`/guilds/${process.env.DISCORD_GUILD_ID}/roles`, signal);
   if (!res.ok) throw new Error(`Discord roles lookup failed: ${res.status}`);
   const roles = (await res.json()) as (GuildRole & { position: number; managed: boolean })[];
   return roles
     .filter((r) => r.id !== process.env.DISCORD_GUILD_ID && !r.managed)
     .sort((a, b) => b.position - a.position)
     .map(({ id, name }) => ({ id, name }));
+}
+
+// Public vote pages show role names, so Discord is asked rarely, and never waited on for long.
+let roleListCache: { at: number; roles: GuildRole[] } = { at: 0, roles: [] };
+
+/** Names of the given roles, or null if any can't be named, e.g. while Discord is unreachable. */
+export async function roleNames(ids: string[]): Promise<string[] | null> {
+  if (ids.some((id) => !DISCORD_ROLE_NAMES[id]) && Date.now() - roleListCache.at > MEMBER_TTL) {
+    const roles = await getGuildRoles(AbortSignal.timeout(3000)).catch(() => roleListCache.roles);
+    roleListCache = { at: Date.now(), roles };
+  }
+  const names = ids.map((id) => DISCORD_ROLE_NAMES[id] ?? roleListCache.roles.find((r) => r.id === id)?.name);
+  return names.every((name) => name !== undefined) ? names : null;
 }
 
 export function avatarUrl(userId: string, avatar: string | null) {

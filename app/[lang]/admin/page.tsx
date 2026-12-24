@@ -9,7 +9,7 @@ import { RolePrivilegesTable } from "@/components/role-privileges";
 import { getAdmin } from "@/lib/admin";
 import { canManageParliament, isAdmin } from "@/lib/discord";
 import { displayStatus, listAllElections } from "@/lib/elections";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, plural } from "@/lib/i18n";
 import { listParliamentSeats } from "@/lib/parliament";
 import { StatusBadge } from "../szavazas/status";
 
@@ -59,7 +59,7 @@ async function AdminList() {
                     <p className="font-serif text-lg font-bold text-heading">{e.title}</p>
                     <p className="text-sm text-muted">
                       <LocalDate date={e.opensAt} locale={locale} /> → <LocalDate date={e.closesAt} locale={locale} />
-                      {e.seats > 0 ? ` · ${e.seats} Seats (D'Hondt)` : ""}
+                      {e.seats > 0 ? ` · ${plural(locale, t.vote.seats, e.seats)} (D'Hondt)` : ""}
                     </p>
                   </div>
                   <StatusBadge status={displayStatus(e, now)} labels={t.admin.status} />
@@ -71,12 +71,18 @@ async function AdminList() {
       </div>
 
       <div className="border-t border-border pt-12">
-        <p className="eyebrow">Parliament roster</p>
-        <h2 className="section-title">Assign the 15 seats</h2>
-        <p className="section-subtitle">
-          Click a seat in the chart or the list below to set its MP, Discord user ID, party, side or ministerial portfolio.
-        </p>
-        <ParliamentChamber seats={seats} canManage={canManageParliament(admin.member)} />
+        <p className="eyebrow text-center">{t.admin.roster.eyebrow}</p>
+        <h2 className="section-title">{t.admin.roster.title}</h2>
+        <p className="section-subtitle">{t.admin.roster.subtitle}</p>
+        <ParliamentChamber
+          seats={seats}
+          canManage={canManageParliament(admin.member)}
+          lang={locale}
+          t={t.parliament}
+          colors={t.colors}
+          seatForms={t.vote.seats}
+          failed={t.vote.error}
+        />
       </div>
 
       <div className="border-t border-border pt-12">

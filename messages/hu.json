@@ -12,38 +12,39 @@
     "logout": "Kilépés",
     "admin": "Admin",
     "menu": "Menü",
-    "theme": "Sötét mód váltása"
+    "theme": "Sötét mód váltása",
+    "skip": "Ugrás a tartalomra",
+    "main": "Főmenü",
+    "close": "Bezárás",
+    "closeMenu": "Menü bezárása"
   },
   "hero": {
     "welcome": "Furnovskyföld Nemzetszövetségének Birodalma",
     "discover": "Alkotmányos parlamentáris monarchia, alapítva 2018. október 31-én",
-    "learnMore": "Nemzeti névjegy"
+    "learnMore": "Nemzeti névjegy",
+    "coatAlt": "Furnovskyföld császári címere",
+    "joinDiscord": "Csatlakozás a Discordhoz"
   },
   "intro": {
     "title": "Állami Áttekintés",
-    "description": "Furnovskyföld Nemzetszövetségének Birodalma szuverén, demokratikus parlamentáris monarchia, amely a 2026. október 24-én hatályba lépett Alkotmány szerint működik. Államfője Őfelsége I. Furnovsky császár, kormánya a XIII. Szövetségi Kormány, amely a 15 fős egykamarás Országgyűlésnek felel. Több mint 250 polgára négy régióban él (Belső-Furnovskyföld, Portlandia, Nyugat-Advena és Kelet-Advena). Több aktív párt működik, van központi bank, vannak a Furn-Brule (Fß) nemzeti valutában kereskedő vállalatok és független hírügynökségek, valamint egy Java- és Bedrock-kiadásról is elérhető Minecraft-szerver.",
-    "stats": {
-      "population": "Lakosság",
-      "area": "Terület",
-      "areaValue": "546 861 km²"
-    },
+    "description": "Furnovskyföld Nemzetszövetségének Birodalma szuverén, demokratikus parlamentáris monarchia, amely a 2026. október 24-én hatályba lépett Alkotmány szerint működik. Államfője Őfelsége I. Furnovsky császár, kormánya a XIV. Szövetségi Kormány, amely a 15 fős egykamarás Országgyűlésnek felel. Több mint 250 polgára négy régióban él (Belső-Furnovskyföld, Portlandia, Nyugat-Advena és Kelet-Advena). Több aktív párt működik, van központi bank, vannak a Furn-Brule (Fß) nemzeti valutában kereskedő vállalatok és független hírügynökségek, valamint egy Java- és Bedrock-kiadásról is elérhető Minecraft-szerver.",
     "discordStatus": {
       "title": "Discord Szerver",
       "members": "Online polgár"
-    }
+    },
+    "flagAlt": "Furnovskyföld nemzeti zászlaja"
   },
   "join": {
-    "title": "Csatlakozz a közösségünkhöz",
     "discord": {
       "title": "Discord-szerver",
-      "description": "Csatlakozz aktív közösségünkhöz",
       "button": "Csatlakozás"
     },
     "minecraft": {
       "title": "Minecraft-szerver",
-      "description": "Építsd velünk városainkat",
       "button": "Kapcsolódás"
-    }
+    },
+    "membersOnly": "csak tagoknak",
+    "membersNote": "A lakattal jelölt linkek olyan Discord-csatornákat nyitnak meg, amelyeket csak a szerver tagjai láthatnak. Új vagy itt? Előbb csatlakozz a szerverhez."
   },
   "history": {
     "pageTitle": "Történelem",
@@ -127,11 +128,11 @@
       "content": "A 2026-os Alkotmány 22–27. cikkei alapján a Legfelsőbb Bíróság Furnovskyföld igazságszolgáltatásának és alkotmányvédelmének egységes legfőbb szerve. Három független, pártonkívüli hivatásos tagból áll: a Legfelsőbb Bíróság elnökéből (akit a Császár javaslatára az Országgyűlés választ kétharmados többséggel 6 hónapra) és két, az Országgyűlés által kinevezett bíróból. A Legfelsőbb Bíróság vizsgálja a törvények és polgármesteri rendeletek alkotmányosságát, dönt büntető-, magánjogi és közigazgatási ügyekben, elbírálja a Honvédség határbeléptetési elutasítása elleni jogorvoslatokat, valamint lefolytatja a száműzetési (Ostracization) eljárásokat."
     },
     "current_gov": {
-      "title": "Jelenlegi kormány (XIII. Szövetségi Kormány)",
+      "title": "Jelenlegi kormány (XIV. Szövetségi Kormány)",
       "table": {
         "role": "Szerepkör",
         "name": "Név",
-        "responsibilities": "Tárcák és államtitkárok"
+        "responsibilities": "Tárcák"
       }
     },
     "current_senate": {
@@ -143,7 +144,7 @@
     },
     "current_supreme_court": {
       "title": "Jelenlegi bírói kar és Alkotmánybíróság",
-      "content": "<strong>A Nemzetszövetség Főbírája (Chief Justice):</strong> Chief Justice Mig (@migaspincasterwill)<br /><strong>A Nemzetszövetség Bírái:</strong> Chief Justice Mig, H.R.H. Damian Ramirez-Casterwill, Diamond Slashear<br /><strong>Alkotmánybírósági Tanács:</strong> Chief Justice Mig, Őfelsége I. Furnovsky császár, Azurkapro miniszterelnök-helyettes és házelnök"
+      "content": "<strong>A Nemzetszövetség Főbírája (Chief Justice):</strong> Chief Justice Mig (@migaspincasterwill)<br /><strong>A Nemzetszövetség Bírái:</strong> Chief Justice Mig, H.R.H. Damian Ramirez-Casterwill, Diamond Slashear<br /><strong>Alkotmánybírósági Tanács:</strong> Chief Justice Mig, Őfelsége I. Furnovsky császár, Azurkapro megbízott miniszterelnök"
     },
     "structure": {
       "title": "Politikai felépítés",
@@ -168,26 +169,25 @@
       }
     },
     "roles": {
-      "prime_minister": "Miniszterelnök",
+      "acting_pm": "Megbízott miniszterelnök",
+      "pm_on_leave": "Miniszterelnök (átmenetileg távol)",
       "deputy_pm": "Miniszterelnök-helyettes",
       "minister": "Miniszter",
       "senator": "Az Országgyűlés elnöke (Házelnök)",
       "deputy_senator": "Alliance for Furnovskyland (9 képviselő, 61,7%)",
       "observer_internal": "United Conservative Coalition (6 képviselő, 38,3%)",
       "observer_foreign": "Utolsó leköszönő Szenátus (2026. szept.–okt.)",
-      "observer_minecraft": "Választott települési polgármesterek (2026)",
-      "observer_constitutional": "Alkotmányügyek",
-      "observer_recruitment": "Toborzási ügyek"
+      "observer_minecraft": "Választott települési polgármesterek (2026)"
     },
     "duties": {
-      "efficiency_internal": "Belügy és Munkaügy. Államtitkárok: Szabika (Konfiguráció), Shadow (Alkotmányozás), Balázs (Botfejlesztés)",
-      "finance_justice_infra": "Pénzügy. Államtitkárok: Barakk (Pénzügyi és tulajdonjogi végrehajtás), Winter (Rendszermodellezés)",
-      "defense": "Igazságügy, Honvédelem és Biztonság. Államtitkárok: Rumlibáttya, Dr. Montevideo, Mr. Heisenberg, Dr. Attikasp, Hasi",
-      "education_health_welfare": "Oktatásügy és Egészségügy. Államtitkár: Koffie (Iskolai osztály)",
-      "foreign": "Külügy. Államtitkárok: Karl Marx (Kölcsönös kapcsolatok), Máté herceg (Diplomáciai személyzet)",
-      "culture": "Infrastruktúra, Vallás és Kultúra. Államtitkár: Raymond / Uisztanosz",
-      "communication": "Kommunikáció. Államtitkár: Adam K (Szervertörténeti kutatás)",
-      "media": "Médiaügyek. Államtitkárok: Ármin (Bulvárügyek), Faember4 (Propagandaügyek)"
+      "finance_education_justice": "Pénzügy, Oktatásügy és Egészségügy; Igazságügy",
+      "internal_work": "Belügy; Munkaügy",
+      "infrastructure_media": "Infrastruktúra; Médiaügyek",
+      "defense_technology": "Honvédelem és Biztonság; Technológia",
+      "foreign": "Külügy",
+      "statistics": "Statisztikai ügyek",
+      "religion_culture": "Vallás és Kultúra",
+      "communication": "Kommunikáció"
     }
   },
   "culture": {
@@ -468,7 +468,8 @@
         "name": "Dec. 25-26.",
         "desc": "Karácsony (ünnep, látogatási nap)"
       }
-    }
+    },
+    "calendarTitle": "Naptár"
   },
   "other": {
     "pageTitle": "Egyéb információk és dokumentumok",
@@ -600,16 +601,6 @@
           "desc": "Belső-Furnovskyföld körvonalas alaptérképe térképészeti és területfejlesztési célokra."
         }
       }
-    },
-    "contact": {
-      "title": "Kapcsolatfelvétel",
-      "form": {
-        "name": "Név:",
-        "email": "E-mail:",
-        "subject": "Tárgy:",
-        "message": "Üzenet:",
-        "submit": "Küldés"
-      }
     }
   },
   "minecraft": {
@@ -630,27 +621,20 @@
       "unknown": "Ismeretlen"
     },
     "gallery": {
-      "title": "Galéria"
-    }
+      "title": "Galéria",
+      "open": "Megnyitás teljes méretben: {name}",
+      "coat": "A császári címer kockákból építve a dombok fölött",
+      "church": "A Szent Erzsébet Katolikus Templom, előtte rózsaszín cseresznyefák",
+      "embassy": "A malajziai nagykövetség épülete, kockákból kirakott felirattal"
+    },
+    "bannerAlt": "A Furnovskyland Minecraft-szerver"
   },
   "footer": {
     "contact": {
-      "title": "Kapcsolat",
-      "email": "info@furnovskyland.com",
-      "discord": "@furnovsky963",
-      "facebook": "bence.bagosi.666"
+      "discord": "@furnovsky963"
     },
     "quickLinks": {
-      "title": "Gyorslinkek",
-      "privacy": "Adatvédelem",
-      "imprint": "Impresszum",
-      "contact": "Kapcsolat"
-    },
-    "openingHours": {
-      "title": "Nyitvatartás",
-      "weekdays": "Hétfő - Péntek: N/A",
-      "saturday": "Szombat: N/A",
-      "sunday": "Vasárnap: N/A"
+      "title": "Gyorslinkek"
     },
     "copyright": "Furnovskyland Nemzetszövetségének Birodalma",
     "maintainedBy": "Karbantartja:"
@@ -689,7 +673,11 @@
     "results": "Eredmény",
     "resultsHidden": "Az eredmény a zárás után látható.",
     "resultsRestricted": "A szavazás eredménye korlátozott: csak a jogosult tagok láthatják a weboldalon.",
-    "ballots": "{n} szavazat",
+    "ballots": {
+      "one": "{n} szavazat",
+      "few": "{n} szavazat",
+      "other": "{n} szavazat"
+    },
     "elected": "Megválasztva",
     "round": "{n}. forduló",
     "exhausted": "Nincs további preferencia",
@@ -711,12 +699,51 @@
       "simple": "Egyszerű többség",
       "two_thirds": "Kétharmados többség"
     },
-    "quorum": "Határozatképesség: {n} szavazat",
+    "quorum": "Határozatképesség: {ballots}",
     "announce": {
       "opened": "🗳️ Új szavazás: {title}",
       "result": "📊 Eredmény: {title}",
       "vetoed": "⛔ Megvétózva: {title}",
       "final": "✅ Végleges: {title}"
+    },
+    "seats": {
+      "one": "{n} mandátum",
+      "few": "{n} mandátum",
+      "other": "{n} mandátum"
+    },
+    "all": "Összes szavazás",
+    "openTo": "Szavazhat: {roles}",
+    "onlyAdminsSee": "A szavazás eredményét csak Őfelsége, a Császár és az adminok láthatják.",
+    "onlyEligibleSee": "Az eredményt csak azok a tagok láthatják, akik a Discord-rangjuk alapján itt szavazhatnak.",
+    "jump": {
+      "elections": "Választások és népszavazások",
+      "campaigns": "Kampányplakátok",
+      "roles": "Ki mit tehet"
+    },
+    "live": {
+      "badgePublic": "Nyilvános élő állás",
+      "badgeAdmin": "Kancelláriai élő előnézet (csak adminoknak)",
+      "leading": "Jelenleg vezet: {names}",
+      "level": "Jelenleg egyenlő az állás: {names}",
+      "none": "Még nincs szavazat",
+      "quorum": "A határozatképesség még nincs meg"
+    },
+    "errors": {
+      "empty": "Szavazás előtt válassz egy lehetőséget.",
+      "emptyRank": "Legalább egy lehetőséget számozz meg.",
+      "duplicateRank": "Két lehetőség ugyanazt a számot kapta. Minden lehetőségnek adj külön számot."
+    },
+    "charts": {
+      "share": "Szavazatarány",
+      "pie": "Kördiagram a szavazatok megoszlásáról",
+      "seatsTitle": "Mandátumok ({n})",
+      "method": "D'Hondt-módszer",
+      "seats": "Mandátumok",
+      "byList": "Mandátumok listánként",
+      "byParty": "Mandátumok pártonként",
+      "partyBreakdown": "8 AfF (piros) · 1 független (szürke) · 5 CCP (fehér) · 1 UF (narancssárga)",
+      "decidedShare": "Csak az igen és nem szavazatok aránya. A tartózkodás nem számít bele a többségbe.",
+      "multiShare": "Egy szavazaton legfeljebb {n} lehetőség jelölhető, ezért az arányok összege 100% fölött is lehet."
     }
   },
   "admin": {
@@ -736,7 +763,12 @@
       "closesAt": "Zárás",
       "majority": "Szükséges többség",
       "quorum": "Minimum szavazatszám (üresen: nincs)",
-      "vetoHours": "Császári vétóidő órában (0 = nincs)"
+      "vetoHours": "Császári vétóidő órában (0 = nincs)",
+      "channel": "Discord-csatorna a közleményekhez",
+      "channelDefault": "Alapértelmezett webhook (DISCORD_WEBHOOK_URL)",
+      "seats": "D'Hondt-módszerrel kiosztott mandátumok (0 = nincs, 15 = Országgyűlés)",
+      "presets": "Gyors beállítások: kik szavazhatnak",
+      "visibility": "Az eredmények láthatósága a weboldalon (ki láthatja az eredményt és az ábrákat)"
     },
     "saveDraft": "Piszkozat mentése",
     "publish": "Közzététel",
@@ -778,10 +810,296 @@
       "dates": "A zárásnak a kezdés után és a jövőben kell lennie.",
       "maxPicks": "A választható darabszám 1 és a lehetőségek száma között legyen.",
       "locked": "Ez a szavazás már közzé van téve, nem szerkeszthető.",
-      "quorum": "A minimum szavazatszám 0-nál nagyobb egész szám legyen."
+      "quorum": "A minimum szavazatszám 0-nál nagyobb egész szám legyen.",
+      "duplicateOptions": "Két lehetőség megegyezik. Minden lehetőségnek külön szöveg kell."
+    },
+    "actions": "Művelet",
+    "deleteDraftConfirm": "Törlöd ezt a piszkozatot? Ez nem vonható vissza.",
+    "requiredNote": "A *-gal jelölt mezők kitöltése kötelező.",
+    "rolesMissing": "Ezek a rangok nem szerepelnek a Discord-szerver ranglistáján, ezért nem menthetők: {roles}. Válassz másik beállítást, vagy távolítsd el őket. Ha nem marad rang, minden tag szavazhat.",
+    "rolesRemove": "Rangok eltávolítása",
+    "roster": {
+      "eyebrow": "Országgyűlési névsor",
+      "title": "A 15 mandátum kiosztása",
+      "subtitle": "Kattints egy mandátumra az ábrán vagy a lenti listában, hogy beállítsd a képviselőt, a Discord-azonosítót, a pártot, az oldalt vagy a miniszteri tárcát."
     }
   },
   "auth": {
-    "loginError": "A belépés nem sikerült. Próbáld újra."
+    "loginError": "A belépés nem sikerült. Próbáld újra.",
+    "expired": "Lejárt a belépésed, vagy nincs meg hozzá a rangod. Lépj be újra egy új lapon, majd próbáld újra itt."
+  },
+  "notFound": {
+    "title": "Az oldal nem található",
+    "text": "Ezen a címen nincs oldal. Lehet, hogy áthelyezték vagy törölték.",
+    "home": "Tovább a főoldalra"
+  },
+  "governance": {
+    "channels": {
+      "elections": {
+        "category": "Politika: választások",
+        "description": "Parlamenti és polgármester-választások, valamint egyéb szavazási közlemények"
+      },
+      "citizenPolls": {
+        "category": "Politika: népszavazások",
+        "description": "Országos népszavazások a 9. cikk alapján és polgári szavazások"
+      },
+      "parliament": {
+        "category": "Politika: Országgyűlés",
+        "description": "Törvényjavaslatok, bizalmi indítványok és sarkalatos törvények szavazásai a 15 tagú Országgyűlésben"
+      },
+      "gazette": {
+        "category": "Politika: kihirdetés",
+        "description": "Kihirdetett törvények, alkotmánymódosítások és császári jóváhagyások"
+      },
+      "throneHall": {
+        "category": "Közlemények: a Császár",
+        "description": "Császári rendeletek, Sanctio Regia közlemények és állami kiáltványok"
+      },
+      "ministry": {
+        "category": "Közlemények: a Kormány",
+        "description": "Kormányhatározatok és miniszteri rendeletek"
+      },
+      "senate": {
+        "category": "Archívum: egykori Szenátus",
+        "description": "A régi szenátusi csatorna, a 2026. október 24-i Alkotmány óta archiválva"
+      }
+    },
+    "presets": {
+      "everyone": {
+        "label": "Minden igazolt szervertag",
+        "description": "Minden igazolt szervertag (a Quarantine és az Unverified rang mindig ki van zárva)"
+      },
+      "citizens": {
+        "label": "Furnovskyföld polgárai",
+        "description": "Országos választások, önkormányzati választások és a 9. cikk szerinti népszavazások"
+      },
+      "parliament": {
+        "label": "Országgyűlés (képviselők és házelnök)",
+        "description": "A 15 megválasztott képviselő és a házelnök, törvényjavaslatokhoz és sarkalatos törvényekhez"
+      },
+      "cabinet": {
+        "label": "Kormány (miniszterelnök és miniszterek)",
+        "description": "Miniszterelnök, miniszterelnök-helyettes, miniszterek és államtitkárok"
+      },
+      "supremeCourt": {
+        "label": "A Legfelsőbb Bíróság bírái",
+        "description": "A főbíró és az Alkotmánybíróság tagjai, bírósági és alkotmányossági szavazásokhoz"
+      },
+      "senate": {
+        "label": "Egykori Szenátus",
+        "description": "Szenátorok és a Szenátus elnöke, archivált felsőházi szavazásokhoz"
+      }
+    },
+    "visibility": {
+      "after_close": {
+        "label": "Rejtett a zárásig, utána nyilvános (alapértelmezett)",
+        "short": "A zárás után nyilvános",
+        "description": "A szavazás alatt senki sem látja az állást. A zárás után a kördiagram és a D'Hondt-mandátumábra nyilvánossá válik."
+      },
+      "live_public": {
+        "label": "Nyilvános élő állás a szavazás alatt és után",
+        "short": "Nyilvános élő eredmény",
+        "description": "A szavazás alatt bárki láthatja az aktuális állást, a százalékokat és a várható mandátumokat."
+      },
+      "live_admin_only": {
+        "label": "A Császár és az adminok élőben látják, a zárás után nyilvános",
+        "short": "Az adminok élőben látják, a zárás után nyilvános",
+        "description": "A Császár és a Votum Adminok a szavazás alatt is követhetik az állást. Mindenki más a zárás után látja az eredményt."
+      },
+      "eligible_only": {
+        "label": "Csak a szavazásra jogosultak és az adminok",
+        "short": "Csak jogosultaknak és adminoknak",
+        "description": "Az eredményt csak azok a tagok láthatják, akik a Discord-rangjuk alapján itt szavazhatnak (például képviselők egy eljárási szavazáson), valamint az adminok."
+      },
+      "admin_only": {
+        "label": "Csak a Császár és az adminok",
+        "short": "Csak a Császárnak és az adminoknak",
+        "description": "Az eredményt csak a Császár, a Votum Adminok, a Webmaster és a Moderátorok láthatják."
+      }
+    }
+  },
+  "parliament": {
+    "eyebrow": "III. Szövetségi Parlament · 15 mandátum, D'Hondt",
+    "government": "Kormány",
+    "opposition": "Ellenzék",
+    "bySide": "Kormány és ellenzék ({seats})",
+    "byParty": "Mandátumok pártonként ({seats})",
+    "sideSummary": "Kormány ({gov}, piros) · Ellenzék ({opp}, kék)",
+    "hint": "Kattints egy mandátumra, hogy lásd, ki tölti be, vagy hogy képviselőt rendelj hozzá",
+    "seat": "{n}. mandátum",
+    "seatRange": "{from}–{to}. mandátum",
+    "edit": "{n}. mandátum szerkesztése",
+    "closeEditor": "Szerkesztő bezárása",
+    "save": "{n}. mandátum mentése",
+    "note": "A mandátumokat a 2026. október 24-i Alkotmány szerint, D'Hondt-módszerrel osztják ki. Csere esetén a Császár, az adminok és az országgyűlési vezetők módosíthatják őket.",
+    "fields": {
+      "name": "Képviselő neve (RP- vagy megjelenített név)",
+      "userId": "Discord-felhasználóazonosító",
+      "party": "Politikai párt",
+      "side": "Oldal",
+      "role": "Tisztség a kormányban vagy a parlamentben",
+      "color": "A mandátum színe"
+    },
+    "errors": {
+      "required": "Add meg a nevet és a pártot is."
+    }
+  },
+  "colors": {
+    "red": "piros",
+    "white": "fehér",
+    "orange": "narancssárga",
+    "grey": "szürke",
+    "blue": "kék",
+    "green": "zöld",
+    "crimson": "bíborvörös",
+    "royalBlue": "királykék",
+    "emerald": "smaragdzöld",
+    "slate": "palaszürke",
+    "independentPartner": "Független / partner",
+    "independentOther": "Független / egyéb"
+  },
+  "campaigns": {
+    "eyebrow": "A #campaigns csatornából",
+    "title": "Kampányok és programok",
+    "subtitle": "Pártplakátok, koalíciós listák és jelölti programok Furnovskyföld parlamenti, szenátusi és önkormányzati választásairól. A jelöltek és a pártvezetők lent tehetnek közzé új bejegyzéseket.",
+    "all": "Összes kampány ({n})",
+    "filter": "Szűrés választás szerint",
+    "new": "Plakát vagy program közzététele",
+    "cancel": "Mégse",
+    "formTitle": "Kampánybejegyzés közzététele",
+    "publish": "Közzététel",
+    "view": "Plakát megtekintése",
+    "by": "Közzétette:",
+    "remove": "Eltávolítás",
+    "removeConfirm": "Eltávolítod ezt a kampánybejegyzést? Ez nem vonható vissza.",
+    "fields": {
+      "election": "Választás",
+      "party": "Párt vagy koalíció",
+      "title": "Cím vagy jelmondat",
+      "body": "Program",
+      "image": "A plakát képének címe (nem kötelező)",
+      "color": "A párt színe"
+    },
+    "hints": {
+      "electionDefault": "Parlamenti választás",
+      "election": "pl. 2026. decemberi parlamenti választás",
+      "party": "pl. Alliance for Furnovskyland (AfF)",
+      "title": "pl. Együtt sikerülni fog!",
+      "body": "Mit képviselsz, és mit tervezel, ha megválasztanak...",
+      "image": "https://cdn.discordapp.com/... vagy /campaigns/..."
+    },
+    "errors": {
+      "required": "Add meg a választást, a pártot és a címet.",
+      "image": "Ez a képcím nem használható. Adj meg egy https-linket a cdn.discordapp.com vagy a media.discordapp.net oldalról, vagy egy itteni útvonalat, például /campaigns/poster.png."
+    }
+  },
+  "permissions": {
+    "eyebrow": "Jogosultságok",
+    "title": "Ki mit tehet a weboldalon",
+    "subtitle": "Hogy itt mit tehetsz, az a Furnovskyland Discord-szerveren viselt rangjaidtól függ, amelyeket az oldal a szerver botján keresztül élőben ellenőriz. Az alábbi táblázatok felsorolják a rangokat és a hozzájuk tartozó jogokat.",
+    "rolesTitle": "Mit tehetnek az egyes Discord-rangok a weboldalon",
+    "synced": "A Discordról szinkronizálva",
+    "rolesRegion": "Discord-rangok és weboldali jogosultságok",
+    "votesTitle": "Szavazástípusok, csatornák és az eredmények láthatósága",
+    "constitution": "Az Alkotmány szerint",
+    "votesRegion": "Szavazástípusok és az eredmények láthatósága",
+    "universal": "(általános választójog)",
+    "columns": {
+      "group": "Csoport",
+      "roles": "Discord-rang(ok)",
+      "website": "Jogok a weboldalon",
+      "voteType": "Szavazás típusa",
+      "channel": "Discord-csatorna",
+      "voters": "Kik szavazhatnak",
+      "rule": "Szabály",
+      "visibility": "Ki látja az eredményt"
+    },
+    "tiers": {
+      "emperor": {
+        "name": "Császár",
+        "can": [
+          "Bármely választást vagy népszavazást létrehozhatja, szerkesztheti, ütemezheti, visszavonhatja és törölheti",
+          "Az elfogadott törvényt a szavazás utáni vétóidőben megvétózhatja (Sanctio Regia)",
+          "Kioszthatja és módosíthatja a parlamenti ábra mind a 15 mandátumát és a kormány névsorát",
+          "Látja az összes élő állást, a korlátozott szavazásokat és a szavazókra vonatkozó figyelmeztetéseket"
+        ]
+      },
+      "admins": {
+        "name": "Adminok",
+        "can": [
+          "Használhatják az /admin/ oldalt, kiválaszthatják a közlemények Discord-csatornáját, és beállíthatják, ki láthatja az eredményt",
+          "Ellenőrizhetik a szavazókra vonatkozó figyelmeztetéseket (közös eszközsüti, közös IP-hash, új fiók, friss belépés a szerverre)",
+          "A zárás előtt érvényteleníthetik a csalárd vagy ismételt szavazatokat, és eltávolíthatják a próbaszavazásokat",
+          "Módosíthatják a mandátumok kiosztását, és moderálhatják a kampánybejegyzéseket"
+        ]
+      },
+      "leaders": {
+        "name": "A kormány és az Országgyűlés vezetői",
+        "can": [
+          "Képviselő- vagy miniszterváltáskor kioszthatják és módosíthatják a 15 mandátumot az ülésábrán",
+          "Koalíciós és kormányzati bejegyzéseket tehetnek közzé a kampányok között",
+          "Szavazhatnak nyilvános népszavazásokon, valamint korlátozott kormányzati és parlamenti szavazásokon"
+        ]
+      },
+      "members": {
+        "name": "Képviselők és miniszterek",
+        "can": [
+          "Kijelölt helyük van a 15 mandátumos III. Szövetségi Parlament ábráján, a tárcájuk feltüntetésével",
+          "Szavazhatnak a korlátozott parlamenti szavazásokon (törvényjavaslatok, alkotmánymódosítások és bizalmi indítványok)",
+          "Láthatják a saját testületükre korlátozott eredményeket, és választások idején programot tehetnek közzé"
+        ]
+      },
+      "parties": {
+        "name": "Pártvezetők és jelöltek",
+        "can": [
+          "Pártprogramokat, koalíciós listákat és kampányplakátokat tehetnek közzé a kampányok között",
+          "Eltávolíthatják vagy lecserélhetik a saját kampánybejegyzéseiket"
+        ]
+      },
+      "citizens": {
+        "name": "Polgárok",
+        "can": [
+          "Discorddal beléphetnek, és titkosan szavazhatnak parlamenti és önkormányzati választásokon, valamint népszavazásokon",
+          "A zárásig bármikor módosíthatják a szavazatukat",
+          "Láthatják az összes nyilvános eredményt, a kördiagramokat és a D'Hondt-mandátumábrákat is"
+        ]
+      },
+      "restricted": {
+        "name": "Nem igazolt és korlátozott fiókok",
+        "can": [
+          "Olvashatják a nyilvános oldalakat, köztük a történelmet, a jogi archívumot és a nyilvános választási eredményeket",
+          "A határellenőrzés teljesítéséig nem léphetnek be szavazni, és nem adhatnak le szavazatot"
+        ]
+      }
+    },
+    "votes": {
+      "parliamentary": {
+        "type": "Parlamenti választás (15 mandátum)",
+        "rule": "Egy párt- vagy koalíciós lista választható; a 15 mandátumot D'Hondt-módszerrel osztják ki",
+        "visibility": "A szavazás alatt rejtett; a zárás után a kördiagram és a mandátumábra nyilvános"
+      },
+      "referendum": {
+        "type": "Országos népszavazás (9. cikk)",
+        "rule": "Igen / Nem / Tartózkodom; csak határozatképesség esetén érvényes (a célküszöb több mint 50%-a)",
+        "visibility": "A szavazás alatt rejtett (vagy beállítástól függően élőben nyilvános); a zárás után nyilvános"
+      },
+      "bill": {
+        "type": "Egyszerű törvényjavaslat (5. cikk)",
+        "rule": "Egyszerű többség (a jelenlévők >50%-a, határozatképesség ≥ 8 képviselő), majd 120 órás Sanctio Regia időszak",
+        "visibility": "A Császár és az adminok élőben látják; a zárás után a #federal-gazette csatornában nyilvános"
+      },
+      "cardinal": {
+        "type": "Sarkalatos törvény vagy alkotmánymódosítás (S) cikk, 5. cikk (4) bek.)",
+        "rule": "Kétharmados többség (a képviselők ≥2/3-a), majd császári jóváhagyás a #throne-hall csatornában",
+        "visibility": "A Császár és az adminok élőben látják; a kihirdetés után nyilvános"
+      },
+      "mayor": {
+        "type": "Polgármester-választás (32. cikk)",
+        "rule": "Egy választás vagy rangsorolás (IRV); 5 hónapos megbízatás",
+        "visibility": "A szavazás alatt rejtett; a zárás után a kördiagram nyilvános"
+      }
+    },
+    "nonMembers": "nem tagok",
+    "then": "majd"
   }
 }

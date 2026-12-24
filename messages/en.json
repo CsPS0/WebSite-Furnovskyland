@@ -12,38 +12,39 @@
     "logout": "Log out",
     "admin": "Admin",
     "menu": "Menu",
-    "theme": "Toggle dark mode"
+    "theme": "Toggle dark mode",
+    "skip": "Skip to content",
+    "main": "Main menu",
+    "close": "Close",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "welcome": "Empire of Furnovskyland's Commonwealth",
     "discover": "Constitutional parliamentary monarchy, founded October 31, 2018",
-    "learnMore": "National Profile"
+    "learnMore": "National Profile",
+    "coatAlt": "Imperial Coat of Arms of Furnovskyland",
+    "joinDiscord": "Join Discord"
   },
   "intro": {
     "title": "State Overview",
-    "description": "The Empire of Furnovskyland's Commonwealth is a sovereign, democratic parliamentary monarchy under the Constitution of October 24, 2026. His Majesty Emperor Furnovsky I is head of state, and the XIII. Federal Government answers to the 15-seat unicameral National Assembly. More than 250 citizens live across four territories (Inner-Furnovskyland, Portlandia, West-Advena, and East-Advena). The country has several active political parties, a central bank and companies that trade in the national currency, the Furn-Brule (Fß), independent press agencies, and a Minecraft server open to both Java and Bedrock players.",
-    "stats": {
-      "population": "Population",
-      "area": "Area",
-      "areaValue": "546,861 km²"
-    },
+    "description": "The Empire of Furnovskyland's Commonwealth is a sovereign, democratic parliamentary monarchy under the Constitution of October 24, 2026. His Majesty Emperor Furnovsky I is head of state, and the XIV. Federal Government answers to the 15-seat unicameral National Assembly. More than 250 citizens live across four territories (Inner-Furnovskyland, Portlandia, West-Advena, and East-Advena). The country has several active political parties, a central bank and companies that trade in the national currency, the Furn-Brule (Fß), independent press agencies, and a Minecraft server open to both Java and Bedrock players.",
     "discordStatus": {
       "title": "Discord Server",
       "members": "Citizens Online"
-    }
+    },
+    "flagAlt": "National Flag of Furnovskyland"
   },
   "join": {
-    "title": "Join Our Community",
     "discord": {
       "title": "Discord Server",
-      "description": "Join our active community",
       "button": "Join"
     },
     "minecraft": {
       "title": "Minecraft Server",
-      "description": "Build our cities with us",
       "button": "Connect"
-    }
+    },
+    "membersOnly": "members only",
+    "membersNote": "Links with a lock open Discord channels that only server members can see. New here? Join the server first."
   },
   "history": {
     "pageTitle": "History",
@@ -127,11 +128,11 @@
       "content": "Under Articles 22–27 of the 2026 Constitution, the Supreme Court is both the highest court and the body that protects the Constitution. It has three professional judges, who must be independent, impartial, and non-partisan: the President of the Supreme Court (elected by a two-thirds majority of the National Assembly for a 6-month term on the Emperor's proposal) and two judges appointed by the National Assembly. The Court reviews laws and mayoral decrees for constitutionality, decides criminal, private-law, and administrative cases, hears appeals against border entry refusals by the Furnovskyland Defence Force, and conducts Ostracization proceedings."
     },
     "current_gov": {
-      "title": "Current Government (XIII. Federal Government)",
+      "title": "Current Government (XIV. Federal Government)",
       "table": {
         "role": "Role",
         "name": "Name",
-        "responsibilities": "Portfolios & State Secretaries"
+        "responsibilities": "Portfolios"
       }
     },
     "current_senate": {
@@ -143,7 +144,7 @@
     },
     "current_supreme_court": {
       "title": "Current Judiciary & Constitutional Court",
-      "content": "<strong>Chief Justice of the Commonwealth:</strong> Chief Justice Mig (@migaspincasterwill)<br /><strong>Judges of the Commonwealth:</strong> Chief Justice Mig, H.R.H. Damian Ramirez-Casterwill, Diamond Slashear<br /><strong>Constitutional Court Panel:</strong> Chief Justice Mig, HM Emperor Furnovsky I, Deputy PM &amp; Speaker Azurkapro"
+      "content": "<strong>Chief Justice of the Commonwealth:</strong> Chief Justice Mig (@migaspincasterwill)<br /><strong>Judges of the Commonwealth:</strong> Chief Justice Mig, H.R.H. Damian Ramirez-Casterwill, Diamond Slashear<br /><strong>Constitutional Court Panel:</strong> Chief Justice Mig, HM Emperor Furnovsky I, Acting PM Azurkapro"
     },
     "structure": {
       "title": "Political Structure",
@@ -168,26 +169,25 @@
       }
     },
     "roles": {
-      "prime_minister": "Prime Minister",
+      "acting_pm": "Acting Prime Minister",
+      "pm_on_leave": "Prime Minister (on leave)",
       "deputy_pm": "Deputy Prime Minister",
       "minister": "Minister",
       "senator": "Speaker of the National Assembly",
       "deputy_senator": "Alliance for Furnovskyland (9 MPs, 61.7%)",
       "observer_internal": "United Conservative Coalition (6 MPs, 38.3%)",
       "observer_foreign": "Final Outgoing Senate (Sep–Oct 2026)",
-      "observer_minecraft": "Elected Settlement Mayors (2026)",
-      "observer_constitutional": "Constitutional Affairs",
-      "observer_recruitment": "Recruitment Affairs"
+      "observer_minecraft": "Elected Settlement Mayors (2026)"
     },
     "duties": {
-      "efficiency_internal": "Internal Affairs & Work. State Secretaries: Szabika (Config), Shadow (Constitution), Balázs (Bot Dev)",
-      "finance_justice_infra": "Finance. State Secretaries: Barakk (Property & Enforcement), Winter (Systems Modelling)",
-      "defense": "Justice, Defence & Security. State Secretaries: Rumlibáttya, Dr. Montevideo, Mr. Heisenberg, Dr. Attikasp, Hasi",
-      "education_health_welfare": "Educational & Healthcare Affairs. State Secretary: Koffie (School Division)",
-      "foreign": "Foreign Affairs. State Secretaries: Karl Marx (Mutual Relations), Prince Matthew (Diplomatic Personnel)",
-      "culture": "Infrastructure, Religious & Cultural Affairs. State Secretary: Raymond / Uisztanosz",
-      "communication": "Communication. State Secretary: Adam K (Server History Research)",
-      "media": "Media Affairs. State Secretaries: Ármin (Tabloid Affairs), Faember4 (Propaganda Affairs)"
+      "finance_education_justice": "Finance, Education & Health; Justice",
+      "internal_work": "Internal Affairs; Work",
+      "infrastructure_media": "Infrastructure; Media Affairs",
+      "defense_technology": "Defence & Security; Technology",
+      "foreign": "Foreign Affairs",
+      "statistics": "Statistical Affairs",
+      "religion_culture": "Religious & Cultural Affairs",
+      "communication": "Communication"
     }
   },
   "culture": {
@@ -361,16 +361,6 @@
           "desc": "Base contour map of Inner-Furnovskyland for cartography and regional planning."
         }
       }
-    },
-    "contact": {
-      "title": "Contact Us",
-      "form": {
-        "name": "Name:",
-        "email": "Email:",
-        "subject": "Subject:",
-        "message": "Message:",
-        "submit": "Send"
-      }
     }
   },
   "minecraft": {
@@ -391,27 +381,20 @@
       "unknown": "Unknown"
     },
     "gallery": {
-      "title": "Gallery"
-    }
+      "title": "Gallery",
+      "open": "View full size: {name}",
+      "coat": "The imperial coat of arms built from blocks above the hills",
+      "church": "St. Elizabeth's Catholic Church with pink cherry trees in front",
+      "embassy": "The Malaysian embassy building, with its name written in blocks"
+    },
+    "bannerAlt": "Furnovskyland Minecraft Server"
   },
   "footer": {
     "contact": {
-      "title": "Contact",
-      "email": "info@furnovskyland.com",
-      "discord": "@furnovsky963",
-      "facebook": "bence.bagosi.666"
+      "discord": "@furnovsky963"
     },
     "quickLinks": {
-      "title": "Quick Links",
-      "privacy": "Privacy Policy",
-      "imprint": "Imprint",
-      "contact": "Contact"
-    },
-    "openingHours": {
-      "title": "Opening Hours",
-      "weekdays": "Monday - Friday: N/A",
-      "saturday": "Saturday: N/A",
-      "sunday": "Sunday: N/A"
+      "title": "Quick Links"
     },
     "copyright": "National Federation Empire of Furnovskyland",
     "maintainedBy": "Maintained by"
@@ -653,7 +636,8 @@
         "name": "Dec. 25-26.",
         "desc": "Christmas (holiday, visitation day)"
       }
-    }
+    },
+    "calendarTitle": "Calendar"
   },
   "vote": {
     "pageTitle": "Votes",
@@ -689,7 +673,11 @@
     "results": "Results",
     "resultsHidden": "Results are shown when the vote closes.",
     "resultsRestricted": "The results of this vote are restricted and can only be viewed on the website by eligible members.",
-    "ballots": "{n} ballots",
+    "ballots": {
+      "one": "{n} ballot",
+      "few": "{n} ballots",
+      "other": "{n} ballots"
+    },
     "elected": "Elected",
     "round": "Round {n}",
     "exhausted": "No further preference",
@@ -711,12 +699,51 @@
       "simple": "Simple majority",
       "two_thirds": "Two-thirds majority"
     },
-    "quorum": "Quorum: {n} ballots",
+    "quorum": "Quorum: {ballots}",
     "announce": {
       "opened": "🗳️ New vote: {title}",
       "result": "📊 Result: {title}",
       "vetoed": "⛔ Vetoed: {title}",
       "final": "✅ Final: {title}"
+    },
+    "seats": {
+      "one": "{n} seat",
+      "few": "{n} seats",
+      "other": "{n} seats"
+    },
+    "all": "All votes",
+    "openTo": "Open to: {roles}",
+    "onlyAdminsSee": "Only His Majesty the Emperor and the admins can see the results of this vote.",
+    "onlyEligibleSee": "Only members with a Discord role that can vote here can see the results.",
+    "jump": {
+      "elections": "Elections and referendums",
+      "campaigns": "Campaign posters",
+      "roles": "Who can do what"
+    },
+    "live": {
+      "badgePublic": "Live Public Tally",
+      "badgeAdmin": "Chancellery Live Preview (Admin Only)",
+      "leading": "Leading so far: {names}",
+      "level": "Level so far: {names}",
+      "none": "No ballots yet",
+      "quorum": "Quorum not reached yet"
+    },
+    "errors": {
+      "empty": "Choose an option before you vote.",
+      "emptyRank": "Give at least one option a number.",
+      "duplicateRank": "Two options have the same number. Give each option its own number."
+    },
+    "charts": {
+      "share": "Vote share",
+      "pie": "Election vote share pie chart",
+      "seatsTitle": "Seats ({n})",
+      "method": "D'Hondt method",
+      "seats": "Seats",
+      "byList": "Seats by list",
+      "byParty": "Seats by party",
+      "partyBreakdown": "8 AfF (red) · 1 Ind. (grey) · 5 CCP (white) · 1 UF (orange)",
+      "decidedShare": "Share of Yes and No votes only. Abstentions don't count toward the majority.",
+      "multiShare": "Each ballot could pick up to {n}, so the shares can add up to more than 100%."
     }
   },
   "admin": {
@@ -736,7 +763,12 @@
       "closesAt": "Closes at",
       "majority": "Majority needed",
       "quorum": "Minimum number of ballots (empty = none)",
-      "vetoHours": "Emperor veto window in hours (0 = none)"
+      "vetoHours": "Emperor veto window in hours (0 = none)",
+      "channel": "Discord channel for announcements",
+      "channelDefault": "Default Webhook (DISCORD_WEBHOOK_URL)",
+      "seats": "Seats to share out by D'Hondt (0 for none, 15 for Parliament)",
+      "presets": "Quick presets: who can vote",
+      "visibility": "Website Results Visibility (Who Can See the Results & Graphs)"
     },
     "saveDraft": "Save draft",
     "publish": "Publish",
@@ -778,10 +810,296 @@
       "dates": "Closing must be after opening and still in the future.",
       "maxPicks": "The number of picks must be between 1 and the number of options.",
       "locked": "This vote is published and can no longer be edited.",
-      "quorum": "The minimum number of ballots must be a whole number above 0."
+      "quorum": "The minimum number of ballots must be a whole number above 0.",
+      "duplicateOptions": "Two options are the same. Each option needs its own text."
+    },
+    "actions": "Action",
+    "deleteDraftConfirm": "Delete this draft? This cannot be undone.",
+    "requiredNote": "Fields marked * are required.",
+    "rolesMissing": "These roles are not on the Discord server's role list, so they cannot be saved: {roles}. Choose another preset or remove them. If no role is left, every member can vote.",
+    "rolesRemove": "Remove these roles",
+    "roster": {
+      "eyebrow": "Parliament roster",
+      "title": "Assign the 15 seats",
+      "subtitle": "Click a seat in the chart or the list below to set its MP, Discord user ID, party, side or ministerial portfolio."
     }
   },
   "auth": {
-    "loginError": "Login failed. Please try again."
+    "loginError": "Login failed. Please try again.",
+    "expired": "Your login has expired, or you don't have the rank for this. Log in again in a new tab, then retry here."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "There is no page at this address. It may have been moved or removed.",
+    "home": "Go to the home page"
+  },
+  "governance": {
+    "channels": {
+      "elections": {
+        "category": "Politics: elections",
+        "description": "Parliamentary and mayoral elections, and other ballot notices"
+      },
+      "citizenPolls": {
+        "category": "Politics: referendums",
+        "description": "National referendums under Article 9 and citizen polls"
+      },
+      "parliament": {
+        "category": "Politics: National Assembly",
+        "description": "Bills, confidence motions and cardinal law votes in the 15-seat National Assembly"
+      },
+      "gazette": {
+        "category": "Politics: promulgation",
+        "description": "Promulgated acts of Parliament, constitutional amendments and imperial assent"
+      },
+      "throneHall": {
+        "category": "Announcements: the Emperor",
+        "description": "Imperial decrees, Sanctio Regia notices and state proclamations"
+      },
+      "ministry": {
+        "category": "Announcements: the Government",
+        "description": "Cabinet resolutions and ministerial decrees"
+      },
+      "senate": {
+        "category": "Archive: former Senate",
+        "description": "The old Senate channel, archived since the October 24, 2026 Constitution"
+      }
+    },
+    "presets": {
+      "everyone": {
+        "label": "All verified server members",
+        "description": "Every verified server member (Quarantine and Unverified are always blocked)"
+      },
+      "citizens": {
+        "label": "Citizens of Furnovskyland",
+        "description": "General elections, municipal elections and Article 9 referendums"
+      },
+      "parliament": {
+        "label": "National Assembly (MPs and Speaker)",
+        "description": "The 15 elected MPs and the Speaker, for bills and cardinal laws"
+      },
+      "cabinet": {
+        "label": "Cabinet (PM and ministers)",
+        "description": "Prime Minister, Deputy PM, ministers and state secretaries"
+      },
+      "supremeCourt": {
+        "label": "Supreme Court judges",
+        "description": "Chief Justice and Constitutional Court members, for court and constitutional review votes"
+      },
+      "senate": {
+        "label": "Former Senate",
+        "description": "Senators and the Senate President, for archived upper-house votes"
+      }
+    },
+    "visibility": {
+      "after_close": {
+        "label": "Hidden until the vote closes, then public (default)",
+        "short": "Public after the vote closes",
+        "description": "Nobody sees the count while the vote is open. When it closes, the pie chart and the D'Hondt seat chart become public."
+      },
+      "live_public": {
+        "label": "Public live count, during and after the vote",
+        "short": "Live public results",
+        "description": "Anyone can see the running count, percentages and projected seats while the vote is open."
+      },
+      "live_admin_only": {
+        "label": "Emperor and admins see it live, public after the vote closes",
+        "short": "Admins see it live, public after close",
+        "description": "The Emperor and Votum Admins can follow the count while the vote is open. Everyone else sees the results when it closes."
+      },
+      "eligible_only": {
+        "label": "Only eligible voters and admins",
+        "short": "Eligible voters and admins only",
+        "description": "Only members with a Discord role that can vote here (for example MPs on a procedural vote) and admins can see the results."
+      },
+      "admin_only": {
+        "label": "Only the Emperor and admins",
+        "short": "Emperor and admins only",
+        "description": "Only the Emperor, Votum Admins, the Webmaster and Moderators can see the results."
+      }
+    }
+  },
+  "parliament": {
+    "eyebrow": "III. Federal Parliament · 15 seats, D'Hondt",
+    "government": "Government",
+    "opposition": "Opposition",
+    "bySide": "Seats by side ({seats})",
+    "byParty": "Seats by party ({seats})",
+    "sideSummary": "Government ({gov}, red) · Opposition ({opp}, blue)",
+    "hint": "Click a seat to see who holds it or to assign an MP",
+    "seat": "Seat #{n}",
+    "seatRange": "Seats #{from} – #{to}",
+    "edit": "Edit seat #{n}",
+    "closeEditor": "Close editor",
+    "save": "Save seat #{n}",
+    "note": "Seats are shared out by the D'Hondt method under the October 24, 2026 Constitution. The Emperor, admins and the parliamentary leaders can update them when someone is replaced.",
+    "fields": {
+      "name": "Member name (RP or display name)",
+      "userId": "Discord User ID",
+      "party": "Political Party",
+      "side": "Side",
+      "role": "Role in cabinet or Parliament",
+      "color": "Seat color"
+    },
+    "errors": {
+      "required": "Enter both a name and a party."
+    }
+  },
+  "colors": {
+    "red": "Red",
+    "white": "White",
+    "orange": "Orange",
+    "grey": "Grey",
+    "blue": "Blue",
+    "green": "Green",
+    "crimson": "Crimson Red",
+    "royalBlue": "Royal Blue",
+    "emerald": "Emerald Green",
+    "slate": "Slate",
+    "independentPartner": "Independent / Partner",
+    "independentOther": "Independent / Other"
+  },
+  "campaigns": {
+    "eyebrow": "From #campaigns",
+    "title": "Campaigns and manifestos",
+    "subtitle": "Party posters, coalition lists and candidate manifestos from Furnovskyland's parliamentary, Senate and municipal elections. Candidates and party leaders can publish new posts below.",
+    "all": "All campaigns ({n})",
+    "filter": "Filter by election",
+    "new": "Publish a poster or manifesto",
+    "cancel": "Cancel",
+    "formTitle": "Publish a campaign post",
+    "publish": "Publish",
+    "view": "View poster",
+    "by": "Published by",
+    "remove": "Remove",
+    "removeConfirm": "Remove this campaign post? This cannot be undone.",
+    "fields": {
+      "election": "Election",
+      "party": "Party or coalition",
+      "title": "Headline or slogan",
+      "body": "Manifesto",
+      "image": "Poster Image URL (optional)",
+      "color": "Party color"
+    },
+    "hints": {
+      "electionDefault": "Parliamentary Election",
+      "election": "e.g. December 2026 Parliamentary Election",
+      "party": "e.g. Alliance for Furnovskyland (AfF)",
+      "title": "e.g. United We Can!",
+      "body": "What you stand for and what you plan to do if elected...",
+      "image": "https://cdn.discordapp.com/... or /campaigns/..."
+    },
+    "errors": {
+      "required": "Enter the election, the party and a headline.",
+      "image": "This image address cannot be used. Use an https link from cdn.discordapp.com or media.discordapp.net, or a path on this site such as /campaigns/poster.png."
+    }
+  },
+  "permissions": {
+    "eyebrow": "Permissions",
+    "title": "Who can do what on the website",
+    "subtitle": "What you can do here depends on your roles on the Furnovskyland Discord server, which the site checks live through the server bot. The tables below list each role and what it allows.",
+    "rolesTitle": "What each Discord role can do on the website",
+    "synced": "Synced from Discord",
+    "rolesRegion": "Discord roles and website permissions",
+    "votesTitle": "Vote types, channels and who sees results",
+    "constitution": "Per the Constitution",
+    "votesRegion": "Vote types and results visibility",
+    "universal": "(Universal Suffrage)",
+    "columns": {
+      "group": "Group",
+      "roles": "Discord role(s)",
+      "website": "Website permissions",
+      "voteType": "Vote type",
+      "channel": "Discord channel",
+      "voters": "Who can vote",
+      "rule": "Rule",
+      "visibility": "Who sees the results"
+    },
+    "tiers": {
+      "emperor": {
+        "name": "Emperor",
+        "can": [
+          "Create, edit, schedule, cancel and delete any election or referendum",
+          "Veto a passed law (Sanctio Regia) during the veto window after the vote",
+          "Assign and change all 15 seats in the parliament chart and the cabinet roster",
+          "See every live count, every restricted vote and the voter warning flags"
+        ]
+      },
+      "admins": {
+        "name": "Admins",
+        "can": [
+          "Use the /admin/ page, pick the Discord channel for announcements and set who can see results",
+          "Check voter warning flags (shared device cookie, shared IP hash, new account, recent server join)",
+          "Void fraudulent or duplicate ballots before the vote closes, and remove test votes",
+          "Update parliament seat assignments and moderate campaign posts"
+        ]
+      },
+      "leaders": {
+        "name": "Government and Parliament leaders",
+        "can": [
+          "Assign and update the 15 parliament seats in the seat chart when MPs or ministers change",
+          "Publish coalition and government campaign posts in the campaigns section",
+          "Vote in public referendums and in restricted government and parliament votes"
+        ]
+      },
+      "members": {
+        "name": "MPs and ministers",
+        "can": [
+          "Hold an assigned seat in the 15-seat III. Federal Parliament chart, with their portfolio shown",
+          "Vote in restricted parliament votes (bills, constitutional amendments and confidence motions)",
+          "See results restricted to their chamber, and publish manifestos during elections"
+        ]
+      },
+      "parties": {
+        "name": "Party leaders and candidates",
+        "can": [
+          "Publish party manifestos, coalition lists and campaign posters in the campaigns section",
+          "Remove or replace their own campaign posts"
+        ]
+      },
+      "citizens": {
+        "name": "Citizens",
+        "can": [
+          "Sign in with Discord and vote by secret ballot in parliamentary, municipal and referendum votes",
+          "Change their ballot at any time while the vote is open",
+          "See all public results, including the pie charts and D'Hondt seat charts"
+        ]
+      },
+      "restricted": {
+        "name": "Unverified and restricted accounts",
+        "can": [
+          "Can read the public pages, including history, the legal archive and public election results",
+          "Cannot sign in to vote or cast a ballot until they pass border verification"
+        ]
+      }
+    },
+    "votes": {
+      "parliamentary": {
+        "type": "Parliamentary election (15 seats)",
+        "rule": "One choice of party or coalition list; 15 seats shared out by D'Hondt",
+        "visibility": "Hidden while open; pie chart and seat chart public after it closes"
+      },
+      "referendum": {
+        "type": "National referendum (Art. 9)",
+        "rule": "Yes / No / Abstain; valid only with a quorum (>50% of the target threshold)",
+        "visibility": "Hidden while open (or public live if so set); public after it closes"
+      },
+      "bill": {
+        "type": "Ordinary bill (Art. 5)",
+        "rule": "Simple majority (>50% of those present, quorum ≥ 8 MPs), then a 120-hour Sanctio Regia window",
+        "visibility": "Emperor and admins see it live; public in #federal-gazette after it closes"
+      },
+      "cardinal": {
+        "type": "Cardinal law or constitutional amendment (Art. S, Art. 5(4))",
+        "rule": "Two-thirds majority (≥2/3 of MPs), then imperial assent in #throne-hall",
+        "visibility": "Emperor and admins see it live; public once promulgated"
+      },
+      "mayor": {
+        "type": "Mayoral election (Art. 32)",
+        "rule": "Single choice or ranked choice (IRV); 5-month term",
+        "visibility": "Hidden while open; pie chart public after it closes"
+      }
+    },
+    "nonMembers": "Non-Members",
+    "then": "then"
   }
 }

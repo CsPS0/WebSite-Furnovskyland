@@ -17,15 +17,14 @@ export type VoteState = { ok?: boolean; error?: string } | null;
 const DEVICE_COOKIE = "fl_device";
 
 /** Reads the ballot form: radio/checkbox `choice` values, or `rank-<optionId>` numbers for ranked votes. */
-function readChoice(form: FormData, type: string): number[] {
+function readChoice(form: FormData, type: string): number[] | "duplicateRank" {
   if (type !== "ranked") return form.getAll("choice").map(Number);
   const ranks = [...form.entries()]
     .filter(([key, value]) => key.startsWith("rank-") && String(value).trim() !== "")
     .map(([key, value]) => ({ id: Number(key.slice(5)), rank: Number(value) }));
-  // Two options with the same number would be ambiguous, so that ballot is rejected (empty = invalid).
-  if (ranks.some((r) => !Number.isInteger(r.rank) || r.rank < 1) || new Set(ranks.map((r) => r.rank)).size !== ranks.length) {
-    return [];
-  }
+  if (ranks.some((r) => !Number.isInteger(r.rank) || r.rank < 1)) return [NaN]; // fails isValidChoice
+  // Two options with the same number would be ambiguous, so that ballot is rejected.
+  if (new Set(ranks.map((r) => r.rank)).size !== ranks.length) return "duplicateRank";
   return ranks.sort((a, b) => a.rank - b.rank).map((r) => r.id);
 }
 
@@ -52,6 +51,8 @@ export async function castVote(_prev: VoteState, form: FormData): Promise<VoteSt
   }
 
   const choice = readChoice(form, election.type);
+  if (choice === "duplicateRank") return { error: t.errors.duplicateRank };
+  if (choice.length === 0) return { error: election.type === "ranked" ? t.errors.emptyRank : t.errors.empty };
   if (!isValidChoice(election.type, election.maxPicks, election.options.map((o) => o.id), choice)) {
     return { error: t.invalid };
   }

@@ -26,7 +26,7 @@ async function NewVote() {
   return (
     <>
       <h1 className="mb-8 text-3xl font-bold">{t.admin.newVote}</h1>
-      <ElectionForm lang={locale} roles={roles} t={t.admin} types={t.vote.types} majorities={t.vote.majority} />
+      <ElectionForm lang={locale} roles={roles} t={t.admin} types={t.vote.types} majorities={t.vote.majority} gov={t.governance} />
     </>
   );
 }

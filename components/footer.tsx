@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { ExternalLink, Mail } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { DISCORD_LINKS } from "@/data/nation";
 import { getDictionary } from "@/lib/i18n";
-import { DiscordIcon } from "./icons";
+import { DiscordIcon, GitHubIcon } from "./icons";
 import { getNavItems } from "./header";
 import banner from "@/public/IMG/banner.webp";
+
+const REPOSITORY = "CsPS0/WebSite-Furnovskyland";
 
 async function currentYear() {
   "use cache";
@@ -18,7 +21,7 @@ export async function Footer() {
   const c = t.footer.contact;
 
   return (
-    <footer className="mt-auto border-t-2 border-accent bg-primary-dark text-white/85">
+    <footer className="mt-auto border-t-2 border-accent bg-primary-dark text-white/85 [--color-focus:var(--color-accent)]">
       <div className="page grid gap-10 py-14 md:grid-cols-3">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
@@ -31,9 +34,15 @@ export async function Footer() {
           <p className="text-sm leading-relaxed text-white/70">{t.hero.discover}</p>
           <ul className="space-y-2 text-sm">
             <li className="flex items-center gap-2.5">
-              <Mail className="size-4 text-accent" />
-              <a href={`mailto:${c.email}`} className="text-white/80 hover:text-accent">
-                {c.email}
+              <GitHubIcon className="size-4 shrink-0 text-accent" />
+              <a
+                href={`https://github.com/${REPOSITORY}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-white/80 hover:text-accent"
+              >
+                <span className="sr-only">GitHub: </span>
+                {REPOSITORY}
               </a>
             </li>
             <li className="flex items-center gap-2.5">
@@ -61,12 +70,12 @@ export async function Footer() {
           <ul className="space-y-2.5 text-sm">
             <li>
               <a
-                href="https://discord.gg/UjcUnNhNfk"
+                href={DISCORD_LINKS.invite}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-white/80 hover:text-accent"
               >
-                {t.join.discord.button} (discord.gg/UjcUnNhNfk) <ExternalLink className="size-3.5" />
+                {t.join.discord.button} ({DISCORD_LINKS.invite.replace("https://", "")}) <ExternalLink className="size-3.5" />
               </a>
             </li>
             <li>

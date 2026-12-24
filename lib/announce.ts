@@ -3,7 +3,7 @@ import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { options, type Election } from "@/db/schema";
 import { resultsArePublic } from "./governance-config";
-import { dictionaryFor, fmt, hasLocale, type Dictionary } from "./i18n";
+import { dictionaryFor, fmt, hasLocale, plural, type Dictionary } from "./i18n";
 import type { TallyResult } from "./tally";
 
 type Kind = "opened" | "result" | "vetoed" | "final";
@@ -39,7 +39,7 @@ export async function announce(kind: Kind, election: Election) {
     const db = await getDb();
     const opts = await db.select().from(options).where(eq(options.electionId, election.id)).orderBy(asc(options.position));
     const label = new Map(opts.map((o) => [o.id, o.label]));
-    description = election.result ? summarize(election.result, (id) => label.get(id) ?? "?", t) : "";
+    description = election.result ? summarize(election.result, (id) => label.get(id) ?? "?", t, lang) : "";
     if (kind === "result" && election.status === "veto_window" && election.vetoEndsAt) {
       description += `\n\n${fmt(t.vote.outcome.veto_window, { date: discordTime(election.vetoEndsAt) })}`;
     }
@@ -81,8 +81,8 @@ export async function announce(kind: Kind, election: Election) {
 }
 
 /** Plain-text result for Discord. */
-export function summarize(result: TallyResult, label: (id: number) => string, t: Dictionary) {
-  const lines = [fmt(t.vote.ballots, { n: result.total })];
+export function summarize(result: TallyResult, label: (id: number) => string, t: Dictionary, lang: string) {
+  const lines = [plural(lang, t.vote.ballots, result.total)];
   if (result.kind === "law") {
     lines.push(`${t.vote.yes}: ${result.counts.yes} · ${t.vote.no}: ${result.counts.no} · ${t.vote.abstain}: ${result.counts.abstain}`);
     lines.push(`**${t.vote.outcome[result.outcome]}**`);

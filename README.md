@@ -1,7 +1,7 @@
 # Furnovskyland Official Website and Voting Platform
 
 - **Website:** [https://furnovskyland.vercel.app/](https://furnovskyland.vercel.app/)
-- **Discord Server:** [https://discord.gg/UjcUnNhNfk](https://discord.gg/UjcUnNhNfk)
+- **Discord Server:** [https://discord.gg/EhxuQDYbmr](https://discord.gg/EhxuQDYbmr)
 
 ---
 

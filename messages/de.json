@@ -12,38 +12,39 @@
     "logout": "Abmelden",
     "admin": "Admin",
     "menu": "Menü",
-    "theme": "Dunkelmodus umschalten"
+    "theme": "Dunkelmodus umschalten",
+    "skip": "Zum Inhalt springen",
+    "main": "Hauptmenü",
+    "close": "Schließen",
+    "closeMenu": "Menü schließen"
   },
   "hero": {
     "welcome": "Commonwealth-Kaiserreich Furnovskyland",
     "discover": "Konstitutionelle parlamentarische Monarchie, gegründet am 31. Oktober 2018",
-    "learnMore": "Staatsprofil"
+    "learnMore": "Staatsprofil",
+    "coatAlt": "Kaiserliches Wappen von Furnovskyland",
+    "joinDiscord": "Discord beitreten"
   },
   "intro": {
     "title": "Staatsübersicht",
-    "description": "Das Commonwealth-Kaiserreich Furnovskyland ist eine souveräne, demokratische parlamentarische Monarchie nach der Verfassung vom 24. Oktober 2026. Staatsoberhaupt ist Seine Majestät Kaiser Furnovsky I.; die XIII. Bundesregierung ist der 15-köpfigen Nationalversammlung verantwortlich. Über 250 Bürger leben in vier Territorien (Inner-Furnovskyland, Portlandia, West-Advena und Ost-Advena). Es gibt mehrere aktive Parteien, eine Zentralbank und Unternehmen, die mit der Landeswährung Furn-Brule (Fß) handeln, unabhängige Nachrichtenagenturen und einen Minecraft-Server für Java und Bedrock.",
-    "stats": {
-      "population": "Bevölkerung",
-      "area": "Fläche",
-      "areaValue": "546.861 km²"
-    },
+    "description": "Das Commonwealth-Kaiserreich Furnovskyland ist eine souveräne, demokratische parlamentarische Monarchie nach der Verfassung vom 24. Oktober 2026. Staatsoberhaupt ist Seine Majestät Kaiser Furnovsky I.; die XIV. Bundesregierung ist der 15-köpfigen Nationalversammlung verantwortlich. Über 250 Bürger leben in vier Territorien (Inner-Furnovskyland, Portlandia, West-Advena und Ost-Advena). Es gibt mehrere aktive Parteien, eine Zentralbank und Unternehmen, die mit der Landeswährung Furn-Brule (Fß) handeln, unabhängige Nachrichtenagenturen und einen Minecraft-Server für Java und Bedrock.",
     "discordStatus": {
       "title": "Discord Server",
       "members": "Bürger online"
-    }
+    },
+    "flagAlt": "Nationalflagge von Furnovskyland"
   },
   "join": {
-    "title": "Treten Sie unserer Gemeinschaft bei",
     "discord": {
       "title": "Discord-Server",
-      "description": "Treten Sie unserer aktiven Gemeinschaft bei",
       "button": "Beitreten"
     },
     "minecraft": {
       "title": "Minecraft-Server",
-      "description": "Bauen Sie mit uns unsere Städte",
       "button": "Verbinden"
-    }
+    },
+    "membersOnly": "nur für Mitglieder",
+    "membersNote": "Links mit einem Schloss öffnen Discord-Kanäle, die nur Servermitglieder sehen können. Neu hier? Treten Sie zuerst dem Server bei."
   },
   "history": {
     "pageTitle": "Geschichte",
@@ -127,11 +128,11 @@
       "content": "Gemäß Artikel 22–27 der Verfassung von 2026 ist der Oberste Gerichtshof das einheitliche oberste Organ für den Schutz der Verfassung und die Rechtspflege. Er besteht aus drei unabhängigen, parteilosen Berufsrichtern: dem Präsidenten des Obersten Gerichtshofs (auf Vorschlag des Kaisers von der Nationalversammlung mit Zweidrittelmehrheit für 6 Monate gewählt) und zwei von der Nationalversammlung ernannten Richtern. Das Gericht prüft Gesetze und Bürgermeisterdekrete auf ihre Verfassungsmäßigkeit, entscheidet in Straf-, Zivil- und Verwaltungssachen, verhandelt Einsprüche gegen Grenzablehnungen der Verteidigungskräfte und führt Verbannungsverfahren (Ostracization) durch."
     },
     "current_gov": {
-      "title": "Aktuelle Regierung (XIII. Bundesregierung)",
+      "title": "Aktuelle Regierung (XIV. Bundesregierung)",
       "table": {
         "role": "Rolle",
         "name": "Name",
-        "responsibilities": "Ressorts & Staatssekretäre"
+        "responsibilities": "Ressorts"
       }
     },
     "current_senate": {
@@ -143,7 +144,7 @@
     },
     "current_supreme_court": {
       "title": "Aktuelle Justiz & Verfassungsgericht",
-      "content": "<strong>Oberster Richter des Commonwealth (Chief Justice):</strong> Chief Justice Mig (@migaspincasterwill)<br /><strong>Richter des Commonwealth:</strong> Chief Justice Mig, H.R.H. Damian Ramirez-Casterwill, Diamond Slashear<br /><strong>Verfassungsgerichtssenat:</strong> Chief Justice Mig, SM Kaiser Furnovsky I., Stellv. PM &amp; Parlamentssprecher Azurkapro"
+      "content": "<strong>Oberster Richter des Commonwealth (Chief Justice):</strong> Chief Justice Mig (@migaspincasterwill)<br /><strong>Richter des Commonwealth:</strong> Chief Justice Mig, H.R.H. Damian Ramirez-Casterwill, Diamond Slashear<br /><strong>Verfassungsgerichtssenat:</strong> Chief Justice Mig, SM Kaiser Furnovsky I., Kommissarischer PM Azurkapro"
     },
     "structure": {
       "title": "Politische Struktur",
@@ -168,26 +169,25 @@
       }
     },
     "roles": {
-      "prime_minister": "Premierminister",
+      "acting_pm": "Kommissarischer Premierminister",
+      "pm_on_leave": "Premierminister (beurlaubt)",
       "deputy_pm": "Stellvertretender Premierminister",
       "minister": "Minister",
       "senator": "Präsident der Nationalversammlung (Sprecher)",
       "deputy_senator": "Alliance for Furnovskyland (9 Sitze, 61,7 %)",
       "observer_internal": "United Conservative Coalition (6 Sitze, 38,3 %)",
       "observer_foreign": "Letzter scheidender Senat (Sept.–Okt. 2026)",
-      "observer_minecraft": "Gewählte Siedlungsbürgermeister (2026)",
-      "observer_constitutional": "Verfassungsangelegenheiten",
-      "observer_recruitment": "Rekrutierungsangelegenheiten"
+      "observer_minecraft": "Gewählte Siedlungsbürgermeister (2026)"
     },
     "duties": {
-      "efficiency_internal": "Inneres & Arbeit. Staatssekretäre: Szabika (Konfiguration), Shadow (Verfassung), Balázs (Bot-Entwicklung)",
-      "finance_justice_infra": "Finanzen. Staatssekretäre: Barakk (Finanz- & Eigentumsrecht), Winter (Systemmodellierung)",
-      "defense": "Justiz, Verteidigung & Sicherheit. Staatssekretäre: Rumlibáttya, Dr. Montevideo, Mr. Heisenberg, Dr. Attikasp, Hasi",
-      "education_health_welfare": "Bildung & Gesundheit. Staatssekretär: Koffie (Schulabteilung)",
-      "foreign": "Auswärtiges. Staatssekretäre: Karl Marx (Bilaterale Beziehungen), Prinz Matthew (Diplomatisches Personal)",
-      "culture": "Infrastruktur, Religion & Kultur. Staatssekretär: Raymond / Uisztanosz",
-      "communication": "Kommunikation. Staatssekretär: Adam K (Servergeschichtsforschung)",
-      "media": "Medienangelegenheiten. Staatssekretäre: Ármin (Boulevardmedien), Faember4 (Öffentlichkeitsarbeit)"
+      "finance_education_justice": "Finanzen, Bildung & Gesundheit; Justiz",
+      "internal_work": "Inneres; Arbeit",
+      "infrastructure_media": "Infrastruktur; Medienangelegenheiten",
+      "defense_technology": "Verteidigung & Sicherheit; Technologie",
+      "foreign": "Auswärtiges",
+      "statistics": "Statistik",
+      "religion_culture": "Religion & Kultur",
+      "communication": "Kommunikation"
     }
   },
   "culture": {
@@ -361,16 +361,6 @@
           "desc": "Konturenkarte von Inner-Furnovskyland für Kartografie und Regionalplanung."
         }
       }
-    },
-    "contact": {
-      "title": "Kontakt",
-      "form": {
-        "name": "Name:",
-        "email": "E-Mail:",
-        "subject": "Betreff:",
-        "message": "Nachricht:",
-        "submit": "Senden"
-      }
     }
   },
   "minecraft": {
@@ -391,27 +381,20 @@
       "unknown": "Unbekannt"
     },
     "gallery": {
-      "title": "Galerie"
-    }
+      "title": "Galerie",
+      "open": "In voller Größe ansehen: {name}",
+      "coat": "Das kaiserliche Wappen, aus Blöcken über den Hügeln gebaut",
+      "church": "Die katholische Kirche St. Elisabeth mit rosa Kirschbäumen davor",
+      "embassy": "Das Gebäude der malaysischen Botschaft mit einem Schriftzug aus Blöcken"
+    },
+    "bannerAlt": "Furnovskyland Minecraft-Server"
   },
   "footer": {
     "contact": {
-      "title": "Kontakt",
-      "email": "info@furnovskyland.com",
-      "discord": "@furnovsky963",
-      "facebook": "bence.bagosi.666"
+      "discord": "@furnovsky963"
     },
     "quickLinks": {
-      "title": "Schnelllinks",
-      "privacy": "Datenschutz",
-      "imprint": "Impressum",
-      "contact": "Kontakt"
-    },
-    "openingHours": {
-      "title": "Öffnungszeiten",
-      "weekdays": "Montag - Freitag: N/A",
-      "saturday": "Samstag: N/A",
-      "sunday": "Sonntag: N/A"
+      "title": "Schnelllinks"
     },
     "copyright": "Nationales Föderationsreich Furnovskyland",
     "maintainedBy": "Betreut von"
@@ -653,7 +636,8 @@
         "name": "25.-26. Dez.",
         "desc": "Weihnachten (Feiertag, Besuchstag)"
       }
-    }
+    },
+    "calendarTitle": "Kalender"
   },
   "vote": {
     "pageTitle": "Abstimmungen",
@@ -689,7 +673,11 @@
     "results": "Ergebnis",
     "resultsHidden": "Das Ergebnis wird nach dem Ende angezeigt.",
     "resultsRestricted": "Das Ergebnis dieser Abstimmung ist eingeschränkt und nur für berechtigte Mitglieder auf der Website sichtbar.",
-    "ballots": "{n} Stimmen",
+    "ballots": {
+      "one": "{n} Stimme",
+      "few": "{n} Stimmen",
+      "other": "{n} Stimmen"
+    },
     "elected": "Gewählt",
     "round": "Runde {n}",
     "exhausted": "Keine weitere Präferenz",
@@ -711,12 +699,51 @@
       "simple": "Einfache Mehrheit",
       "two_thirds": "Zweidrittelmehrheit"
     },
-    "quorum": "Quorum: {n} Stimmen",
+    "quorum": "Quorum: {ballots}",
     "announce": {
       "opened": "🗳️ Neue Abstimmung: {title}",
       "result": "📊 Ergebnis: {title}",
       "vetoed": "⛔ Veto: {title}",
       "final": "✅ Endgültig: {title}"
+    },
+    "seats": {
+      "one": "{n} Sitz",
+      "few": "{n} Sitze",
+      "other": "{n} Sitze"
+    },
+    "all": "Alle Abstimmungen",
+    "openTo": "Stimmberechtigt: {roles}",
+    "onlyAdminsSee": "Nur Seine Majestät der Kaiser und die Admins können das Ergebnis dieser Abstimmung sehen.",
+    "onlyEligibleSee": "Nur Mitglieder mit einer Discord-Rolle, die hier abstimmen darf, können das Ergebnis sehen.",
+    "jump": {
+      "elections": "Wahlen und Referenden",
+      "campaigns": "Wahlplakate",
+      "roles": "Wer darf was"
+    },
+    "live": {
+      "badgePublic": "Öffentlicher Zwischenstand",
+      "badgeAdmin": "Live-Vorschau der Kanzlei (nur für Admins)",
+      "leading": "Derzeit vorn: {names}",
+      "level": "Derzeit gleichauf: {names}",
+      "none": "Noch keine Stimmen",
+      "quorum": "Quorum noch nicht erreicht"
+    },
+    "errors": {
+      "empty": "Wähle eine Option, bevor du abstimmst.",
+      "emptyRank": "Nummeriere mindestens eine Option.",
+      "duplicateRank": "Zwei Optionen haben dieselbe Nummer. Gib jeder Option eine eigene Nummer."
+    },
+    "charts": {
+      "share": "Stimmenanteile",
+      "pie": "Kreisdiagramm der Stimmenanteile",
+      "seatsTitle": "Sitze ({n})",
+      "method": "D'Hondt-Verfahren",
+      "seats": "Sitze",
+      "byList": "Sitze nach Liste",
+      "byParty": "Sitze nach Partei",
+      "partyBreakdown": "8 AfF (rot) · 1 unabhängig (grau) · 5 CCP (weiß) · 1 UF (orange)",
+      "decidedShare": "Nur der Anteil der Ja- und Nein-Stimmen. Enthaltungen zählen nicht für die Mehrheit.",
+      "multiShare": "Auf jedem Stimmzettel sind bis zu {n} Optionen möglich, daher kann die Summe der Anteile über 100 % liegen."
     }
   },
   "admin": {
@@ -736,7 +763,12 @@
       "closesAt": "Ende",
       "majority": "Benötigte Mehrheit",
       "quorum": "Mindestanzahl an Stimmen (leer = keine)",
-      "vetoHours": "Veto-Frist des Kaisers in Stunden (0 = keine)"
+      "vetoHours": "Veto-Frist des Kaisers in Stunden (0 = keine)",
+      "channel": "Discord-Kanal für Bekanntmachungen",
+      "channelDefault": "Standard-Webhook (DISCORD_WEBHOOK_URL)",
+      "seats": "Nach D'Hondt zu verteilende Sitze (0 = keine, 15 = Parlament)",
+      "presets": "Schnellauswahl: wer abstimmen darf",
+      "visibility": "Sichtbarkeit der Ergebnisse auf der Website (wer Ergebnisse und Grafiken sehen darf)"
     },
     "saveDraft": "Entwurf speichern",
     "publish": "Veröffentlichen",
@@ -778,10 +810,296 @@
       "dates": "Das Ende muss nach dem Beginn und in der Zukunft liegen.",
       "maxPicks": "Die Anzahl muss zwischen 1 und der Anzahl der Optionen liegen.",
       "locked": "Diese Abstimmung ist veröffentlicht und kann nicht mehr bearbeitet werden.",
-      "quorum": "Die Mindestanzahl an Stimmen muss eine ganze Zahl über 0 sein."
+      "quorum": "Die Mindestanzahl an Stimmen muss eine ganze Zahl über 0 sein.",
+      "duplicateOptions": "Zwei Optionen sind gleich. Jede Option braucht einen eigenen Text."
+    },
+    "actions": "Aktion",
+    "deleteDraftConfirm": "Diesen Entwurf löschen? Dies kann nicht rückgängig gemacht werden.",
+    "requiredNote": "Mit * markierte Felder sind Pflichtfelder.",
+    "rolesMissing": "Diese Rollen stehen nicht auf der Rollenliste des Discord-Servers und können daher nicht gespeichert werden: {roles}. Wähle eine andere Vorgabe oder entferne sie. Bleibt keine Rolle übrig, dürfen alle Mitglieder abstimmen.",
+    "rolesRemove": "Diese Rollen entfernen",
+    "roster": {
+      "eyebrow": "Parlamentsliste",
+      "title": "Die 15 Sitze vergeben",
+      "subtitle": "Klicke auf einen Sitz im Diagramm oder in der Liste unten, um Mitglied, Discord-ID, Partei, Lager oder Ministerium festzulegen."
     }
   },
   "auth": {
-    "loginError": "Anmeldung fehlgeschlagen. Bitte erneut versuchen."
+    "loginError": "Anmeldung fehlgeschlagen. Bitte erneut versuchen.",
+    "expired": "Deine Anmeldung ist abgelaufen oder dir fehlt der nötige Rang. Melde dich in einem neuen Tab erneut an und versuche es dann hier noch einmal."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Unter dieser Adresse gibt es keine Seite. Sie wurde möglicherweise verschoben oder entfernt.",
+    "home": "Zur Startseite"
+  },
+  "governance": {
+    "channels": {
+      "elections": {
+        "category": "Politik: Wahlen",
+        "description": "Parlaments- und Bürgermeisterwahlen sowie andere Bekanntmachungen zu Abstimmungen"
+      },
+      "citizenPolls": {
+        "category": "Politik: Referenden",
+        "description": "Nationale Referenden nach Artikel 9 und Bürgerumfragen"
+      },
+      "parliament": {
+        "category": "Politik: Nationalversammlung",
+        "description": "Gesetzentwürfe, Vertrauensanträge und Abstimmungen über Kardinalgesetze in der 15-köpfigen Nationalversammlung"
+      },
+      "gazette": {
+        "category": "Politik: Verkündung",
+        "description": "Verkündete Gesetze, Verfassungsänderungen und kaiserliche Zustimmungen"
+      },
+      "throneHall": {
+        "category": "Bekanntmachungen: der Kaiser",
+        "description": "Kaiserliche Erlasse, Sanctio-Regia-Mitteilungen und Staatsproklamationen"
+      },
+      "ministry": {
+        "category": "Bekanntmachungen: die Regierung",
+        "description": "Kabinettsbeschlüsse und Ministerialerlasse"
+      },
+      "senate": {
+        "category": "Archiv: ehemaliger Senat",
+        "description": "Der alte Senatskanal, archiviert seit der Verfassung vom 24. Oktober 2026"
+      }
+    },
+    "presets": {
+      "everyone": {
+        "label": "Alle verifizierten Servermitglieder",
+        "description": "Jedes verifizierte Servermitglied (Quarantine und Unverified sind immer ausgeschlossen)"
+      },
+      "citizens": {
+        "label": "Bürger von Furnovskyland",
+        "description": "Allgemeine Wahlen, Kommunalwahlen und Referenden nach Artikel 9"
+      },
+      "parliament": {
+        "label": "Nationalversammlung (Abgeordnete und Sprecher)",
+        "description": "Die 15 gewählten Abgeordneten und der Sprecher, für Gesetzentwürfe und Kardinalgesetze"
+      },
+      "cabinet": {
+        "label": "Kabinett (Premierminister und Minister)",
+        "description": "Premierminister, Stellvertreter, Minister und Staatssekretäre"
+      },
+      "supremeCourt": {
+        "label": "Richter des Obersten Gerichtshofs",
+        "description": "Oberster Richter und Mitglieder des Verfassungsgerichts, für Abstimmungen des Gerichts und zur Verfassungsprüfung"
+      },
+      "senate": {
+        "label": "Ehemaliger Senat",
+        "description": "Senatoren und der Senatspräsident, für archivierte Abstimmungen des Oberhauses"
+      }
+    },
+    "visibility": {
+      "after_close": {
+        "label": "Bis zum Ende verborgen, danach öffentlich (Standard)",
+        "short": "Nach dem Ende öffentlich",
+        "description": "Während der Abstimmung sieht niemand den Stand. Nach dem Ende werden das Kreisdiagramm und das D'Hondt-Sitzdiagramm öffentlich."
+      },
+      "live_public": {
+        "label": "Öffentlicher Live-Stand während und nach der Abstimmung",
+        "short": "Öffentliche Live-Ergebnisse",
+        "description": "Alle können während der Abstimmung den aktuellen Stand, die Prozentwerte und die voraussichtlichen Sitze sehen."
+      },
+      "live_admin_only": {
+        "label": "Kaiser und Admins sehen es live, nach dem Ende öffentlich",
+        "short": "Admins sehen es live, danach öffentlich",
+        "description": "Der Kaiser und die Votum Admins können den Stand während der Abstimmung verfolgen. Alle anderen sehen das Ergebnis nach dem Ende."
+      },
+      "eligible_only": {
+        "label": "Nur Stimmberechtigte und Admins",
+        "short": "Nur für Stimmberechtigte und Admins",
+        "description": "Nur Mitglieder mit einer Discord-Rolle, die hier abstimmen darf (zum Beispiel Abgeordnete bei einer Verfahrensabstimmung), und Admins können das Ergebnis sehen."
+      },
+      "admin_only": {
+        "label": "Nur der Kaiser und die Admins",
+        "short": "Nur für Kaiser und Admins",
+        "description": "Nur der Kaiser, die Votum Admins, der Webmaster und die Moderatoren können das Ergebnis sehen."
+      }
+    }
+  },
+  "parliament": {
+    "eyebrow": "III. Bundesparlament · 15 Sitze, D'Hondt",
+    "government": "Regierung",
+    "opposition": "Opposition",
+    "bySide": "Regierung und Opposition ({seats})",
+    "byParty": "Sitze nach Partei ({seats})",
+    "sideSummary": "Regierung ({gov}, rot) · Opposition ({opp}, blau)",
+    "hint": "Klicke auf einen Sitz, um zu sehen, wer ihn innehat, oder um ihn zu vergeben",
+    "seat": "Sitz Nr. {n}",
+    "seatRange": "Sitze Nr. {from}–{to}",
+    "edit": "Sitz Nr. {n} bearbeiten",
+    "closeEditor": "Editor schließen",
+    "save": "Sitz Nr. {n} speichern",
+    "note": "Die Sitze werden gemäß der Verfassung vom 24. Oktober 2026 nach dem D'Hondt-Verfahren verteilt. Der Kaiser, die Admins und die Parlamentsführung können sie ändern, wenn jemand ersetzt wird.",
+    "fields": {
+      "name": "Name des Mitglieds (RP- oder Anzeigename)",
+      "userId": "Discord-Benutzer-ID",
+      "party": "Politische Partei",
+      "side": "Lager",
+      "role": "Amt im Kabinett oder Parlament",
+      "color": "Farbe des Sitzes"
+    },
+    "errors": {
+      "required": "Gib Namen und Partei an."
+    }
+  },
+  "colors": {
+    "red": "Rot",
+    "white": "Weiß",
+    "orange": "Orange",
+    "grey": "Grau",
+    "blue": "Blau",
+    "green": "Grün",
+    "crimson": "Karmesinrot",
+    "royalBlue": "Königsblau",
+    "emerald": "Smaragdgrün",
+    "slate": "Schiefergrau",
+    "independentPartner": "Unabhängig / Partner",
+    "independentOther": "Unabhängig / Sonstige"
+  },
+  "campaigns": {
+    "eyebrow": "Aus #campaigns",
+    "title": "Kampagnen und Wahlprogramme",
+    "subtitle": "Parteiplakate, Koalitionslisten und Wahlprogramme aus den Parlaments-, Senats- und Kommunalwahlen in Furnovskyland. Kandidierende und Parteivorsitzende können unten neue Beiträge veröffentlichen.",
+    "all": "Alle Kampagnen ({n})",
+    "filter": "Nach Wahl filtern",
+    "new": "Plakat oder Programm veröffentlichen",
+    "cancel": "Abbrechen",
+    "formTitle": "Kampagnenbeitrag veröffentlichen",
+    "publish": "Veröffentlichen",
+    "view": "Plakat ansehen",
+    "by": "Veröffentlicht von",
+    "remove": "Entfernen",
+    "removeConfirm": "Diesen Kampagnenbeitrag entfernen? Dies kann nicht rückgängig gemacht werden.",
+    "fields": {
+      "election": "Wahl",
+      "party": "Partei oder Koalition",
+      "title": "Überschrift oder Slogan",
+      "body": "Wahlprogramm",
+      "image": "Bildadresse des Plakats (optional)",
+      "color": "Parteifarbe"
+    },
+    "hints": {
+      "electionDefault": "Parlamentswahl",
+      "election": "z. B. Parlamentswahl Dezember 2026",
+      "party": "z. B. Alliance for Furnovskyland (AfF)",
+      "title": "z. B. Gemeinsam schaffen wir das!",
+      "body": "Wofür du stehst und was du nach der Wahl vorhast ...",
+      "image": "https://cdn.discordapp.com/... oder /campaigns/..."
+    },
+    "errors": {
+      "required": "Gib Wahl, Partei und Überschrift an.",
+      "image": "Diese Bildadresse kann nicht verwendet werden. Nutze einen https-Link von cdn.discordapp.com oder media.discordapp.net oder einen Pfad auf dieser Website, etwa /campaigns/poster.png."
+    }
+  },
+  "permissions": {
+    "eyebrow": "Berechtigungen",
+    "title": "Wer auf der Website was darf",
+    "subtitle": "Was du hier tun kannst, hängt von deinen Rollen auf dem Furnovskyland-Discord-Server ab. Die Website prüft sie live über den Server-Bot. Die Tabellen unten zeigen jede Rolle und ihre Rechte.",
+    "rolesTitle": "Was jede Discord-Rolle auf der Website darf",
+    "synced": "Mit Discord abgeglichen",
+    "rolesRegion": "Discord-Rollen und Website-Berechtigungen",
+    "votesTitle": "Abstimmungsarten, Kanäle und wer die Ergebnisse sieht",
+    "constitution": "Gemäß der Verfassung",
+    "votesRegion": "Abstimmungsarten und Sichtbarkeit der Ergebnisse",
+    "universal": "(allgemeines Wahlrecht)",
+    "columns": {
+      "group": "Gruppe",
+      "roles": "Discord-Rolle(n)",
+      "website": "Rechte auf der Website",
+      "voteType": "Art der Abstimmung",
+      "channel": "Discord-Kanal",
+      "voters": "Wer abstimmen darf",
+      "rule": "Regel",
+      "visibility": "Wer das Ergebnis sieht"
+    },
+    "tiers": {
+      "emperor": {
+        "name": "Kaiser",
+        "can": [
+          "Jede Wahl und jedes Referendum anlegen, bearbeiten, planen, absagen und löschen",
+          "Gegen ein angenommenes Gesetz während der Veto-Frist nach der Abstimmung ein Veto einlegen (Sanctio Regia)",
+          "Alle 15 Sitze im Parlamentsdiagramm und die Kabinettsliste vergeben und ändern",
+          "Jeden Live-Stand, jede eingeschränkte Abstimmung und die Warnhinweise zu Abstimmenden sehen"
+        ]
+      },
+      "admins": {
+        "name": "Admins",
+        "can": [
+          "Die Seite /admin/ nutzen, den Discord-Kanal für Bekanntmachungen wählen und festlegen, wer Ergebnisse sieht",
+          "Warnhinweise zu Abstimmenden prüfen (gemeinsames Geräte-Cookie, gemeinsamer IP-Hash, neues Konto, kürzlicher Serverbeitritt)",
+          "Betrügerische oder doppelte Stimmen vor dem Ende annullieren und Testabstimmungen entfernen",
+          "Sitzverteilung im Parlament ändern und Kampagnenbeiträge moderieren"
+        ]
+      },
+      "leaders": {
+        "name": "Regierungs- und Parlamentsführung",
+        "can": [
+          "Die 15 Parlamentssitze im Sitzdiagramm vergeben und ändern, wenn Abgeordnete oder Minister wechseln",
+          "Kampagnenbeiträge der Koalition und der Regierung veröffentlichen",
+          "In öffentlichen Referenden sowie in eingeschränkten Regierungs- und Parlamentsabstimmungen abstimmen"
+        ]
+      },
+      "members": {
+        "name": "Abgeordnete und Minister",
+        "can": [
+          "Einen festen Sitz im Diagramm des III. Bundesparlaments mit 15 Sitzen innehaben, samt Ressort",
+          "In eingeschränkten Parlamentsabstimmungen abstimmen (Gesetzentwürfe, Verfassungsänderungen und Vertrauensanträge)",
+          "Die auf ihre Kammer beschränkten Ergebnisse sehen und während Wahlen Wahlprogramme veröffentlichen"
+        ]
+      },
+      "parties": {
+        "name": "Parteivorsitzende und Kandidierende",
+        "can": [
+          "Parteiprogramme, Koalitionslisten und Wahlplakate im Kampagnenbereich veröffentlichen",
+          "Eigene Kampagnenbeiträge entfernen oder ersetzen"
+        ]
+      },
+      "citizens": {
+        "name": "Bürger",
+        "can": [
+          "Sich mit Discord anmelden und bei Parlaments- und Kommunalwahlen sowie Referenden geheim abstimmen",
+          "Ihre Stimme jederzeit ändern, solange die Abstimmung offen ist",
+          "Alle öffentlichen Ergebnisse sehen, auch die Kreisdiagramme und D'Hondt-Sitzdiagramme"
+        ]
+      },
+      "restricted": {
+        "name": "Nicht verifizierte und eingeschränkte Konten",
+        "can": [
+          "Können die öffentlichen Seiten lesen, darunter Geschichte, Rechtsarchiv und öffentliche Wahlergebnisse",
+          "Können sich erst nach der Grenzprüfung zum Abstimmen anmelden und eine Stimme abgeben"
+        ]
+      }
+    },
+    "votes": {
+      "parliamentary": {
+        "type": "Parlamentswahl (15 Sitze)",
+        "rule": "Eine Partei- oder Koalitionsliste wählbar; 15 Sitze werden nach D'Hondt verteilt",
+        "visibility": "Während der Abstimmung verborgen; Kreis- und Sitzdiagramm danach öffentlich"
+      },
+      "referendum": {
+        "type": "Nationales Referendum (Art. 9)",
+        "rule": "Ja / Nein / Enthaltung; nur mit Quorum gültig (>50 % der Zielschwelle)",
+        "visibility": "Während der Abstimmung verborgen (oder je nach Einstellung live öffentlich); danach öffentlich"
+      },
+      "bill": {
+        "type": "Einfacher Gesetzentwurf (Art. 5)",
+        "rule": "Einfache Mehrheit (>50 % der Anwesenden, Quorum ≥ 8 Abgeordnete), danach eine Sanctio-Regia-Frist von 120 Stunden",
+        "visibility": "Kaiser und Admins sehen es live; nach dem Ende öffentlich in #federal-gazette"
+      },
+      "cardinal": {
+        "type": "Kardinalgesetz oder Verfassungsänderung (Art. S, Art. 5 Abs. 4)",
+        "rule": "Zweidrittelmehrheit (≥2/3 der Abgeordneten), danach kaiserliche Zustimmung in #throne-hall",
+        "visibility": "Kaiser und Admins sehen es live; nach der Verkündung öffentlich"
+      },
+      "mayor": {
+        "type": "Bürgermeisterwahl (Art. 32)",
+        "rule": "Einfache Wahl oder Präferenzwahl (IRV); Amtszeit 5 Monate",
+        "visibility": "Während der Abstimmung verborgen; Kreisdiagramm danach öffentlich"
+      }
+    },
+    "nonMembers": "Nichtmitglieder",
+    "then": "danach"
   }
 }

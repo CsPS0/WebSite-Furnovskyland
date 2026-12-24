@@ -1,14 +1,10 @@
 "use client";
 
-import { useActionState, useState, useSyncExternalStore } from "react";
+import { useActionState, useRef, useState, useSyncExternalStore } from "react";
 import { CircleAlert, Eye, Hash, Shield } from "lucide-react";
 import { saveElection, type SaveState } from "@/app/actions/admin";
 import type { ResultsVisibility } from "@/db/schema";
-import {
-  DISCORD_VOTE_CHANNELS,
-  RESULTS_VISIBILITY_OPTIONS,
-  ROLE_ACCESS_PRESETS,
-} from "@/lib/governance-config";
+import { DISCORD_ROLE_NAMES, DISCORD_VOTE_CHANNELS, LAW_VOTE_DEFAULTS, ROLE_ACCESS_PRESETS } from "@/lib/governance-config";
 import type { Dictionary } from "@/lib/i18n";
 import { fmt } from "@/lib/i18n-config";
 
@@ -37,7 +33,11 @@ type Props = {
   t: Dictionary["admin"];
   types: Dictionary["vote"]["types"];
   majorities: Dictionary["vote"]["majority"];
+  gov: Dictionary["governance"];
 };
+
+/** The star on a required field's label; screen readers already get "required" from the field itself. */
+const Star = () => <span aria-hidden className="text-secondary"> *</span>;
 
 const noop = () => () => {};
 
@@ -57,35 +57,51 @@ function DateTimeField({ name, label, initial }: { name: string; label: string; 
 
   return (
     <label className="block">
-      <span className="label">{label}</span>
+      <span className="label">{label}<Star /></span>
       <input type="datetime-local" required value={local} onChange={(e) => setEdited(e.target.value)} className="input" />
       <input type="hidden" name={name} value={iso} />
     </label>
   );
 }
 
-export function ElectionForm({ lang, roles, draft, t, types, majorities }: Props) {
+export function ElectionForm({ lang, roles, draft, t, types, majorities, gov }: Props) {
   const [state, action, pending] = useActionState<SaveState, FormData>(saveElection, null);
   const [type, setType] = useState<Draft["type"]>(draft?.type ?? "single");
   const [selectedRoles, setSelectedRoles] = useState<string[]>(draft?.eligibleRoleIds ?? []);
   const [announceChannelId, setAnnounceChannelId] = useState<string>(draft?.announceChannelId ?? "852198106627047474");
   const [resultsVisibility, setResultsVisibility] = useState<ResultsVisibility>(draft?.resultsVisibility ?? "after_close");
   const f = t.fields;
+  // Roles that Discord doesn't list have no checkbox below. Without this they would vanish on save, and no role means everyone can vote.
+  const missing = selectedRoles.filter((id) => !roles.some((r) => r.id === id));
+  const removeMissing = useRef<HTMLButtonElement>(null);
 
   const toggleRole = (roleId: string) => {
     setSelectedRoles((prev) => (prev.includes(roleId) ? prev.filter((id) => id !== roleId) : [...prev, roleId]));
   };
 
-  const activeVis = RESULTS_VISIBILITY_OPTIONS.find((o) => o.value === resultsVisibility) ?? RESULTS_VISIBILITY_OPTIONS[0];
+  const isLaw = type === "law";
+  // A draft keeps its own numbers, but only for the kind of vote it was saved as: other votes have no veto window.
+  const saved = draft && (draft.type === "law") === isLaw ? draft : null;
+
   const activeChan = DISCORD_VOTE_CHANNELS.find((c) => c.id === announceChannelId);
 
   return (
-    <form action={action} onReset={(e) => e.preventDefault()} className="card space-y-6">
+    <form
+      action={action}
+      onReset={(e) => e.preventDefault()}
+      onSubmit={(e) => {
+        if (missing.length === 0) return;
+        e.preventDefault();
+        removeMissing.current?.focus();
+      }}
+      className="card space-y-6"
+    >
       <input type="hidden" name="lang" value={lang} />
       {draft && <input type="hidden" name="id" value={draft.id} />}
+      <p className="text-sm text-muted">{t.requiredNote}</p>
 
       <label className="block">
-        <span className="label">{f.title}</span>
+        <span className="label">{f.title}<Star /></span>
         <input name="title" required maxLength={200} defaultValue={draft?.title} className="input" />
       </label>
 
@@ -120,7 +136,7 @@ export function ElectionForm({ lang, roles, draft, t, types, majorities }: Props
         <label className="block">
           <span className="label flex items-center gap-1.5">
             <Hash className="size-4 text-secondary" />
-            Discord channel for announcements
+            {f.channel}
           </span>
           <select
             name="announceChannelId"
@@ -128,34 +144,34 @@ export function ElectionForm({ lang, roles, draft, t, types, majorities }: Props
             onChange={(e) => setAnnounceChannelId(e.target.value)}
             className="input"
           >
-            <option value="">Default Webhook (DISCORD_WEBHOOK_URL)</option>
+            <option value="">{f.channelDefault}</option>
             {DISCORD_VOTE_CHANNELS.map((ch) => (
               <option key={ch.id} value={ch.id}>
-                {ch.name} — {ch.category}
+                {ch.name} — {gov.channels[ch.key].category}
               </option>
             ))}
           </select>
-          {activeChan && <span className="mt-1 block text-xs text-muted">{activeChan.description}</span>}
+          {activeChan && <span className="mt-1 block text-xs text-muted">{gov.channels[activeChan.key].description}</span>}
         </label>
       </div>
 
       {type !== "law" && (
         <label className="block">
-          <span className="label">{f.options}</span>
+          <span className="label">{f.options}<Star /></span>
           <textarea name="options" rows={5} required defaultValue={draft?.options.join("\n")} className="input" />
         </label>
       )}
 
       {type === "multi" && (
         <label className="block">
-          <span className="label">{f.maxPicks}</span>
+          <span className="label">{f.maxPicks}<Star /></span>
           <input name="maxPicks" type="number" min={1} required defaultValue={draft?.maxPicks ?? 2} className="input w-32" />
         </label>
       )}
 
       {type !== "law" && (
         <label className="block">
-          <span className="label">Seats to share out by D&apos;Hondt (0 for none, 15 for Parliament)</span>
+          <span className="label">{f.seats}</span>
           <input name="seats" type="number" min={0} max={50} defaultValue={draft?.seats ?? 0} className="input w-32" />
         </label>
       )}
@@ -164,9 +180,9 @@ export function ElectionForm({ lang, roles, draft, t, types, majorities }: Props
         <div>
           <span className="label flex items-center gap-1.5">
             <Shield className="size-4 text-secondary" />
-            Quick presets: who can vote
+            {f.presets}
           </span>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div role="group" aria-label={f.presets} className="mt-2 flex flex-wrap gap-2">
             {ROLE_ACCESS_PRESETS.map((preset) => {
               const isSelected =
                 preset.roleIds.length === selectedRoles.length &&
@@ -175,15 +191,16 @@ export function ElectionForm({ lang, roles, draft, t, types, majorities }: Props
                 <button
                   key={preset.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedRoles([...preset.roleIds])}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                     isSelected
                       ? "border-secondary bg-secondary text-white shadow-xs"
                       : "border-border bg-surface text-heading hover:border-secondary/60"
                   }`}
-                  title={preset.description}
+                  title={gov.presets[preset.id].description}
                 >
-                  {preset.label}
+                  {gov.presets[preset.id].label}
                 </button>
               );
             })}
@@ -215,13 +232,32 @@ export function ElectionForm({ lang, roles, draft, t, types, majorities }: Props
               );
             })}
           </div>
+          {missing.length > 0 && (
+            <div role="alert" className="mt-4 space-y-3 rounded-lg border border-red-600/40 bg-red-600/5 p-4 text-sm">
+              <p className="flex items-start gap-2 text-red-700 dark:text-red-400">
+                <CircleAlert className="mt-0.5 size-5 shrink-0" />
+                {fmt(t.rolesMissing, { roles: missing.map((id) => DISCORD_ROLE_NAMES[id] ?? id).join(", ") })}
+              </p>
+              <button
+                ref={removeMissing}
+                type="button"
+                onClick={() => setSelectedRoles((prev) => prev.filter((id) => !missing.includes(id)))}
+                className="btn-ghost px-3 py-1.5 text-sm"
+              >
+                {t.rolesRemove}
+              </button>
+              {missing.map((id) => (
+                <input key={id} type="hidden" name="roles" value={id} />
+              ))}
+            </div>
+          )}
         </fieldset>
       </div>
 
       <label className="block rounded-xl border border-border bg-bg-alt/40 p-4">
         <span className="label flex items-center gap-1.5">
           <Eye className="size-4 text-secondary" />
-          Website Results Visibility (Who Can See the Results &amp; Graphs)
+          {f.visibility}
         </span>
         <select
           name="resultsVisibility"
@@ -229,13 +265,13 @@ export function ElectionForm({ lang, roles, draft, t, types, majorities }: Props
           onChange={(e) => setResultsVisibility(e.target.value as ResultsVisibility)}
           className="input mt-1"
         >
-          {RESULTS_VISIBILITY_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
+          {(Object.keys(gov.visibility) as ResultsVisibility[]).map((value) => (
+            <option key={value} value={value}>
+              {gov.visibility[value].label}
             </option>
           ))}
         </select>
-        <span className="mt-1.5 block text-xs text-muted">{activeVis.description}</span>
+        <span className="mt-1.5 block text-xs text-muted">{gov.visibility[resultsVisibility].description}</span>
       </label>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -255,18 +291,32 @@ export function ElectionForm({ lang, roles, draft, t, types, majorities }: Props
         )}
         <label className="block">
           <span className="label">{f.quorum}</span>
-          <input name="quorum" type="number" min={1} defaultValue={draft?.quorum ?? ""} className="input" />
+          <input
+            key={isLaw ? "law" : "other"}
+            name="quorum"
+            type="number"
+            min={1}
+            defaultValue={(saved ? saved.quorum : isLaw ? LAW_VOTE_DEFAULTS.quorum : null) ?? ""}
+            className="input"
+          />
         </label>
         {type === "law" && (
           <label className="block">
             <span className="label">{f.vetoHours}</span>
-            <input name="vetoHours" type="number" min={0} max={720} defaultValue={draft?.vetoHours ?? 48} className="input" />
+            <input
+              name="vetoHours"
+              type="number"
+              min={0}
+              max={720}
+              defaultValue={saved?.vetoHours ?? LAW_VOTE_DEFAULTS.vetoHours}
+              className="input"
+            />
           </label>
         )}
       </div>
 
       {state?.error && (
-        <p role="alert" className="flex items-center gap-2 text-red-600 dark:text-red-400">
+        <p role="alert" className="flex items-center gap-2 text-red-700 dark:text-red-400">
           <CircleAlert className="size-5 shrink-0" /> {state.error}
         </p>
       )}
@@ -281,7 +331,8 @@ export function ElectionForm({ lang, roles, draft, t, types, majorities }: Props
           className="btn-primary"
           disabled={pending}
           onClick={(e) => {
-            if (!confirm(t.publishConfirm)) e.preventDefault();
+            if (missing.length > 0) return; // onSubmit points to the problem
+            if (!e.currentTarget.form!.reportValidity() || !confirm(t.publishConfirm)) e.preventDefault();
           }}
         >
           {t.publish}

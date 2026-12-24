@@ -21,6 +21,13 @@
   --color-heading: #3d0812;
   --color-link: #6e1222;
   --color-glass: rgb(247 244 238 / 0.92);
+  --color-focus: var(--color-secondary);
+
+  /* Derived from the tokens above, so they follow the theme. */
+  --color-bg-alt: var(--color-surface-alt);
+  --color-accent-light: color-mix(in srgb, var(--color-accent) 70%, white);
+  /* Crimson as text; the dark theme needs a lighter one than it uses for buttons. */
+  --text-color-secondary: var(--color-secondary);
 }
 
 :root {
@@ -43,6 +50,8 @@
   --color-heading: #f8f3e9;
   --color-link: #e5c158;
   --color-glass: rgb(17 12 15 / 0.92);
+  --color-focus: var(--color-accent);
+  --text-color-secondary: #f27a8c;
   color-scheme: dark;
 }
 
@@ -50,6 +59,15 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+  }
+  /* Icons keep their size beside long text. */
+  .lucide {
+    flex-shrink: 0;
+  }
+  /* The page behind an open dialog stays where it is. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
   }
   body {
     @apply bg-bg text-text font-sans leading-relaxed antialiased;
@@ -61,7 +79,7 @@
     @apply text-link transition-colors hover:text-secondary;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-2 outline-offset-2 outline-focus;
   }
 }
 
@@ -96,20 +114,17 @@
   .btn-primary {
     @apply btn border border-accent/40 bg-secondary text-white shadow-xs hover:bg-secondary-light hover:text-white;
   }
-  .btn-outline {
-    @apply btn border-2 border-accent bg-transparent text-accent hover:bg-accent hover:text-primary-dark;
-  }
   .btn-ghost {
     @apply btn border border-border bg-surface text-text hover:border-accent hover:text-secondary;
   }
   .input {
-    @apply w-full rounded-lg border border-border bg-bg px-4 py-2.5 text-text focus:border-accent focus:outline-none;
+    @apply w-full rounded-lg border border-border bg-bg px-4 py-2.5 text-text focus:border-focus;
   }
   .label {
     @apply mb-1.5 block font-semibold text-heading;
   }
   .table-wrapper {
-    @apply max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-accent;
+    @apply max-w-full overflow-x-auto focus-visible:-outline-offset-2;
     container-type: inline-size;
   }
   .data-table {
@@ -127,14 +142,44 @@
   .data-table tbody tr:nth-child(even) {
     @apply bg-surface-alt/40;
   }
+  /* Tables marked .stack-table become one block per row where they don't fit; data-label repeats the column name. */
+  @container (width < 42rem) {
+    .stack-table thead {
+      @apply sr-only;
+    }
+    .stack-table tbody,
+    .stack-table tr,
+    .stack-table td {
+      @apply block;
+    }
+    .stack-table tr {
+      @apply border-b border-border py-3 last:border-0;
+    }
+    .stack-table td {
+      @apply border-0 px-6 py-1.5;
+    }
+    .stack-table td:empty {
+      @apply hidden;
+    }
+    .stack-table td[data-label]::before {
+      content: attr(data-label);
+      @apply mb-0.5 block font-sans text-xs font-semibold text-muted;
+    }
+  }
   .rich strong {
     @apply font-semibold text-heading;
   }
   .badge {
     @apply inline-flex items-center rounded-md border border-current/20 px-2.5 py-0.5 text-xs font-semibold tracking-wide;
   }
-  .kicker {
-    @apply mb-2 inline-flex items-center gap-2 text-xs font-bold tracking-widest text-accent uppercase;
+  .badge-gold {
+    @apply inline-flex items-center rounded-md border border-accent/50 bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-heading;
+  }
+  .eyebrow {
+    @apply mb-2 text-xs font-bold tracking-widest text-secondary uppercase;
+  }
+  .skip-link {
+    @apply fixed top-3 left-3 z-60 -translate-y-24 rounded-lg bg-secondary px-4 py-2.5 font-semibold text-white hover:text-white focus:translate-y-0;
   }
 
   /* Vertical timeline used on History */

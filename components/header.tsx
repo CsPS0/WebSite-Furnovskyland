@@ -26,12 +26,13 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-t-2 border-b border-t-accent border-b-border bg-glass backdrop-blur-md">
-      <nav className="page flex max-w-7xl items-center justify-between gap-4 py-3">
+      <nav aria-label={t.nav.main} className="page flex max-w-7xl items-center justify-between gap-4 py-3">
         <Link href={`/${locale}/`} className="flex shrink-0 items-center gap-3 text-heading hover:text-heading">
           <Image src={banner} alt="" className="h-11 w-auto drop-shadow-xs" priority />
           <div className="max-[440px]:sr-only">
             <span className="block font-serif text-lg leading-tight font-bold sm:text-xl">Furnovskyland</span>
-            <span className="hidden text-[11px] font-medium tracking-wider text-muted uppercase sm:block">
+            {/* Beside the full menu there is only room for the English subtitle; the other languages have longer words. */}
+            <span className={`hidden text-[11px] font-medium tracking-wider text-muted uppercase sm:block ${locale === "en" ? "" : "xl:hidden"}`}>
               {t.footer.copyright}
             </span>
           </div>
@@ -50,7 +51,7 @@ export async function Header() {
           <Suspense fallback={<span className="inline-block w-24" />}>
             <UserMenu />
           </Suspense>
-          <MobileNav items={items} label={t.nav.menu} />
+          <MobileNav items={items} label={t.nav.menu} title={t.nav.main} closeLabel={t.nav.closeMenu} />
         </div>
       </nav>
     </header>

@@ -58,7 +58,7 @@ export default async function MinecraftPage() {
           <div className="lg:col-span-5">
             <Image
               src={mcBanner}
-              alt="Furnovskyland Minecraft Server"
+              alt={t.bannerAlt}
               className="rounded-xl border-2 border-accent/50 shadow-lg"
               placeholder="blur"
             />
@@ -117,7 +117,7 @@ export default async function MinecraftPage() {
                       href={settlement.channelHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary dark:hover:text-link"
                     >
                       {settlement.channelLabel}
                       <ExternalLink className="size-3.5" />
@@ -153,7 +153,15 @@ export default async function MinecraftPage() {
 
         <div>
           <h2 className="section-title">{t.gallery.title}</h2>
-          <Gallery images={[mcBanner, church, malasian]} />
+          <Gallery
+            images={[
+              { src: mcBanner, alt: t.gallery.coat },
+              { src: church, alt: t.gallery.church },
+              { src: malasian, alt: t.gallery.embassy },
+            ]}
+            openLabel={t.gallery.open}
+            closeLabel={dict.nav.close}
+          />
         </div>
       </div>
     </section>

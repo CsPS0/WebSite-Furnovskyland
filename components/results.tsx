@@ -1,4 +1,4 @@
-import { fmt, type Dictionary } from "@/lib/i18n";
+import { fmt, plural, type Dictionary } from "@/lib/i18n";
 import { allocateDhondtSeats, type TallyResult } from "@/lib/tally";
 import { HemicycleChart, type HemicycleSeat } from "./hemicycle";
 
@@ -37,7 +37,7 @@ function colorForOption(label: string, index: number, kind?: "yes" | "no" | "abs
     lower.includes("christian-conservative") ||
     lower.includes("ccp")
   ) {
-    return { pie: "#2563eb", seat: "#ffffff" };
+    return { pie: "#2563eb", seat: "#2563eb" };
   }
   if (lower.includes("united furnovskyland") || lower.includes("monarchist") || lower.includes("rfmp")) {
     return { pie: "#ea580c", seat: "#ff8c00" };
@@ -101,7 +101,17 @@ function computePieGeometry(nonZero: PieSlice[], total: number, r: number) {
   });
 }
 
-function CircleGraph({ slices, total, ballotsLabel }: { slices: PieSlice[]; total: number; ballotsLabel: string }) {
+function CircleGraph({
+  slices,
+  total,
+  ballotsLabel,
+  t,
+}: {
+  slices: PieSlice[];
+  total: number;
+  ballotsLabel: string;
+  t: Dictionary["vote"]["charts"];
+}) {
   const nonZero = slices.filter((s) => s.votes > 0);
   if (total <= 0 || nonZero.length === 0) return null;
 
@@ -110,12 +120,12 @@ function CircleGraph({ slices, total, ballotsLabel }: { slices: PieSlice[]; tota
   return (
     <div className="rounded-lg border border-border bg-bg-alt/50 p-5">
       <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
-        <span className="text-xs font-bold tracking-wider text-secondary uppercase">Vote share</span>
+        <span className="text-xs font-bold tracking-wider text-secondary uppercase">{t.share}</span>
         <span className="text-xs font-semibold text-muted">{ballotsLabel}</span>
       </div>
       <div className="grid items-center gap-6 md:grid-cols-[220px_1fr]">
         <div className="mx-auto w-full max-w-[210px]">
-          <svg viewBox="-108 -108 216 216" className="w-full drop-shadow-sm" role="img" aria-label="Election vote share pie chart">
+          <svg viewBox="-108 -108 216 216" className="w-full drop-shadow-sm" role="img" aria-label={t.pie}>
             {renderedSlices.map((s) => (
               <g key={s.key}>
                 <path d={s.pathData} fill={s.color} stroke="#ffffff" strokeWidth={nonZero.length > 1 ? 2 : 0} />
@@ -204,7 +214,7 @@ function buildElectionSeats(
 
   // If this is the 15-seat Oct-Nov 2026 Parliamentary Election (9 AfF coalition vs 6 UCC coalition),
   // also provide the exact Party Breakdown hemicycle (8 Red AfF, 1 Grey Independent/Partner, 5 White CCP, 1 Orange UF)
-  // matching the Emperor's two hemicycle announcement charts.
+  // matching the Emperor's own party chart.
   let partyBreakdownSeats: HemicycleSeat[] | null = null;
   if (
     totalSeats === 15 &&
@@ -252,14 +262,25 @@ function Bar({ label, votes, total, highlight, color }: { label: string; votes: 
 export function Results({
   result,
   label,
-  t,
+  t: dict,
+  locale,
   seats = 0,
+  maxPicks = 1,
+  live = false,
 }: {
   result: TallyResult;
   label: (id: number) => string;
-  t: Dictionary["vote"];
+  t: Dictionary;
+  locale: string;
   seats?: number;
+  /** How many options one ballot could pick. Above 1 the shares don't add up to 100%, so there is no pie. */
+  maxPicks?: number;
+  /** The vote is still open: nothing has passed or failed yet. */
+  live?: boolean;
 }) {
+  const t = dict.vote;
+  const ballots = plural(locale, t.ballots, result.total);
+
   if (result.kind === "law") {
     const decided = result.counts.yes + result.counts.no;
     const slices: PieSlice[] = [
@@ -271,13 +292,14 @@ export function Results({
     ];
     return (
       <div className="space-y-6">
-        <CircleGraph slices={slices} total={result.total || decided} ballotsLabel={fmt(t.ballots, { n: result.total })} />
+        <CircleGraph slices={slices} total={result.total || decided} ballotsLabel={ballots} t={t.charts} />
         <div className="space-y-4">
-          <Bar label={t.yes} votes={result.counts.yes} total={decided} highlight={result.outcome === "passed"} color="#16a34a" />
-          <Bar label={t.no} votes={result.counts.no} total={decided} highlight={result.outcome === "failed"} color="#dc2626" />
+          <Bar label={t.yes} votes={result.counts.yes} total={decided} highlight={!live && result.outcome === "passed"} color="#16a34a" />
+          <Bar label={t.no} votes={result.counts.no} total={decided} highlight={!live && result.outcome === "failed"} color="#dc2626" />
           <p className="text-sm text-muted">
-            {t.abstain}: {result.counts.abstain} · {fmt(t.ballots, { n: result.total })}
+            {t.abstain}: {result.counts.abstain} · {ballots}
           </p>
+          {result.counts.abstain > 0 && <p className="text-sm text-muted">{t.charts.decidedShare}</p>}
         </div>
       </div>
     );
@@ -306,27 +328,29 @@ export function Results({
 
     return (
       <div className="space-y-6">
-        <CircleGraph slices={slices} total={result.total} ballotsLabel={fmt(t.ballots, { n: result.total })} />
+        {maxPicks === 1 && <CircleGraph slices={slices} total={result.total} ballotsLabel={ballots} t={t.charts} />}
 
         {seatData && (
           <div className="rounded-lg border border-border bg-bg-alt/50 p-5">
             <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
               <span className="text-xs font-bold tracking-wider text-secondary uppercase">
-                Seats ({seatData.coalitionSeats.length})
+                {fmt(t.charts.seatsTitle, { n: seatData.coalitionSeats.length })}
               </span>
-              <span className="text-xs text-muted">D&apos;Hondt method</span>
+              <span className="text-xs text-muted">{t.charts.method}</span>
             </div>
             <div className={`grid gap-6 ${seatData.partyBreakdownSeats ? "md:grid-cols-2" : "md:grid-cols-1"}`}>
               <HemicycleChart
                 seats={seatData.coalitionSeats}
-                title={seatData.partyBreakdownSeats ? "Seats by list" : "Seats"}
+                title={seatData.partyBreakdownSeats ? t.charts.byList : t.charts.seats}
+                seatLabel={dict.parliament.seat}
                 subtitle={seatData.legend.map((l) => `${l.seats} — ${l.label}`).join(" · ")}
               />
               {seatData.partyBreakdownSeats && (
                 <HemicycleChart
                   seats={seatData.partyBreakdownSeats}
-                  title="Seats by party"
-                  subtitle="8 AfF (red) · 1 Ind. (grey) · 5 CCP (white) · 1 UF (orange)"
+                  title={t.charts.byParty}
+                  subtitle={t.charts.partyBreakdown}
+                  seatLabel={dict.parliament.seat}
                 />
               )}
             </div>
@@ -337,7 +361,7 @@ export function Results({
                     className="size-3.5 rounded-full border border-slate-400"
                     style={{ backgroundColor: item.color }}
                   />
-                  <span className="font-semibold text-heading">{item.seats} seats</span>
+                  <span className="font-semibold text-heading">{plural(locale, t.seats, item.seats)}</span>
                   <span className="text-muted">— {item.label}</span>
                 </div>
               ))}
@@ -356,7 +380,8 @@ export function Results({
               color={r.pieColor}
             />
           ))}
-          <p className="text-sm text-muted">{fmt(t.ballots, { n: result.total })}</p>
+          <p className="text-sm text-muted">{ballots}</p>
+          {maxPicks > 1 && <p className="text-sm text-muted">{fmt(t.charts.multiShare, { n: maxPicks })}</p>}
         </div>
       </div>
     );
@@ -378,7 +403,8 @@ export function Results({
         <CircleGraph
           slices={lastRoundSlices}
           total={result.total - (lastRound?.exhausted ?? 0)}
-          ballotsLabel={fmt(t.ballots, { n: result.total })}
+          ballotsLabel={ballots}
+          t={t.charts}
         />
       )}
       {result.rounds.map((round, i) => {
@@ -407,7 +433,7 @@ export function Results({
           </div>
         );
       })}
-      <p className="text-sm text-muted">{fmt(t.ballots, { n: result.total })}</p>
+      <p className="text-sm text-muted">{ballots}</p>
     </div>
   );
 }

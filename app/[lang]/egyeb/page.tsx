@@ -153,7 +153,7 @@ export default async function OtherPage() {
 
         <article className="card reveal">
           <h2 className="mb-3 text-2xl">{t.resources.guides.title}</h2>
-          <Rich html={t.resources.guides.description} className="space-y-3 text-sm leading-relaxed" />
+          <Rich as="div" html={t.resources.guides.description} className="space-y-3 text-sm leading-relaxed" />
         </article>
 
         <article className="card reveal">

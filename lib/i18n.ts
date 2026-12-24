@@ -6,7 +6,7 @@ import de from "@/messages/de.json";
 import sk from "@/messages/sk.json";
 import { hasLocale, type Locale } from "./i18n-config";
 
-export { fmt, hasLocale, localeNames, locales, type Locale } from "./i18n-config";
+export { fmt, hasLocale, localeNames, locales, plural, type Locale } from "./i18n-config";
 
 export type Dictionary = typeof en;
 

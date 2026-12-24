@@ -1,18 +1,36 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { Eye, Hash, Lock, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Eye, Hash, Lock, ShieldCheck } from "lucide-react";
 import { BallotForm } from "@/components/ballot-form";
 import { LocalDate } from "@/components/local-date";
 import { LoginLink } from "@/components/login-link";
 import { DiscordIcon } from "@/components/icons";
 import { Results } from "@/components/results";
-import { canLogin, getMember, isAdmin, isEmperor } from "@/lib/discord";
+import { canLogin, getMember, isAdmin, isEmperor, roleNames } from "@/lib/discord";
 import { computeLiveTally, displayStatus, getElection, getUserBallot, syncElection } from "@/lib/elections";
-import { getChannelInfo, getResultsVisibilityInfo } from "@/lib/governance-config";
-import { fmt, getDictionary, getLocale } from "@/lib/i18n";
+import { channelName } from "@/lib/governance-config";
+import { fmt, getDictionary, getLocale, plural, type Dictionary } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 import { getSessionUser } from "@/lib/session";
+import type { TallyResult } from "@/lib/tally";
 import { optionLabel, StatusBadge, typeLabel } from "../status";
+
+/** The vote for this address, or null. Drafts count as unknown so that nobody can find them by number. */
+async function publicElection(id: string) {
+  if (!/^\d{1,9}$/.test(id)) return null;
+  const election = await getElection(Number(id));
+  return election?.status === "draft" ? null : election;
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/szavazas/[id]">) {
+  const { id } = await params;
+  await connection();
+  const election = await publicElection(id);
+  if (!election) return { title: (await getDictionary()).notFound.title };
+  return pageMetadata(`szavazas/${id}/`, election.title, election.description.replace(/\s+/g, " ").slice(0, 200));
+}
 
 export default function VotePage({ params }: PageProps<"/[lang]/szavazas/[id]">) {
   return (
@@ -27,12 +45,10 @@ export default function VotePage({ params }: PageProps<"/[lang]/szavazas/[id]">)
 }
 
 async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["params"] }) {
-  const id = Number((await params).id);
-  if (!Number.isInteger(id)) notFound();
   await connection();
-
-  let election = await getElection(id);
-  if (!election || election.status === "draft") notFound();
+  let election = await publicElection((await params).id);
+  if (!election) notFound();
+  const id = election.id;
   const now = new Date();
   if (displayStatus(election, now) !== election.status) {
     await syncElection(id, now);
@@ -54,8 +70,10 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
     return o ? optionLabel(election, o.label, t) : "?";
   };
 
-  const channelInfo = getChannelInfo(election.announceChannelId);
-  const visibilityInfo = getResultsVisibilityInfo(election.resultsVisibility);
+  const channel = channelName(election.announceChannelId);
+  // Votes imported from before this site have no record of who could vote; the import marks them as announced when they closed.
+  const imported = election.announcedOpenAt?.getTime() === election.closesAt.getTime();
+  const allowedRoles = election.eligibleRoleIds.length > 0 ? await roleNames(election.eligibleRoleIds) : null;
 
   // Determine whether results (live or finalized) should be shown to this viewer
   const vis = election.resultsVisibility ?? "after_close";
@@ -64,7 +82,8 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
 
   if (status === "open" && !activeResult) {
     if (vis === "live_public" || (vis === "live_admin_only" && viewerIsAdmin)) {
-      activeResult = await computeLiveTally(election);
+      // Without the quorum, so that the leaders are known before enough people have voted.
+      activeResult = await computeLiveTally({ ...election, quorum: null });
       isLivePreview = true;
     }
   }
@@ -79,18 +98,21 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
   return (
     <article className="space-y-8">
       <header>
+        <Link href={`/${locale}/szavazas/`} className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold">
+          <ArrowLeft className="size-4" /> {t.all}
+        </Link>
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <StatusBadge status={status} labels={dict.admin.status} />
           <span className="text-sm text-muted">{fmt(typeLabel(election, t), { n: election.maxPicks })}</span>
-          {channelInfo && (
+          {channel && (
             <span className="inline-flex items-center gap-1 rounded-full border border-border bg-bg-alt px-2.5 py-0.5 text-xs font-semibold text-heading">
               <Hash className="size-3.5 text-secondary" />
-              {channelInfo.name}
+              {channel}
             </span>
           )}
           <span className="inline-flex items-center gap-1 rounded-full border border-border bg-bg-alt px-2.5 py-0.5 text-xs font-medium text-muted">
             <Eye className="size-3.5 text-secondary" />
-            {visibilityInfo.shortLabel}
+            {dict.governance.visibility[vis].short}
           </span>
         </div>
         <h1 className="mb-4 text-3xl font-bold sm:text-4xl">{election.title}</h1>
@@ -101,20 +123,26 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
             <dd><LocalDate date={election.opensAt} locale={locale} /></dd>
           </div>
           <div>
-            <dt>{t.closes}:</dt>
+            <dt>{election.closesAt <= now ? t.closed : t.closes}:</dt>
             <dd><LocalDate date={election.closesAt} locale={locale} /></dd>
           </div>
-          <div className="sm:col-span-2">
-            <dd className="flex items-center gap-1.5">
-              <ShieldCheck className="size-4 text-secondary shrink-0" />
-              {election.eligibleRoleIds.length ? t.eligibility.roles : t.eligibility.everyone}
-            </dd>
-          </div>
+          {(election.eligibleRoleIds.length > 0 || !imported) && (
+            <div className="sm:col-span-2">
+              <dd className="flex items-center gap-1.5">
+                <ShieldCheck className="size-4 text-secondary shrink-0" />
+                {allowedRoles
+                  ? fmt(t.openTo, { roles: allowedRoles.join(", ") })
+                  : election.eligibleRoleIds.length > 0
+                    ? t.eligibility.roles
+                    : t.eligibility.everyone}
+              </dd>
+            </div>
+          )}
           {election.type === "law" && (
             <div className="sm:col-span-2">
               <dd>
                 {t.majority[election.majority]}
-                {election.quorum ? ` · ${fmt(t.quorum, { n: election.quorum })}` : ""}
+                {election.quorum ? ` · ${fmt(t.quorum, { ballots: plural(locale, t.ballots, election.quorum) })}` : ""}
               </dd>
             </div>
           )}
@@ -141,12 +169,14 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
             <h2 className="text-2xl">{t.results}</h2>
             {isLivePreview && (
               <span className="rounded-full bg-secondary/15 px-3 py-1 text-xs font-bold text-secondary">
-                {vis === "live_admin_only" ? "Chancellery Live Preview (Admin Only)" : "Live Public Tally"}
+                {vis === "live_admin_only" ? t.live.badgeAdmin : t.live.badgePublic}
               </span>
             )}
           </div>
           <p className="mb-6 text-lg font-semibold text-secondary">
-            {status === "vetoed"
+            {isLivePreview
+              ? liveStatus(activeResult, election.quorum, label, t)
+              : status === "vetoed"
               ? t.outcome.vetoed
               : status === "veto_window" && election.vetoEndsAt
                 ? t.outcome.veto_window.split("{date}").flatMap((part, i) =>
@@ -160,7 +190,15 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
                       ? `${t.outcome.tie}: ${activeResult.tied.map(label).join(", ")}`
                       : t.outcome.quorum_failed}
           </p>
-          <Results result={activeResult} label={label} t={t} seats={election.seats} />
+          <Results
+            result={activeResult}
+            label={label}
+            t={dict}
+            locale={locale}
+            seats={election.seats}
+            maxPicks={election.type === "multi" ? election.maxPicks : 1}
+            live={isLivePreview}
+          />
         </div>
       )}
 
@@ -168,14 +206,36 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
         <div className="card flex items-center gap-3 text-muted">
           <Lock className="size-5 text-secondary shrink-0" />
           <p className="text-sm">
-            {vis === "admin_only"
-              ? "Only His Majesty the Emperor and the admins can see the results of this vote."
-              : "Only members with a Discord role that can vote here can see the results."}
+            {vis === "admin_only" ? t.onlyAdminsSee : t.onlyEligibleSee}
           </p>
         </div>
       )}
     </article>
   );
+}
+
+/** While a vote is open nothing is decided, so this only says who is ahead. */
+function liveStatus(result: TallyResult, quorum: number | null, label: (id: number) => string, t: Dictionary["vote"]) {
+  if (result.total === 0) return t.live.none;
+  let ahead: string[];
+  let level: string[];
+  if (result.kind === "law") {
+    const { yes, no } = result.counts;
+    ahead = yes === no ? [] : [yes > no ? t.yes : t.no];
+    level = yes === no ? [t.yes, t.no] : [];
+  } else {
+    // With several picks, options nobody chose can count as "tied" for the last places.
+    const none = new Set(result.kind === "plurality" ? result.counts.filter((c) => c.votes === 0).map((c) => c.optionId) : []);
+    ahead = result.winners.filter((id) => !none.has(id)).map(label);
+    level = result.tied.filter((id) => !none.has(id)).map(label);
+  }
+  return [
+    ahead.length > 0 && fmt(t.live.leading, { names: ahead.join(", ") }),
+    level.length > 0 && fmt(t.live.level, { names: level.join(", ") }),
+    quorum !== null && result.total < quorum && t.live.quorum,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 async function Ballot({
@@ -207,6 +267,7 @@ async function Ballot({
       electionId={election.id}
       lang={locale}
       type={election.type}
+      question={election.title}
       maxPicks={election.maxPicks}
       options={election.options.map((o) => ({ id: o.id, label: labelOf(o.id) }))}
       previous={ballot?.choice ?? null}

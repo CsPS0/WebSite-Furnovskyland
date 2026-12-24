@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Box, ExternalLink, Landmark, Scale, Shield, Sparkles, Vote } from "lucide-react";
+import { ArrowRight, Box, Landmark, Lock, Scale, Shield, Sparkles, Vote } from "lucide-react";
 import { DiscordIcon } from "@/components/icons";
-import { DiscordOnline, MC_SERVER, MinecraftPlayers, MinecraftState, Skeleton } from "@/components/live-status";
+import { DiscordOnline, MC_SERVER, MinecraftPlayersNote, MinecraftState, Skeleton } from "@/components/live-status";
 import { Rich } from "@/components/rich";
 import { DISCORD_LINKS, nationPortal } from "@/data/nation";
 import { getDictionary, getLocale } from "@/lib/i18n";
@@ -21,14 +21,14 @@ export default async function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b-2 border-accent/40 bg-linear-135 from-primary-dark via-primary to-[#540d1a] py-20 text-white sm:py-24">
+      <section className="relative overflow-hidden border-b-2 border-accent/40 bg-linear-135 from-primary-dark via-primary to-[#540d1a] py-20 text-white [--color-focus:var(--color-accent)] sm:py-24">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(197,155,39,0.22),transparent_60%)]" />
         <div className="page relative z-10">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
             <div className="mb-6 flex items-center gap-4">
               <Image
                 src={banner}
-                alt="Imperial Coat of Arms of Furnovskyland"
+                alt={t.hero.coatAlt}
                 width={84}
                 height={84}
                 priority
@@ -39,7 +39,7 @@ export default async function Home() {
               <Sparkles className="size-3.5" />
               {portal.chancelleryBadge}
             </span>
-            <h1 className="mb-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mb-5 text-[min(2.25rem,8.9vw)] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               {t.hero.welcome}
             </h1>
             <p className="mx-auto mb-9 max-w-2xl text-lg text-white/85 sm:text-xl">{t.hero.discover}</p>
@@ -51,7 +51,7 @@ export default async function Home() {
                 className="btn border border-accent-light bg-accent text-primary-dark shadow-md hover:bg-accent-light hover:text-primary-dark"
               >
                 <DiscordIcon className="size-5" />
-                {t.join.discord.button} Discord
+                {t.hero.joinDiscord}
               </a>
               <Link href={`/${locale}/szavazas/`} className="btn border border-white/30 bg-white/10 text-white hover:bg-white hover:text-primary-dark">
                 <Vote className="size-5" />
@@ -77,7 +77,7 @@ export default async function Home() {
               <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-border pt-5">
                 <Image
                   src={flag}
-                  alt="National Flag of Furnovskyland"
+                  alt={t.intro.flagAlt}
                   width={96}
                   height={60}
                   className="rounded border border-border shadow-xs"
@@ -90,15 +90,14 @@ export default async function Home() {
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              <div className="card reveal flex items-center justify-between gap-4">
+              <div className="card reveal flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <span className="badge-gold mb-2">Discord · 836271168977764363</span>
                   <h3 className="text-xl">{t.join.discord.title}</h3>
                   <p className="mt-1 text-2xl font-bold text-secondary">
                     <Suspense fallback={<Skeleton />}>
-                      <DiscordOnline />
-                    </Suspense>{" "}
-                    <span className="text-base font-normal text-muted">{t.intro.discordStatus.members}</span>
+                      <DiscordOnline label={t.intro.discordStatus.members} />
+                    </Suspense>
                   </p>
                 </div>
                 <a
@@ -112,7 +111,7 @@ export default async function Home() {
                 </a>
               </div>
 
-              <div className="card reveal flex items-center justify-between gap-4">
+              <div className="card reveal flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <span className="badge-gold mb-2">Minecraft 1.21.11 · Java &amp; Bedrock</span>
                   <h3 className="text-xl">{t.join.minecraft.title}</h3>
@@ -120,12 +119,10 @@ export default async function Home() {
                   <p className="mt-1 text-sm text-muted">
                     <Suspense fallback={<Skeleton />}>
                       <MinecraftState labels={t.minecraft.status} />
-                    </Suspense>{" "}
-                    ·{" "}
-                    <Suspense fallback={<Skeleton />}>
-                      <MinecraftPlayers />
-                    </Suspense>{" "}
-                    {t.minecraft.status.players.replace(":", "")}
+                    </Suspense>
+                    <Suspense>
+                      <MinecraftPlayersNote label={t.minecraft.status.players.replace(":", "")} />
+                    </Suspense>
                   </p>
                 </div>
                 <Link href={`/${locale}/minecraft/`} className="btn-ghost shrink-0 px-4 py-2.5 text-sm">
@@ -163,6 +160,13 @@ export default async function Home() {
         <div className="page">
           <h2 className="section-title">{portal.whyJoinTitle}</h2>
           <p className="section-subtitle">{portal.whyJoinSubtitle}</p>
+          <p className="mx-auto -mt-6 mb-10 max-w-3xl text-center text-sm text-muted">
+            <Lock className="mr-1.5 inline size-4 text-secondary" />
+            {t.join.membersNote}{" "}
+            <a href={DISCORD_LINKS.invite} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">
+              {t.hero.joinDiscord}
+            </a>
+          </p>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {portal.whyJoinCards.map((card) => {
               const isInternalPrimary = card.primaryLink.href.startsWith("/");
@@ -190,7 +194,8 @@ export default async function Home() {
                         className="inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-primary hover:text-white"
                       >
                         {card.primaryLink.label}
-                        <ExternalLink className="size-3.5" />
+                        <Lock className="size-3.5" />
+                        <span className="sr-only">({t.join.membersOnly})</span>
                       </a>
                     )}
                     <a
@@ -200,7 +205,8 @@ export default async function Home() {
                       className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-alt px-3 py-2 text-xs font-semibold text-text transition hover:border-accent hover:text-secondary"
                     >
                       {card.secondaryLink.label}
-                      <ExternalLink className="size-3.5" />
+                      <Lock className="size-3.5" />
+                      <span className="sr-only">({t.join.membersOnly})</span>
                     </a>
                   </div>
                 </article>

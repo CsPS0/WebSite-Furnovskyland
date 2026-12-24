@@ -1,37 +1,77 @@
 "use client";
 
-import { useState } from "react";
-import { Crown, Edit3, Shield, UserCheck } from "lucide-react";
-import { updateParliamentSeat } from "@/app/actions/parliament";
+import { useActionState, useRef, useState } from "react";
+import { CircleAlert, Crown, Edit3, Shield, UserCheck } from "lucide-react";
+import { updateParliamentSeat, type FormState } from "@/app/actions/parliament";
 import type { ParliamentSeat } from "@/db/schema";
+import { textOn } from "@/lib/color";
+import type { Dictionary } from "@/lib/i18n";
+import { fmt, plural } from "@/lib/i18n-config";
 import { HemicycleChart, type HemicycleSeat } from "./hemicycle";
 
-const PARTY_COLOR_PRESETS = [
-  { label: "Alliance for Furnovskyland (Red)", value: "#d60000" },
-  { label: "Christian-Conservative Party (White)", value: "#ffffff" },
-  { label: "United Furnovskyland (Orange)", value: "#ff8c00" },
-  { label: "Independent / Partner (Grey)", value: "#d9d9d9" },
-  { label: "Liberal Party (Blue)", value: "#206694" },
-  { label: "Integral Nationalist Party (Green)", value: "#1f8b4c" },
+type Texts = {
+  lang: string;
+  t: Dictionary["parliament"];
+  colors: Dictionary["colors"];
+  failed: string;
+};
+
+const colorPresets = (c: Dictionary["colors"]) => [
+  { label: `Alliance for Furnovskyland (${c.red})`, value: "#d60000" },
+  { label: `Christian-Conservative Party (${c.white})`, value: "#ffffff" },
+  { label: `United Furnovskyland (${c.orange})`, value: "#ff8c00" },
+  { label: `${c.independentPartner} (${c.grey})`, value: "#d9d9d9" },
+  { label: `Liberal Party (${c.blue})`, value: "#206694" },
+  { label: `Integral Nationalist Party (${c.green})`, value: "#1f8b4c" },
 ];
+
+/** Short names for the chart legend; other parties show in full. */
+const PARTY_SHORT: Record<string, string> = { "Alliance for Furnovskyland": "AfF", "Christian-Conservative Party": "CCP" };
+
+/** One legend entry per party, counted from the seats because the seats can be edited. */
+function countParties(seats: ParliamentSeat[], independent: string) {
+  const parties = new Map<string, { name: string; color: string; count: number }>();
+  for (const s of seats) {
+    const known = parties.get(s.party);
+    if (known) known.count++;
+    else {
+      const name = PARTY_SHORT[s.party] ?? (s.party.startsWith("Independent") ? independent : s.party);
+      parties.set(s.party, { name, color: s.color, count: 1 });
+    }
+  }
+  return [...parties.values()];
+}
 
 export function ParliamentChamber({
   seats,
   canManage,
-}: {
+  seatForms,
+  ...texts
+}: Texts & {
   seats: ParliamentSeat[];
   canManage: boolean;
+  seatForms: Dictionary["vote"]["seats"];
 }) {
+  const { t, lang, colors } = texts;
+  const seatCount = (n: number) => plural(lang, seatForms, n);
   const [selectedSeatNum, setSelectedSeatNum] = useState<number>(seats[0]?.seatNumber ?? 1);
   const [editing, setEditing] = useState(false);
+
+  const card = useRef<HTMLDivElement>(null);
+  /** Shows this MP in the card, and brings the card into view: on a phone it can be far above the list. */
+  const select = (n: number) => {
+    setSelectedSeatNum(n);
+    setEditing(false);
+    card.current?.scrollIntoView({ block: "nearest" });
+  };
 
   const selected = seats.find((s) => s.seatNumber === selectedSeatNum) ?? seats[0];
 
   const coalitionHemicycle: HemicycleSeat[] = seats.map((s) => ({
     seatNumber: s.seatNumber,
-    color: s.coalition === "government" ? "#d60000" : "#ffffff",
+    color: s.coalition === "government" ? "#d60000" : "#2563eb",
     label: s.memberName,
-    sublabel: `${s.party} · ${s.coalition === "government" ? "Government" : "Opposition"}`,
+    sublabel: `${s.party} · ${t[s.coalition]}`,
   }));
 
   const partyHemicycle: HemicycleSeat[] = seats.map((s) => ({
@@ -43,6 +83,12 @@ export function ParliamentChamber({
 
   const govSeats = seats.filter((s) => s.coalition === "government");
   const oppSeats = seats.filter((s) => s.coalition === "opposition");
+  /** "Seats #1 – #9", or nothing when edits have left gaps in the numbers. */
+  const range = (list: ParliamentSeat[]) => {
+    const from = list[0]?.seatNumber;
+    const to = list.at(-1)?.seatNumber;
+    return from !== undefined && to !== undefined && to - from + 1 === list.length ? fmt(t.seatRange, { from, to }) : null;
+  };
 
   return (
     <div className="space-y-8">
@@ -51,19 +97,17 @@ export function ParliamentChamber({
           <HemicycleChart
             seats={coalitionHemicycle}
             selectedSeat={selectedSeatNum}
-            onSelectSeat={(n) => {
-              setSelectedSeatNum(n);
-              setEditing(false);
-            }}
-            title="Seats by side (15 seats)"
-            subtitle={`Government (${govSeats.length}, red) · Opposition (${oppSeats.length}, white)`}
+            onSelectSeat={select}
+            title={fmt(t.bySide, { seats: seatCount(seats.length) })}
+            subtitle={fmt(t.sideSummary, { gov: govSeats.length, opp: oppSeats.length })}
+            seatLabel={t.seat}
           />
           <div className="mt-4 flex flex-wrap justify-center gap-4 border-t border-border pt-3 text-xs">
             <span className="inline-flex items-center gap-2 font-semibold text-heading">
-              <span className="size-3.5 rounded-full bg-[#d60000]" /> Government ({govSeats.length})
+              <span className="size-3.5 rounded-full bg-[#d60000]" /> {t.government} ({govSeats.length})
             </span>
             <span className="inline-flex items-center gap-2 font-semibold text-heading">
-              <span className="size-3.5 rounded-full border border-slate-400 bg-white" /> Opposition ({oppSeats.length})
+              <span className="size-3.5 rounded-full bg-[#2563eb]" /> {t.opposition} ({oppSeats.length})
             </span>
           </div>
         </div>
@@ -72,49 +116,34 @@ export function ParliamentChamber({
           <HemicycleChart
             seats={partyHemicycle}
             selectedSeat={selectedSeatNum}
-            onSelectSeat={(n) => {
-              setSelectedSeatNum(n);
-              setEditing(false);
-            }}
-            title="Seats by party (15 seats)"
-            subtitle="Click a seat to see who holds it or to assign an MP"
+            onSelectSeat={select}
+            title={fmt(t.byParty, { seats: seatCount(seats.length) })}
+            subtitle={t.hint}
+            seatLabel={t.seat}
           />
           <div className="mt-4 flex flex-wrap justify-center gap-3 border-t border-border pt-3 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-medium text-heading">
-              <span className="size-3 rounded-full bg-[#d60000]" /> AfF (8)
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-heading">
-              <span className="size-3 rounded-full border border-slate-400 bg-[#d9d9d9]" /> Ind. / Partner (1)
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-heading">
-              <span className="size-3 rounded-full border border-slate-400 bg-white" /> CCP (5)
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-heading">
-              <span className="size-3 rounded-full bg-[#ff8c00]" /> United Furnovskyland (1)
-            </span>
+            {countParties(seats, colors.independentPartner).map((p) => (
+              <span key={p.name} className="inline-flex items-center gap-1.5 font-medium text-heading">
+                <span className="size-3 rounded-full border border-slate-400" style={{ backgroundColor: p.color }} /> {p.name} ({p.count})
+              </span>
+            ))}
           </div>
         </div>
       </div>
 
       {selected && (
-        <div className="card border-secondary/40 bg-bg-alt/60">
+        <div ref={card} className="card scroll-mt-24 scroll-mb-6 border-secondary/40 bg-bg-alt/60">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-start gap-3.5">
+            <div aria-live="polite" className="flex items-start gap-3.5">
               <div
                 className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-secondary font-serif text-lg font-bold shadow-sm"
-                style={{
-                  backgroundColor: selected.color,
-                  color:
-                    selected.color.toLowerCase() === "#ffffff" || selected.color.toLowerCase() === "#d9d9d9"
-                      ? "#0f172a"
-                      : "#ffffff",
-                }}
+                style={{ backgroundColor: selected.color, color: textOn(selected.color) }}
               >
                 #{selected.seatNumber}
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="badge">{selected.coalition === "government" ? "Government" : "Opposition"}</span>
+                  <span className="badge">{t[selected.coalition]}</span>
                   <span className="text-xs font-semibold text-secondary">{selected.party}</span>
                 </div>
                 <h3 className="mt-1 text-2xl font-bold text-heading">{selected.memberName}</h3>
@@ -132,59 +161,13 @@ export function ParliamentChamber({
                 className="btn-ghost px-3.5 py-2 text-xs"
               >
                 <Edit3 className="size-4" />
-                {editing ? "Close editor" : `Edit seat #${selected.seatNumber}`}
+                {editing ? t.closeEditor : fmt(t.edit, { n: selected.seatNumber })}
               </button>
             )}
           </div>
 
           {canManage && editing && (
-            <form
-              action={async (fd) => {
-                await updateParliamentSeat(fd);
-                setEditing(false);
-              }}
-              className="mt-6 grid gap-4 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-3"
-            >
-              <input type="hidden" name="seatNumber" value={selected.seatNumber} />
-              <label className="block">
-                <span className="label">Member name (RP or display name)</span>
-                <input name="memberName" required defaultValue={selected.memberName} className="input" />
-              </label>
-              <label className="block">
-                <span className="label">Discord User ID</span>
-                <input name="userId" defaultValue={selected.userId ?? ""} placeholder="e.g. 387777487503097868" className="input font-mono text-sm" />
-              </label>
-              <label className="block">
-                <span className="label">Political Party</span>
-                <input name="party" required defaultValue={selected.party} className="input" />
-              </label>
-              <label className="block">
-                <span className="label">Side</span>
-                <select name="coalition" defaultValue={selected.coalition} className="input">
-                  <option value="government">Government</option>
-                  <option value="opposition">Opposition</option>
-                </select>
-              </label>
-              <label className="block">
-                <span className="label">Role in cabinet or Parliament</span>
-                <input name="role" required defaultValue={selected.role} className="input" />
-              </label>
-              <label className="block">
-                <span className="label">Seat color</span>
-                <select name="color" defaultValue={selected.color} className="input">
-                  {PARTY_COLOR_PRESETS.map((p) => (
-                    <option key={p.value} value={p.value}>
-                      {p.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div className="sm:col-span-2 lg:col-span-3">
-                <button type="submit" className="btn-primary text-sm">
-                  Save seat #{selected.seatNumber}
-                </button>
-              </div>
-            </form>
+            <SeatForm key={selected.seatNumber} {...texts} seat={selected} onDone={() => setEditing(false)} />
           )}
         </div>
       )}
@@ -193,43 +176,13 @@ export function ParliamentChamber({
         <div className="card">
           <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
             <h3 className="flex items-center gap-2 text-lg font-bold text-heading">
-              <Crown className="size-5 text-secondary" /> Government ({govSeats.length} seats)
+              <Crown className="size-5 text-secondary" /> {t.government} ({seatCount(govSeats.length)})
             </h3>
-            <span className="text-xs font-semibold text-muted">Seats #1 – #{govSeats.length}</span>
+            <span className="text-xs font-semibold text-muted">{range(govSeats)}</span>
           </div>
           <ul className="space-y-2">
             {govSeats.map((s) => (
-              <li key={s.seatNumber}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedSeatNum(s.seatNumber);
-                    setEditing(false);
-                  }}
-                  className={`flex w-full items-center justify-between gap-3 rounded-md border px-3.5 py-2.5 text-left transition ${
-                    selectedSeatNum === s.seatNumber
-                      ? "border-secondary bg-secondary/10"
-                      : "border-border bg-bg-alt/40 hover:border-secondary/40"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="flex size-7 shrink-0 items-center justify-center rounded-full border border-black/20 text-xs font-bold"
-                      style={{
-                        backgroundColor: s.color,
-                        color: s.color.toLowerCase() === "#ffffff" || s.color.toLowerCase() === "#d9d9d9" ? "#0f172a" : "#ffffff",
-                      }}
-                    >
-                      {s.seatNumber}
-                    </span>
-                    <div>
-                      <p className="font-semibold text-heading">{s.memberName}</p>
-                      <p className="text-xs text-muted">{s.role}</p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 text-xs font-medium text-secondary">{s.party}</span>
-                </button>
-              </li>
+              <SeatRow key={s.seatNumber} seat={s} selected={selectedSeatNum === s.seatNumber} onSelect={select} partyClass="text-secondary" />
             ))}
           </ul>
         </div>
@@ -237,45 +190,13 @@ export function ParliamentChamber({
         <div className="card">
           <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
             <h3 className="flex items-center gap-2 text-lg font-bold text-heading">
-              <Shield className="size-5 text-primary dark:text-link" /> Opposition ({oppSeats.length} seats)
+              <Shield className="size-5 text-primary dark:text-link" /> {t.opposition} ({seatCount(oppSeats.length)})
             </h3>
-            <span className="text-xs font-semibold text-muted">
-              Seats #{govSeats.length + 1} – #{seats.length}
-            </span>
+            <span className="text-xs font-semibold text-muted">{range(oppSeats)}</span>
           </div>
           <ul className="space-y-2">
             {oppSeats.map((s) => (
-              <li key={s.seatNumber}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedSeatNum(s.seatNumber);
-                    setEditing(false);
-                  }}
-                  className={`flex w-full items-center justify-between gap-3 rounded-md border px-3.5 py-2.5 text-left transition ${
-                    selectedSeatNum === s.seatNumber
-                      ? "border-secondary bg-secondary/10"
-                      : "border-border bg-bg-alt/40 hover:border-secondary/40"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="flex size-7 shrink-0 items-center justify-center rounded-full border border-slate-400 text-xs font-bold"
-                      style={{
-                        backgroundColor: s.color,
-                        color: s.color.toLowerCase() === "#ffffff" || s.color.toLowerCase() === "#d9d9d9" ? "#0f172a" : "#ffffff",
-                      }}
-                    >
-                      {s.seatNumber}
-                    </span>
-                    <div>
-                      <p className="font-semibold text-heading">{s.memberName}</p>
-                      <p className="text-xs text-muted">{s.role}</p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 text-xs font-medium text-muted">{s.party}</span>
-                </button>
-              </li>
+              <SeatRow key={s.seatNumber} seat={s} selected={selectedSeatNum === s.seatNumber} onSelect={select} partyClass="text-muted" />
             ))}
           </ul>
         </div>
@@ -283,8 +204,111 @@ export function ParliamentChamber({
 
       <p className="flex items-center gap-2 text-xs text-muted">
         <UserCheck className="size-4 text-secondary" />
-        Seats are shared out by the D&apos;Hondt method under the October 24, 2026 Constitution. The Emperor, admins and the parliamentary leaders can update them when someone is replaced.
+        {t.note}
       </p>
     </div>
+  );
+}
+
+/** One MP. The party stands beside the name, or under it on a phone. */
+function SeatRow({
+  seat,
+  selected,
+  onSelect,
+  partyClass,
+}: {
+  seat: ParliamentSeat;
+  selected: boolean;
+  onSelect: (seatNumber: number) => void;
+  partyClass: string;
+}) {
+  return (
+    <li>
+      <button
+        type="button"
+        aria-pressed={selected}
+        onClick={() => onSelect(seat.seatNumber)}
+        className={`flex w-full flex-col gap-1 rounded-md border px-3.5 py-2.5 text-left transition sm:flex-row sm:items-center sm:justify-between sm:gap-3 ${
+          selected ? "border-secondary bg-secondary/10" : "border-border bg-bg-alt/40 hover:border-secondary/40"
+        }`}
+      >
+        <span className="flex items-center gap-3">
+          <span
+            className="flex size-7 shrink-0 items-center justify-center rounded-full border border-slate-400 text-xs font-bold"
+            style={{ backgroundColor: seat.color, color: textOn(seat.color) }}
+          >
+            {seat.seatNumber}
+          </span>
+          <span>
+            <span className="block font-semibold text-heading">{seat.memberName}</span>
+            <span className="block text-xs text-muted">{seat.role}</span>
+          </span>
+        </span>
+        <span className={`pl-10 text-xs font-medium sm:shrink-0 sm:pl-0 ${partyClass}`}>{seat.party}</span>
+      </button>
+    </li>
+  );
+}
+
+function SeatForm({ lang, t, colors, failed, seat, onDone }: Texts & { seat: ParliamentSeat; onDone: () => void }) {
+  const [state, action, pending] = useActionState<FormState, FormData>(async (prev, form) => {
+    const next = await updateParliamentSeat(prev, form).catch(() => ({ error: failed }));
+    if (next && "ok" in next) onDone();
+    return next;
+  }, null);
+
+  return (
+    // Without onReset, React would put the old values back after a refused save.
+    <form
+      action={action}
+      onReset={(e) => e.preventDefault()}
+      className="mt-6 grid gap-4 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="seatNumber" value={seat.seatNumber} />
+      <label className="block">
+        <span className="label">{t.fields.name}</span>
+        <input name="memberName" required defaultValue={seat.memberName} className="input" />
+      </label>
+      <label className="block">
+        <span className="label">{t.fields.userId}</span>
+        <input name="userId" defaultValue={seat.userId ?? ""} placeholder="387777487503097868" className="input font-mono text-sm" />
+      </label>
+      <label className="block">
+        <span className="label">{t.fields.party}</span>
+        <input name="party" required defaultValue={seat.party} className="input" />
+      </label>
+      <label className="block">
+        <span className="label">{t.fields.side}</span>
+        <select name="coalition" defaultValue={seat.coalition} className="input">
+          <option value="government">{t.government}</option>
+          <option value="opposition">{t.opposition}</option>
+        </select>
+      </label>
+      <label className="block">
+        <span className="label">{t.fields.role}</span>
+        <input name="role" required defaultValue={seat.role} className="input" />
+      </label>
+      <label className="block">
+        <span className="label">{t.fields.color}</span>
+        <select name="color" defaultValue={seat.color} className="input">
+          {colorPresets(colors).map((p) => (
+            <option key={p.value} value={p.value}>
+              {p.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="space-y-4 sm:col-span-2 lg:col-span-3">
+        {state?.error && (
+          <p role="alert" className="flex items-start gap-2 text-sm text-red-700 dark:text-red-400">
+            <CircleAlert className="size-5 shrink-0" /> {state.error}
+          </p>
+        )}
+        <button type="submit" className="btn-primary text-sm" disabled={pending}>
+          {fmt(t.save, { n: seat.seatNumber })}
+        </button>
+      </div>
+    </form>
   );
 }

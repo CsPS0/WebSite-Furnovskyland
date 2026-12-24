@@ -1,10 +1,10 @@
 import type { Locale } from "@/lib/i18n-config";
 
 export const DISCORD_LINKS = {
-  invite: "https://discord.gg/UjcUnNhNfk",
+  invite: "https://discord.gg/EhxuQDYbmr",
   verification: "https://discord.com/channels/836271168977764363/879265701746053160",
   border: "https://discord.com/channels/836271168977764363/836276918658662430",
-  channel1: "https://discord.com/channels/836271168977764363/836271169553432610",
+  channel1: "https://discord.com/channels/836271168977764363/1012637479490293801",
   ministryAnnouncements: "https://discord.com/channels/836271168977764363/1434952634938167337",
   federalGazette: "https://discord.com/channels/836271168977764363/1563296282712481963",
   parliamentDiscussions: "https://discord.com/channels/836271168977764363/1504157290016538634",
@@ -24,9 +24,9 @@ export const DISCORD_LINKS = {
   workersHall: "https://discord.com/channels/836271168977764363/1353024644608692276",
   newsAgencies: "https://discord.com/channels/836271168977764363/1439559593800765490",
   createNewsAgency: "https://discord.com/channels/836271168977764363/1456681138142580870",
-  embassies: "https://discord.com/channels/836271168977764363/1250085185354039407",
+  embassies: "https://discord.com/channels/836271168977764363/1321076737127223357",
   leagueOfServers: "https://discord.com/channels/836271168977764363/1486729744098525204",
-  militaryApplication: "https://discord.com/channels/836271168977764363/1428430431887302867",
+  militaryApplication: "https://discord.com/channels/836271168977764363/903700561059274753",
   minecraftChat: "https://discord.com/channels/836271168977764363/1344365224253050920",
 } as const;
 
@@ -428,8 +428,8 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
       { label: "Official State Name", value: "Empire of Furnovskyland's Commonwealth", detail: "Founded Oct 31, 2018 · Commonwealth since Apr 15, 2021" },
       { label: "Constitutional Order", value: "Democratic Parliamentary Monarchy", detail: "Constitution in force since Oct 24, 2026" },
       { label: "Head of State", value: "H.M. Emperor Furnovsky I", detail: "Commander-in-Chief & Chair of the Server Council" },
-      { label: "Head of Government", value: "Prime Minister Levi (@deba15)", detail: "XIII. Federal Government (AfF Majority)" },
-      { label: "Legislature", value: "15-Seat National Assembly", detail: "Unicameral · D'Hondt Proportional · Speaker Azurkapro" },
+      { label: "Head of Government", value: "Acting Prime Minister Azurkapro (@azurkapro)", detail: "XIV. Federal Government (AfF Majority)" },
+      { label: "Legislature", value: "15-Seat National Assembly", detail: "Unicameral · D'Hondt Proportional · Speaker Levi444" },
       { label: "Judiciary", value: "Supreme Court of the Commonwealth", detail: "Chief Justice Mig (@migaspincasterwill)" },
       { label: "Capital & Territory", value: "Furn-Hauptstadt · 546,861 km²", detail: "36 districts in 4 territories" },
       { label: "Population & Currency", value: "54.1M (RP) · 250+ Discord Citizens", detail: "Furn-Brule (Fß) · Central Bank of Furnovskyland" },
@@ -485,7 +485,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
     portalTitle: "Directory",
     portalSubtitle: "Government, history, laws, and elections of the Commonwealth",
     portalCards: [
-      { title: "Politics & Government", desc: "XIII. Federal Government, 15-seat National Assembly, Supreme Court, and registered political parties.", href: "/politika/", cta: "View Government" },
+      { title: "Politics & Government", desc: "XIV. Federal Government, 15-seat National Assembly, Supreme Court, and registered political parties.", href: "/politika/", cta: "View Government" },
       { title: "History & Heraldry", desc: "The Empire's history from the coronation on October 31, 2018 to the 2026 Constitution.", href: "/tortenelem/", cta: "Read the History" },
       { title: "Legal Archive & Maps", desc: "Promulgated constitutions, acts, royal decrees, downloadable district maps, and Discord directory.", href: "/egyeb/", cta: "Browse Archive" },
       { title: "Elections & Law Votes", desc: "Vote in parliamentary elections, referendums, and law votes with your Discord account. Ballots are secret.", href: "/szavazas/", cta: "Go to Votes" },
@@ -525,7 +525,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
       settlements: [
         {
           name: "Égerliget",
-          mayor: "Deputy PM & Speaker Azurkapro (@azurkapro)",
+          mayor: "Acting PM Azurkapro (@azurkapro)",
           desc: "Large residential and administrative town with a direct metro connection and public buildings.",
           channelHref: DISCORD_LINKS.egerliget,
           channelLabel: "Égerliget Municipal Thread",
@@ -546,7 +546,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
         },
         {
           name: "Értilos",
-          mayor: "XVDX",
+          mayor: "Riccsuka (@riccsuka.)",
           desc: "Autonomous settlement with traditional regional architecture and its own local council.",
         },
         {
@@ -661,8 +661,8 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
       { label: "Hivatalos államnév", value: "Furnovskyföld Nemzetszövetségének Birodalma", detail: "Alapítva: 2018. okt. 31. · Nemzetszövetség: 2021. ápr. 15." },
       { label: "Államforma", value: "Demokratikus parlamentáris monarchia", detail: "Hatályos Alkotmány: 2026. október 24." },
       { label: "Államfő", value: "Őfelsége I. Furnovsky Császár", detail: "Főparancsnok és a Szerver Tanács elnöke" },
-      { label: "Kormányfő", value: "Levi miniszterelnök (@deba15)", detail: "XIII. Szövetségi Kormány (AfF kormánytöbbség)" },
-      { label: "Törvényhozás", value: "15 fős egykamarás Országgyűlés", detail: "D'Hondt arányos listás rendszer · Házelnök: Azurkapro" },
+      { label: "Kormányfő", value: "Azurkapro megbízott miniszterelnök (@azurkapro)", detail: "XIV. Szövetségi Kormány (AfF kormánytöbbség)" },
+      { label: "Törvényhozás", value: "15 fős egykamarás Országgyűlés", detail: "D'Hondt arányos listás rendszer · Házelnök: Levi444" },
       { label: "Igazságszolgáltatás", value: "A Nemzetszövetség Legfelsőbb Bírósága", detail: "Főbíró: Mig (@migaspincasterwill)" },
       { label: "Főváros és terület", value: "Furn-Hauptstadt · 546 861 km²", detail: "36 kerület 4 nemzetszövetségi tartományban" },
       { label: "Népesség és valuta", value: "54,1 millió (RP) · 250+ Discord-polgár", detail: "Furn-Brule (Fß) · Furnovskyföldi Központi Bank" },
@@ -718,7 +718,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
     portalTitle: "Tartalomjegyzék",
     portalSubtitle: "A Nemzetszövetség kormányzata, történelme, törvényei és választásai",
     portalCards: [
-      { title: "Politika és Kormányzat", desc: "XIII. Szövetségi Kormány, 15 fős Országgyűlés, Legfelsőbb Bíróság és bejegyzett politikai pártok.", href: "/politika/", cta: "Kormányzat" },
+      { title: "Politika és Kormányzat", desc: "XIV. Szövetségi Kormány, 15 fős Országgyűlés, Legfelsőbb Bíróság és bejegyzett politikai pártok.", href: "/politika/", cta: "Kormányzat" },
       { title: "Történelem és Heraldika", desc: "A Birodalom története a 2018. október 31-i koronázástól a 2026-os Alkotmányig.", href: "/tortenelem/", cta: "Történelem" },
       { title: "Törvénytár és Térképek", desc: "Hatályos alkotmányok, törvények, uralkodói rendeletek, letölthető kerületi térképek és Discord-jegyzék.", href: "/egyeb/", cta: "Törvénytár megnyitása" },
       { title: "Választások és Szavazások", desc: "Szavazz a parlamenti választásokon és törvényszavazásokon a Discord-fiókoddal. A szavazás titkos.", href: "/szavazas/", cta: "Szavazások" },
@@ -758,7 +758,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
       settlements: [
         {
           name: "Égerliget",
-          mayor: "Azurkapro miniszterelnök-helyettes és házelnök (@azurkapro)",
+          mayor: "Azurkapro megbízott miniszterelnök (@azurkapro)",
           desc: "Központi fekvésű város közvetlen metrókapcsolattal és közintézményekkel.",
           channelHref: DISCORD_LINKS.egerliget,
           channelLabel: "Égerligeti fórum",
@@ -779,7 +779,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
         },
         {
           name: "Értilos",
-          mayor: "XVDX",
+          mayor: "Riccsuka (@riccsuka.)",
           desc: "Hagyományos építészettel és helyi önkormányzattal rendelkező autonóm település.",
         },
         {
@@ -894,8 +894,8 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
       { label: "Offizieller Staatsname", value: "Commonwealth-Kaiserreich Furnovskyland", detail: "Gegründet am 31. Okt. 2018 · Commonwealth seit 15. Apr. 2021" },
       { label: "Staatsform", value: "Demokratische parlamentarische Monarchie", detail: "Verfassung in Kraft seit 24. Oktober 2026" },
       { label: "Staatsoberhaupt", value: "S.M. Kaiser Furnovsky I.", detail: "Oberbefehlshaber & Vorsitzender des Serverrats" },
-      { label: "Regierungschef", value: "Premierminister Levi (@deba15)", detail: "XIII. Bundesregierung (AfF-Mehrheit)" },
-      { label: "Legislative", value: "15-köpfige Nationalversammlung", detail: "Einkammerparlament · D'Hondt-Verfahren · Sprecher Azurkapro" },
+      { label: "Regierungschef", value: "Kommissarischer Premierminister Azurkapro (@azurkapro)", detail: "XIV. Bundesregierung (AfF-Mehrheit)" },
+      { label: "Legislative", value: "15-köpfige Nationalversammlung", detail: "Einkammerparlament · D'Hondt-Verfahren · Sprecher Levi444" },
       { label: "Judikative", value: "Oberster Gerichtshof des Commonwealth", detail: "Oberster Richter Mig (@migaspincasterwill)" },
       { label: "Hauptstadt & Fläche", value: "Furn-Hauptstadt · 546.861 km²", detail: "36 Bezirke in 4 Commonwealth-Territorien" },
       { label: "Bevölkerung & Währung", value: "54,1 Mio. (RP) · 250+ Discord-Bürger", detail: "Furn-Brule (Fß) · Zentralbank von Furnovskyland" },
@@ -951,7 +951,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
     portalTitle: "Übersicht",
     portalSubtitle: "Regierung, Geschichte, Gesetze und Wahlen des Commonwealth",
     portalCards: [
-      { title: "Politik & Regierung", desc: "XIII. Bundesregierung, 15-köpfige Nationalversammlung, Oberster Gerichtshof und registrierte Parteien.", href: "/politika/", cta: "Zur Regierung" },
+      { title: "Politik & Regierung", desc: "XIV. Bundesregierung, 15-köpfige Nationalversammlung, Oberster Gerichtshof und registrierte Parteien.", href: "/politika/", cta: "Zur Regierung" },
       { title: "Geschichte & Heraldik", desc: "Die Geschichte des Reiches von der Krönung am 31. Oktober 2018 bis zur Verfassung von 2026.", href: "/tortenelem/", cta: "Zur Geschichte" },
       { title: "Gesetzesarchiv & Karten", desc: "Verkündete Verfassungen, Gesetze, Dekrete, herunterladbare Bezirkskarten und Discord-Verzeichnis.", href: "/egyeb/", cta: "Archiv öffnen" },
       { title: "Wahlen & Abstimmungen", desc: "Stimmen Sie mit Ihrem Discord-Konto bei Parlamentswahlen und Gesetzesabstimmungen ab. Die Wahl ist geheim.", href: "/szavazas/", cta: "Zu den Abstimmungen" },
@@ -991,7 +991,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
       settlements: [
         {
           name: "Égerliget",
-          mayor: "Stellv. PM & Parlamentssprecher Azurkapro (@azurkapro)",
+          mayor: "Kommissarischer PM Azurkapro (@azurkapro)",
           desc: "Große Wohn- und Verwaltungsgemeinde mit direkter U-Bahn-Anbindung und öffentlichen Bauten.",
           channelHref: DISCORD_LINKS.egerliget,
           channelLabel: "Gemeindeforum Égerliget",
@@ -1012,7 +1012,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
         },
         {
           name: "Értilos",
-          mayor: "XVDX",
+          mayor: "Riccsuka (@riccsuka.)",
           desc: "Autonome Siedlung mit traditioneller Regionalarchitektur und kommunaler Selbstverwaltung.",
         },
         {
@@ -1127,8 +1127,8 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
       { label: "Oficiálny názov štátu", value: "Cisárstvo Spoločenstva Furnovskyland", detail: "Založené 31. okt. 2018 · Spoločenstvo od 15. apr. 2021" },
       { label: "Štátne zriadenie", value: "Demokratická parlamentná monarchia", detail: "Ústava účinná od 24. októbra 2026" },
       { label: "Hlava štátu", value: "J.V. cisár Furnovsky I.", detail: "Hlavný veliteľ a predseda Serverovej rady" },
-      { label: "Predseda vlády", value: "Premiér Levi (@deba15)", detail: "XIII. federálna vláda (väčšina AfF)" },
-      { label: "Zákonodarný zbor", value: "15-členné Národné zhromaždenie", detail: "Jednokomorový parlament · D'Hondtov systém · Predseda Azurkapro" },
+      { label: "Predseda vlády", value: "Zastupujúci premiér Azurkapro (@azurkapro)", detail: "XIV. federálna vláda (väčšina AfF)" },
+      { label: "Zákonodarný zbor", value: "15-členné Národné zhromaždenie", detail: "Jednokomorový parlament · D'Hondtov systém · Predseda Levi444" },
       { label: "Súdnictvo", value: "Najvyšší súd Spoločenstva", detail: "Hlavný sudca Mig (@migaspincasterwill)" },
       { label: "Hlavné mesto a rozloha", value: "Furn-Hauptstadt · 546 861 km²", detail: "36 okresov v 4 teritóriách Spoločenstva" },
       { label: "Obyvateľstvo a mena", value: "54,1 mil. (RP) · 250+ Discord občanov", detail: "Furn-Brule (Fß) · Centrálna banka Furnovskylandu" },
@@ -1184,7 +1184,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
     portalTitle: "Prehľad",
     portalSubtitle: "Vláda, história, zákony a voľby Spoločenstva",
     portalCards: [
-      { title: "Politika a vláda", desc: "XIII. federálna vláda, 15-členné Národné zhromaždenie, Najvyšší súd a registrované politické strany.", href: "/politika/", cta: "Prejsť na vládu" },
+      { title: "Politika a vláda", desc: "XIV. federálna vláda, 15-členné Národné zhromaždenie, Najvyšší súd a registrované politické strany.", href: "/politika/", cta: "Prejsť na vládu" },
       { title: "História a heraldika", desc: "Dejiny Ríše od korunovácie 31. októbra 2018 po Ústavu z roku 2026.", href: "/tortenelem/", cta: "Prejsť na históriu" },
       { title: "Archív zákonov a mapy", desc: "Vyhlásené ústavy, zákony, dekréty, mapy okresov na stiahnutie a adresár Discord kanálov.", href: "/egyeb/", cta: "Otvoriť archív" },
       { title: "Voľby a hlasovania", desc: "Hlasujte v parlamentných voľbách a o zákonoch cez svoj Discord účet. Hlasovanie je tajné.", href: "/szavazas/", cta: "Prejsť na hlasovania" },
@@ -1224,7 +1224,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
       settlements: [
         {
           name: "Égerliget",
-          mayor: "Podpredseda vlády a predseda parlamentu Azurkapro (@azurkapro)",
+          mayor: "Zastupujúci premiér Azurkapro (@azurkapro)",
           desc: "Veľká obytná a administratívna obec s priamym napojením na metro a verejnými budovami.",
           channelHref: DISCORD_LINKS.egerliget,
           channelLabel: "Mestské fórum Égerliget",
@@ -1245,7 +1245,7 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
         },
         {
           name: "Értilos",
-          mayor: "XVDX",
+          mayor: "Riccsuka (@riccsuka.)",
           desc: "Autonómne sídlo s tradičnou regionálnou architektúrou a miestnou radou.",
         },
         {

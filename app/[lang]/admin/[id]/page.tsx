@@ -56,6 +56,7 @@ async function AdminVote({ params }: { params: PageProps<"/[lang]/admin/[id]">["
           t={t}
           types={dict.vote.types}
           majorities={dict.vote.majority}
+          gov={dict.governance}
           draft={{
             ...election,
             opensAt: election.opensAt.toISOString(),
@@ -66,7 +67,7 @@ async function AdminVote({ params }: { params: PageProps<"/[lang]/admin/[id]">["
         <form action={deleteDraft} className="mt-6">
           <input type="hidden" name="id" value={id} />
           <input type="hidden" name="lang" value={locale} />
-          <button className="text-sm text-red-600 hover:underline dark:text-red-400">{t.deleteDraft}</button>
+          <ConfirmButton message={t.deleteDraftConfirm} className="text-sm text-red-700 hover:underline dark:text-red-400">{t.deleteDraft}</ConfirmButton>
         </form>
       </>
     );
@@ -113,7 +114,7 @@ async function AdminVote({ params }: { params: PageProps<"/[lang]/admin/[id]">["
           <form action={deleteVote}>
             <input type="hidden" name="id" value={id} />
             <input type="hidden" name="lang" value={locale} />
-            <ConfirmButton message={t.deleteConfirm} className="btn-ghost text-red-600 hover:bg-red-500/10 hover:text-red-600 dark:text-red-400">
+            <ConfirmButton message={t.deleteConfirm} className="btn-ghost text-red-700 hover:bg-red-500/10 hover:text-red-700 dark:text-red-400">
               {t.deleteVote}
             </ConfirmButton>
           </form>
@@ -123,7 +124,7 @@ async function AdminVote({ params }: { params: PageProps<"/[lang]/admin/[id]">["
       {election.result && (
         <div className="card">
           <h2 className="mb-4 text-2xl">{dict.vote.results}</h2>
-          <Results result={election.result} label={label} t={dict.vote} seats={election.seats} />
+          <Results result={election.result} label={label} t={dict} locale={locale} seats={election.seats} maxPicks={election.type === "multi" ? election.maxPicks : 1} />
         </div>
       )}
 
@@ -136,12 +137,12 @@ async function AdminVote({ params }: { params: PageProps<"/[lang]/admin/[id]">["
             <p className="px-6 pb-6 text-muted">{t.noVoters}</p>
           ) : (
             <div className="table-wrapper" role="region" aria-labelledby="voters-table-heading" tabIndex={0}>
-              <table className="data-table">
+              <table className="data-table stack-table">
                 <thead>
                   <tr>
                     <th>{t.voters}</th>
                     <th>{t.flags}</th>
-                    <th />
+                    <th>{t.actions}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -170,7 +171,7 @@ async function AdminVote({ params }: { params: PageProps<"/[lang]/admin/[id]">["
                             <input type="hidden" name="electionId" value={id} />
                             <input type="hidden" name="ballotId" value={v.id} />
                             <input type="hidden" name="voided" value={v.voided ? "0" : "1"} />
-                            {!v.voided && <input name="reason" placeholder={t.voidReason} className="input w-36 py-1.5 text-sm" />}
+                            {!v.voided && <input name="reason" placeholder={t.voidReason} aria-label={`${t.voidReason}: ${v.name}`} className="input w-36 py-1.5 text-sm" />}
                             <button className="btn-ghost px-3 py-1.5 text-sm">{v.voided ? t.restore : t.void}</button>
                           </form>
                         )}

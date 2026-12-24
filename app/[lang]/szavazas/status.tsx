@@ -4,7 +4,7 @@ import type { Dictionary } from "@/lib/i18n";
 const STYLES: Record<ElectionStatus, string> = {
   draft: "bg-border text-text",
   scheduled: "bg-accent/20 text-heading",
-  open: "bg-emerald-600 text-white",
+  open: "bg-emerald-700 text-white",
   closed: "bg-primary/15 text-heading",
   veto_window: "bg-accent text-primary-dark",
   final: "bg-primary text-white",

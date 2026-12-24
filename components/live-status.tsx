@@ -34,22 +34,35 @@ async function minecraftStatus(): Promise<{ online: boolean; players?: string } 
   }
 }
 
-export async function DiscordOnline() {
-  return <>{(await discordWidget()) ?? "N/A"}</>;
+/** "25 members online", or nothing while Discord doesn't answer. */
+export async function DiscordOnline({ label }: { label: string }) {
+  const online = await discordWidget();
+  if (online === null) return null;
+  return (
+    <>
+      {online} <span className="text-base font-normal text-muted">{label}</span>
+    </>
+  );
 }
 
 export async function MinecraftState({ labels }: { labels: { online: string; offline: string; unknown: string } }) {
   const status = await minecraftStatus();
   if (!status) return <span className="text-muted">{labels.unknown}</span>;
   return status.online ? (
-    <span className="font-semibold text-emerald-600 dark:text-emerald-400">{labels.online}</span>
+    <span className="font-semibold text-emerald-700 dark:text-emerald-400">{labels.online}</span>
   ) : (
-    <span className="font-semibold text-red-600 dark:text-red-400">{labels.offline}</span>
+    <span className="font-semibold text-red-700 dark:text-red-400">{labels.offline}</span>
   );
 }
 
 export async function MinecraftPlayers() {
-  return <>{(await minecraftStatus())?.players ?? "N/A"}</>;
+  return <>{(await minecraftStatus())?.players ?? "–"}</>;
+}
+
+/** " · 3/20 players" after the status, or nothing while the server is offline. */
+export async function MinecraftPlayersNote({ label }: { label: string }) {
+  const players = (await minecraftStatus())?.players;
+  return players ? <>{` · ${players} ${label}`}</> : null;
 }
 
 export function Skeleton({ className = "w-16" }: { className?: string }) {

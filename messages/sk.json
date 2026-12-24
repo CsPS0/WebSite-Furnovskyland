@@ -12,38 +12,39 @@
     "logout": "Odhlásiť sa",
     "admin": "Admin",
     "menu": "Menu",
-    "theme": "Prepnúť tmavý režim"
+    "theme": "Prepnúť tmavý režim",
+    "skip": "Preskočiť na obsah",
+    "main": "Hlavné menu",
+    "close": "Zavrieť",
+    "closeMenu": "Zavrieť menu"
   },
   "hero": {
     "welcome": "Cisárstvo Spoločenstva Furnovskyland",
     "discover": "Konštitučná parlamentná monarchia založená 31. októbra 2018",
-    "learnMore": "Profil štátu"
+    "learnMore": "Profil štátu",
+    "coatAlt": "Cisársky erb Furnovskylandu",
+    "joinDiscord": "Pripojiť sa na Discord"
   },
   "intro": {
     "title": "Prehľad štátu",
-    "description": "Cisárstvo Spoločenstva Furnovskyland je zvrchovaná demokratická parlamentná monarchia podľa Ústavy z 24. októbra 2026. Hlavou štátu je Jeho Veličenstvo cisár Furnovsky I. a XIII. federálna vláda sa zodpovedá 15-člennému jednokomorovému Národnému zhromaždeniu. Viac ako 250 občanov žije v štyroch teritóriách (Vnútorný Furnovskyland, Portlandia, Západná Advena a Východná Advena). Krajina má niekoľko aktívnych politických strán, centrálnu banku a firmy obchodujúce v národnej mene Furn-Brule (Fß), nezávislé tlačové agentúry a Minecraft server pre Java aj Bedrock.",
-    "stats": {
-      "population": "Obyvateľstvo",
-      "area": "Rozloha",
-      "areaValue": "546 861 km²"
-    },
+    "description": "Cisárstvo Spoločenstva Furnovskyland je zvrchovaná demokratická parlamentná monarchia podľa Ústavy z 24. októbra 2026. Hlavou štátu je Jeho Veličenstvo cisár Furnovsky I. a XIV. federálna vláda sa zodpovedá 15-člennému jednokomorovému Národnému zhromaždeniu. Viac ako 250 občanov žije v štyroch teritóriách (Vnútorný Furnovskyland, Portlandia, Západná Advena a Východná Advena). Krajina má niekoľko aktívnych politických strán, centrálnu banku a firmy obchodujúce v národnej mene Furn-Brule (Fß), nezávislé tlačové agentúry a Minecraft server pre Java aj Bedrock.",
     "discordStatus": {
       "title": "Discord Server",
       "members": "Občania online"
-    }
+    },
+    "flagAlt": "Štátna vlajka Furnovskylandu"
   },
   "join": {
-    "title": "Pripojte sa k našej komunite",
     "discord": {
       "title": "Discord server",
-      "description": "Pripojte sa k našej aktívnej komunite",
       "button": "Pripojiť sa"
     },
     "minecraft": {
       "title": "Minecraft server",
-      "description": "Stavajte s nami naše mestá",
       "button": "Pripojiť"
-    }
+    },
+    "membersOnly": "len pre členov",
+    "membersNote": "Odkazy so zámkom otvárajú Discord kanály, ktoré vidia iba členovia servera. Ste tu noví? Najprv sa pripojte k serveru."
   },
   "history": {
     "pageTitle": "História",
@@ -127,11 +128,11 @@
       "content": "Podľa článkov 22–27 Ústavy z roku 2026 je Najvyšší súd jednotným najvyšším orgánom ochrany Ústavy a výkonu spravodlivosti. Pozostáva z troch nezávislých, nestraníckych profesionálnych sudcov: predsedu Najvyššieho súdu (voleného Národným zhromaždením dvojtretinovou väčšinou na 6 mesiacov na návrh cisára) a dvoch sudcov vymenovaných Národným zhromaždením. Najvyšší súd preskúmava ústavnosť zákonov a nariadení starostov, rozhoduje v trestných, súkromnoprávnych a správnych veciach, posudzuje odvolania proti zamietnutiu vstupu na hraniciach a vedie konania o ostrakizácii (vylúčení)."
     },
     "current_gov": {
-      "title": "Súčasná vláda (XIII. federálna vláda)",
+      "title": "Súčasná vláda (XIV. federálna vláda)",
       "table": {
         "role": "Úloha",
         "name": "Meno",
-        "responsibilities": "Rezorty a štátni tajomníci"
+        "responsibilities": "Rezorty"
       }
     },
     "current_senate": {
@@ -143,7 +144,7 @@
     },
     "current_supreme_court": {
       "title": "Súčasné súdnictvo a Ústavný súd",
-      "content": "<strong>Hlavný sudca Spoločenstva (Chief Justice):</strong> Chief Justice Mig (@migaspincasterwill)<br /><strong>Sudcovia Spoločenstva:</strong> Chief Justice Mig, H.R.H. Damian Ramirez-Casterwill, Diamond Slashear<br /><strong>Senát Ústavného súdu:</strong> Chief Justice Mig, JV cisár Furnovsky I., podpredseda vlády a predseda parlamentu Azurkapro"
+      "content": "<strong>Hlavný sudca Spoločenstva (Chief Justice):</strong> Chief Justice Mig (@migaspincasterwill)<br /><strong>Sudcovia Spoločenstva:</strong> Chief Justice Mig, H.R.H. Damian Ramirez-Casterwill, Diamond Slashear<br /><strong>Senát Ústavného súdu:</strong> Chief Justice Mig, JV cisár Furnovsky I., zastupujúci premiér Azurkapro"
     },
     "structure": {
       "title": "Politická štruktúra",
@@ -168,26 +169,25 @@
       }
     },
     "roles": {
-      "prime_minister": "Premiér",
+      "acting_pm": "Zastupujúci premiér",
+      "pm_on_leave": "Premiér (dočasne mimo funkcie)",
       "deputy_pm": "Podpredseda vlády",
       "minister": "Minister",
       "senator": "Predseda Národného zhromaždenia",
       "deputy_senator": "Alliance for Furnovskyland (9 poslancov, 61,7 %)",
       "observer_internal": "United Conservative Coalition (6 poslancov, 38,3 %)",
       "observer_foreign": "Posledný odchádzajúci Senát (sept.–okt. 2026)",
-      "observer_minecraft": "Volení starostovia sídiel (2026)",
-      "observer_constitutional": "Ústavné záležitosti",
-      "observer_recruitment": "Záležitosti náboru"
+      "observer_minecraft": "Volení starostovia sídiel (2026)"
     },
     "duties": {
-      "efficiency_internal": "Vnútro a práca. Štátni tajomníci: Szabika (konfigurácia), Shadow (ústava), Balázs (vývoj botov)",
-      "finance_justice_infra": "Financie. Štátni tajomníci: Barakk (finančné a majetkové právo), Winter (systémové modelovanie)",
-      "defense": "Spravodlivosť, obrana a bezpečnosť. Štátni tajomníci: Rumlibáttya, Dr. Montevideo, Mr. Heisenberg, Dr. Attikasp, Hasi",
-      "education_health_welfare": "Školstvo a zdravotníctvo. Štátny tajomník: Koffie (školský odbor)",
-      "foreign": "Zahraničné veci. Štátni tajomníci: Karl Marx (vzájomné vzťahy), princ Matthew (diplomatický personál)",
-      "culture": "Infraštruktúra, náboženstvo a kultúra. Štátny tajomník: Raymond / Uisztanosz",
-      "communication": "Komunikácia. Štátny tajomník: Adam K (výskum histórie servera)",
-      "media": "Mediálne záležitosti. Štátni tajomníci: Ármin (bulvárne médiá), Faember4 (propagácia)"
+      "finance_education_justice": "Financie, školstvo a zdravotníctvo; spravodlivosť",
+      "internal_work": "Vnútro; práca",
+      "infrastructure_media": "Infraštruktúra; mediálne záležitosti",
+      "defense_technology": "Obrana a bezpečnosť; technológie",
+      "foreign": "Zahraničné veci",
+      "statistics": "Štatistika",
+      "religion_culture": "Náboženstvo a kultúra",
+      "communication": "Komunikácia"
     }
   },
   "culture": {
@@ -468,7 +468,8 @@
         "name": "25.-26. Dec.",
         "desc": "Vianoce (sviatok, návštevný deň)"
       }
-    }
+    },
+    "calendarTitle": "Kalendár"
   },
   "other": {
     "pageTitle": "Ostatné informácie a dokumenty",
@@ -600,16 +601,6 @@
           "desc": "Základná obrysová mapa Vnútorného Furnovskylandu pre kartografiu a regionálne plánovanie."
         }
       }
-    },
-    "contact": {
-      "title": "Kontaktujte nás",
-      "form": {
-        "name": "Meno:",
-        "email": "E-mail:",
-        "subject": "Predmet:",
-        "message": "Správa:",
-        "submit": "Odoslať"
-      }
     }
   },
   "minecraft": {
@@ -630,27 +621,20 @@
       "unknown": "Neznámy"
     },
     "gallery": {
-      "title": "Galéria"
-    }
+      "title": "Galéria",
+      "open": "Zobraziť v plnej veľkosti: {name}",
+      "coat": "Cisársky erb postavený z kociek nad kopcami",
+      "church": "Katolícky kostol sv. Alžbety s ružovými čerešňami pred ním",
+      "embassy": "Budova malajzijského veľvyslanectva s nápisom z kociek"
+    },
+    "bannerAlt": "Minecraft server Furnovskyland"
   },
   "footer": {
     "contact": {
-      "title": "Kontakt",
-      "email": "info@furnovskyland.com",
-      "discord": "@furnovsky963",
-      "facebook": "bence.bagosi.666"
+      "discord": "@furnovsky963"
     },
     "quickLinks": {
-      "title": "Rýchle odkazy",
-      "privacy": "Ochrana osobných údajov",
-      "imprint": "Impresum",
-      "contact": "Kontakt"
-    },
-    "openingHours": {
-      "title": "Otváracie hodiny",
-      "weekdays": "Pondelok - Piatok: N/A",
-      "saturday": "Sobota: N/A",
-      "sunday": "Nedeľa: N/A"
+      "title": "Rýchle odkazy"
     },
     "copyright": "Národná federatívna ríša Furnovskyland",
     "maintainedBy": "Spravuje"
@@ -689,7 +673,11 @@
     "results": "Výsledky",
     "resultsHidden": "Výsledky sa zobrazia po skončení hlasovania.",
     "resultsRestricted": "Výsledky tohto hlasovania sú obmedzené a na webe ich vidia iba oprávnení členovia.",
-    "ballots": "{n} hlasov",
+    "ballots": {
+      "one": "{n} hlas",
+      "few": "{n} hlasy",
+      "other": "{n} hlasov"
+    },
     "elected": "Zvolení",
     "round": "{n}. kolo",
     "exhausted": "Žiadna ďalšia preferencia",
@@ -711,12 +699,51 @@
       "simple": "Jednoduchá väčšina",
       "two_thirds": "Dvojtretinová väčšina"
     },
-    "quorum": "Kvórum: {n} hlasov",
+    "quorum": "Kvórum: {ballots}",
     "announce": {
       "opened": "🗳️ Nové hlasovanie: {title}",
       "result": "📊 Výsledok: {title}",
       "vetoed": "⛔ Vetované: {title}",
       "final": "✅ Konečné: {title}"
+    },
+    "seats": {
+      "one": "{n} mandát",
+      "few": "{n} mandáty",
+      "other": "{n} mandátov"
+    },
+    "all": "Všetky hlasovania",
+    "openTo": "Hlasovať môžu: {roles}",
+    "onlyAdminsSee": "Výsledky tohto hlasovania vidia iba Jeho Veličenstvo cisár a admini.",
+    "onlyEligibleSee": "Výsledky vidia iba členovia s Discord rolou, ktorá tu môže hlasovať.",
+    "jump": {
+      "elections": "Voľby a referendá",
+      "campaigns": "Volebné plagáty",
+      "roles": "Kto čo môže"
+    },
+    "live": {
+      "badgePublic": "Verejný priebežný stav",
+      "badgeAdmin": "Živý náhľad kancelárie (len pre adminov)",
+      "leading": "Priebežne na čele: {names}",
+      "level": "Zatiaľ nerozhodne: {names}",
+      "none": "Zatiaľ žiadne hlasy",
+      "quorum": "Kvórum zatiaľ nie je dosiahnuté"
+    },
+    "errors": {
+      "empty": "Pred hlasovaním vyber niektorú možnosť.",
+      "emptyRank": "Očísluj aspoň jednu možnosť.",
+      "duplicateRank": "Dve možnosti majú rovnaké číslo. Každej možnosti daj iné číslo."
+    },
+    "charts": {
+      "share": "Podiel hlasov",
+      "pie": "Koláčový graf podielu hlasov",
+      "seatsTitle": "Mandáty ({n})",
+      "method": "D'Hondtova metóda",
+      "seats": "Mandáty",
+      "byList": "Mandáty podľa kandidátok",
+      "byParty": "Mandáty podľa strán",
+      "partyBreakdown": "8 AfF (červená) · 1 nezávislý (sivá) · 5 CCP (biela) · 1 UF (oranžová)",
+      "decidedShare": "Iba podiel hlasov Áno a Nie. Zdržanie sa nezapočítava do väčšiny.",
+      "multiShare": "Na jednom lístku sa dá vybrať najviac {n}, preto môže súčet podielov presiahnuť 100 %."
     }
   },
   "admin": {
@@ -736,7 +763,12 @@
       "closesAt": "Koniec",
       "majority": "Potrebná väčšina",
       "quorum": "Minimálny počet hlasov (prázdne = žiadny)",
-      "vetoHours": "Lehota na cisárske veto v hodinách (0 = žiadna)"
+      "vetoHours": "Lehota na cisárske veto v hodinách (0 = žiadna)",
+      "channel": "Discord kanál pre oznámenia",
+      "channelDefault": "Predvolený webhook (DISCORD_WEBHOOK_URL)",
+      "seats": "Mandáty rozdeľované metódou D'Hondt (0 = žiadne, 15 = parlament)",
+      "presets": "Rýchle predvoľby: kto môže hlasovať",
+      "visibility": "Viditeľnosť výsledkov na webe (kto vidí výsledky a grafy)"
     },
     "saveDraft": "Uložiť koncept",
     "publish": "Zverejniť",
@@ -778,10 +810,296 @@
       "dates": "Koniec musí byť po začiatku a ešte v budúcnosti.",
       "maxPicks": "Počet musí byť medzi 1 a počtom možností.",
       "locked": "Toto hlasovanie je zverejnené a už sa nedá upravovať.",
-      "quorum": "Minimálny počet hlasov musí byť celé číslo väčšie ako 0."
+      "quorum": "Minimálny počet hlasov musí byť celé číslo väčšie ako 0.",
+      "duplicateOptions": "Dve možnosti sú rovnaké. Každá možnosť musí mať vlastný text."
+    },
+    "actions": "Akcia",
+    "deleteDraftConfirm": "Odstrániť tento koncept? Tento krok sa nedá vrátiť späť.",
+    "requiredNote": "Polia označené * sú povinné.",
+    "rolesMissing": "Tieto roly nie sú v zozname rolí Discord servera, preto sa nedajú uložiť: {roles}. Vyber inú predvoľbu alebo ich odstráň. Ak nezostane žiadna rola, môžu hlasovať všetci členovia.",
+    "rolesRemove": "Odstrániť tieto roly",
+    "roster": {
+      "eyebrow": "Zoznam poslancov",
+      "title": "Prideliť 15 mandátov",
+      "subtitle": "Klikni na mandát v grafe alebo v zozname nižšie a nastav poslanca, Discord ID, stranu, príslušnosť alebo ministerský rezort."
     }
   },
   "auth": {
-    "loginError": "Prihlásenie zlyhalo. Skús to znova."
+    "loginError": "Prihlásenie zlyhalo. Skús to znova.",
+    "expired": "Tvoje prihlásenie vypršalo alebo nemáš potrebnú hodnosť. Prihlás sa znova na novej karte a potom to skús tu ešte raz."
+  },
+  "notFound": {
+    "title": "Stránka sa nenašla",
+    "text": "Na tejto adrese nie je žiadna stránka. Možno bola presunutá alebo odstránená.",
+    "home": "Prejsť na domovskú stránku"
+  },
+  "governance": {
+    "channels": {
+      "elections": {
+        "category": "Politika: voľby",
+        "description": "Parlamentné voľby, voľby starostov a iné oznámenia o hlasovaní"
+      },
+      "citizenPolls": {
+        "category": "Politika: referendá",
+        "description": "Celoštátne referendá podľa článku 9 a občianske ankety"
+      },
+      "parliament": {
+        "category": "Politika: Národné zhromaždenie",
+        "description": "Návrhy zákonov, hlasovania o dôvere a o kardinálnych zákonoch v 15-člennom Národnom zhromaždení"
+      },
+      "gazette": {
+        "category": "Politika: vyhlasovanie",
+        "description": "Vyhlásené zákony, zmeny Ústavy a cisárske súhlasy"
+      },
+      "throneHall": {
+        "category": "Oznámenia: cisár",
+        "description": "Cisárske dekréty, oznámenia Sanctio Regia a štátne vyhlásenia"
+      },
+      "ministry": {
+        "category": "Oznámenia: vláda",
+        "description": "Uznesenia vlády a ministerské vyhlášky"
+      },
+      "senate": {
+        "category": "Archív: bývalý Senát",
+        "description": "Starý kanál Senátu, archivovaný od Ústavy z 24. októbra 2026"
+      }
+    },
+    "presets": {
+      "everyone": {
+        "label": "Všetci overení členovia servera",
+        "description": "Každý overený člen servera (Quarantine a Unverified sú vždy vylúčení)"
+      },
+      "citizens": {
+        "label": "Občania Furnovskylandu",
+        "description": "Všeobecné voľby, komunálne voľby a referendá podľa článku 9"
+      },
+      "parliament": {
+        "label": "Národné zhromaždenie (poslanci a predseda)",
+        "description": "15 zvolených poslancov a predseda, pre návrhy zákonov a kardinálne zákony"
+      },
+      "cabinet": {
+        "label": "Vláda (premiér a ministri)",
+        "description": "Premiér, podpredseda vlády, ministri a štátni tajomníci"
+      },
+      "supremeCourt": {
+        "label": "Sudcovia Najvyššieho súdu",
+        "description": "Hlavný sudca a členovia Ústavného súdu, pre hlasovania súdu a o ústavnosti"
+      },
+      "senate": {
+        "label": "Bývalý Senát",
+        "description": "Senátori a predseda Senátu, pre archivované hlasovania hornej komory"
+      }
+    },
+    "visibility": {
+      "after_close": {
+        "label": "Skryté do konca hlasovania, potom verejné (predvolené)",
+        "short": "Verejné po skončení",
+        "description": "Počas hlasovania nikto nevidí stav. Po skončení sa zverejní koláčový graf a graf mandátov D'Hondt."
+      },
+      "live_public": {
+        "label": "Verejný priebežný stav počas hlasovania aj po ňom",
+        "short": "Verejné priebežné výsledky",
+        "description": "Počas hlasovania môže ktokoľvek vidieť priebežný stav, percentá a predpokladané mandáty."
+      },
+      "live_admin_only": {
+        "label": "Cisár a admini ho vidia naživo, po skončení verejné",
+        "short": "Admini vidia naživo, potom verejné",
+        "description": "Cisár a Votum Admini môžu sledovať stav počas hlasovania. Všetci ostatní uvidia výsledky po skončení."
+      },
+      "eligible_only": {
+        "label": "Iba oprávnení voliči a admini",
+        "short": "Len pre oprávnených voličov a adminov",
+        "description": "Výsledky vidia iba členovia s Discord rolou, ktorá tu môže hlasovať (napríklad poslanci pri procedurálnom hlasovaní), a admini."
+      },
+      "admin_only": {
+        "label": "Iba cisár a admini",
+        "short": "Len pre cisára a adminov",
+        "description": "Výsledky vidia iba cisár, Votum Admini, Webmaster a Moderátori."
+      }
+    }
+  },
+  "parliament": {
+    "eyebrow": "III. federálny parlament · 15 mandátov, D'Hondt",
+    "government": "Vláda",
+    "opposition": "Opozícia",
+    "bySide": "Vláda a opozícia ({seats})",
+    "byParty": "Mandáty podľa strán ({seats})",
+    "sideSummary": "Vláda ({gov}, červená) · Opozícia ({opp}, modrá)",
+    "hint": "Klikni na mandát: uvidíš, kto ho zastáva, alebo ho môžeš prideliť",
+    "seat": "Mandát č. {n}",
+    "seatRange": "Mandáty č. {from}–{to}",
+    "edit": "Upraviť mandát č. {n}",
+    "closeEditor": "Zavrieť editor",
+    "save": "Uložiť mandát č. {n}",
+    "note": "Mandáty sa rozdeľujú metódou D'Hondt podľa Ústavy z 24. októbra 2026. Cisár, admini a vedenie parlamentu ich môžu upraviť, keď je niekto nahradený.",
+    "fields": {
+      "name": "Meno poslanca (RP alebo zobrazované meno)",
+      "userId": "ID používateľa Discord",
+      "party": "Politická strana",
+      "side": "Príslušnosť",
+      "role": "Funkcia vo vláde alebo parlamente",
+      "color": "Farba mandátu"
+    },
+    "errors": {
+      "required": "Zadaj meno aj stranu."
+    }
+  },
+  "colors": {
+    "red": "červená",
+    "white": "biela",
+    "orange": "oranžová",
+    "grey": "sivá",
+    "blue": "modrá",
+    "green": "zelená",
+    "crimson": "karmínová",
+    "royalBlue": "kráľovská modrá",
+    "emerald": "smaragdovozelená",
+    "slate": "bridlicovosivá",
+    "independentPartner": "Nezávislý / partner",
+    "independentOther": "Nezávislý / iné"
+  },
+  "campaigns": {
+    "eyebrow": "Z kanála #campaigns",
+    "title": "Kampane a volebné programy",
+    "subtitle": "Stranícke plagáty, koaličné kandidátky a programy kandidátov z parlamentných, senátnych a komunálnych volieb vo Furnovskylande. Kandidáti a predsedovia strán môžu nižšie zverejniť nové príspevky.",
+    "all": "Všetky kampane ({n})",
+    "filter": "Filtrovať podľa volieb",
+    "new": "Zverejniť plagát alebo program",
+    "cancel": "Zrušiť",
+    "formTitle": "Zverejniť kampaňový príspevok",
+    "publish": "Zverejniť",
+    "view": "Zobraziť plagát",
+    "by": "Autor príspevku:",
+    "remove": "Odstrániť",
+    "removeConfirm": "Odstrániť tento kampaňový príspevok? Tento krok sa nedá vrátiť späť.",
+    "fields": {
+      "election": "Voľby",
+      "party": "Strana alebo koalícia",
+      "title": "Nadpis alebo slogan",
+      "body": "Program",
+      "image": "Adresa obrázka plagátu (nepovinné)",
+      "color": "Farba strany"
+    },
+    "hints": {
+      "electionDefault": "Parlamentné voľby",
+      "election": "napr. Parlamentné voľby, december 2026",
+      "party": "napr. Alliance for Furnovskyland (AfF)",
+      "title": "napr. Spolu to dokážeme!",
+      "body": "Za čo stojíš a čo plánuješ, ak ťa zvolia...",
+      "image": "https://cdn.discordapp.com/... alebo /campaigns/..."
+    },
+    "errors": {
+      "required": "Zadaj voľby, stranu a nadpis.",
+      "image": "Táto adresa obrázka sa nedá použiť. Použi https odkaz z cdn.discordapp.com alebo media.discordapp.net, alebo cestu na tomto webe, napríklad /campaigns/poster.png."
+    }
+  },
+  "permissions": {
+    "eyebrow": "Oprávnenia",
+    "title": "Kto čo môže na webe",
+    "subtitle": "Čo tu môžeš robiť, závisí od tvojich rolí na Discord serveri Furnovskyland, ktoré web overuje naživo cez bota servera. Tabuľky nižšie uvádzajú každú rolu a jej oprávnenia.",
+    "rolesTitle": "Čo môžu jednotlivé Discord roly na webe",
+    "synced": "Synchronizované z Discordu",
+    "rolesRegion": "Discord roly a oprávnenia na webe",
+    "votesTitle": "Typy hlasovaní, kanály a kto vidí výsledky",
+    "constitution": "Podľa Ústavy",
+    "votesRegion": "Typy hlasovaní a viditeľnosť výsledkov",
+    "universal": "(všeobecné volebné právo)",
+    "columns": {
+      "group": "Skupina",
+      "roles": "Discord rola (roly)",
+      "website": "Oprávnenia na webe",
+      "voteType": "Typ hlasovania",
+      "channel": "Discord kanál",
+      "voters": "Kto môže hlasovať",
+      "rule": "Pravidlo",
+      "visibility": "Kto vidí výsledky"
+    },
+    "tiers": {
+      "emperor": {
+        "name": "Cisár",
+        "can": [
+          "Vytvárať, upravovať, plánovať, rušiť a odstraňovať akékoľvek voľby či referendum",
+          "Vetovať schválený zákon (Sanctio Regia) počas lehoty na veto po hlasovaní",
+          "Prideľovať a meniť všetkých 15 mandátov v grafe parlamentu a zoznam vlády",
+          "Vidieť každý priebežný stav, každé obmedzené hlasovanie a upozornenia na hlasujúcich"
+        ]
+      },
+      "admins": {
+        "name": "Admini",
+        "can": [
+          "Používať stránku /admin/, vybrať Discord kanál pre oznámenia a určiť, kto vidí výsledky",
+          "Kontrolovať upozornenia na hlasujúcich (spoločný súbor cookie zariadenia, spoločný hash IP, nový účet, nedávny vstup na server)",
+          "Zneplatniť podvodné alebo duplicitné hlasy pred koncom hlasovania a odstrániť skúšobné hlasovania",
+          "Upravovať pridelenie mandátov a moderovať kampaňové príspevky"
+        ]
+      },
+      "leaders": {
+        "name": "Vedenie vlády a parlamentu",
+        "can": [
+          "Prideľovať a meniť 15 mandátov v grafe, keď sa zmenia poslanci alebo ministri",
+          "Zverejňovať koaličné a vládne príspevky v časti s kampaňami",
+          "Hlasovať vo verejných referendách a v obmedzených hlasovaniach vlády a parlamentu"
+        ]
+      },
+      "members": {
+        "name": "Poslanci a ministri",
+        "can": [
+          "Mať pridelený mandát v grafe III. federálneho parlamentu s 15 mandátmi, s uvedeným rezortom",
+          "Hlasovať v obmedzených hlasovaniach parlamentu (návrhy zákonov, zmeny Ústavy a hlasovania o dôvere)",
+          "Vidieť výsledky obmedzené na ich komoru a počas volieb zverejňovať volebné programy"
+        ]
+      },
+      "parties": {
+        "name": "Predsedovia strán a kandidáti",
+        "can": [
+          "Zverejňovať programy strán, koaličné kandidátky a volebné plagáty v časti s kampaňami",
+          "Odstrániť alebo nahradiť vlastné kampaňové príspevky"
+        ]
+      },
+      "citizens": {
+        "name": "Občania",
+        "can": [
+          "Prihlásiť sa cez Discord a tajne hlasovať v parlamentných a komunálnych voľbách a v referendách",
+          "Kedykoľvek zmeniť svoj hlas, kým je hlasovanie otvorené",
+          "Vidieť všetky verejné výsledky vrátane koláčových grafov a grafov mandátov D'Hondt"
+        ]
+      },
+      "restricted": {
+        "name": "Neoverené a obmedzené účty",
+        "can": [
+          "Môžu čítať verejné stránky vrátane histórie, právneho archívu a verejných výsledkov volieb",
+          "Kým neprejdú hraničným overením, nemôžu sa prihlásiť na hlasovanie ani odovzdať hlas"
+        ]
+      }
+    },
+    "votes": {
+      "parliamentary": {
+        "type": "Parlamentné voľby (15 mandátov)",
+        "rule": "Voľba jednej straníckej alebo koaličnej kandidátky; 15 mandátov sa rozdelí metódou D'Hondt",
+        "visibility": "Počas hlasovania skryté; koláčový graf a graf mandátov sú po skončení verejné"
+      },
+      "referendum": {
+        "type": "Celoštátne referendum (čl. 9)",
+        "rule": "Áno / Nie / Zdržiavam sa; platné iba s kvórom (>50 % cieľovej hranice)",
+        "visibility": "Počas hlasovania skryté (alebo podľa nastavenia verejné naživo); po skončení verejné"
+      },
+      "bill": {
+        "type": "Bežný návrh zákona (čl. 5)",
+        "rule": "Jednoduchá väčšina (>50 % prítomných, kvórum ≥ 8 poslancov), potom 120-hodinová lehota Sanctio Regia",
+        "visibility": "Cisár a admini vidia naživo; po skončení verejné v #federal-gazette"
+      },
+      "cardinal": {
+        "type": "Kardinálny zákon alebo zmena Ústavy (čl. S, čl. 5 ods. 4)",
+        "rule": "Dvojtretinová väčšina (≥2/3 poslancov), potom cisársky súhlas v #throne-hall",
+        "visibility": "Cisár a admini vidia naživo; po vyhlásení verejné"
+      },
+      "mayor": {
+        "type": "Voľba starostu (čl. 32)",
+        "rule": "Jedna voľba alebo poradie preferencií (IRV); 5-mesačné funkčné obdobie",
+        "visibility": "Počas hlasovania skryté; koláčový graf je po skončení verejný"
+      }
+    },
+    "nonMembers": "nečlenovia",
+    "then": "potom"
   }
 }

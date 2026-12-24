@@ -6,7 +6,7 @@ import { LocalDate } from "@/components/local-date";
 import { RolePrivilegesTable } from "@/components/role-privileges";
 import { canPublishCampaign, getMember, isAdmin, isEmperor } from "@/lib/discord";
 import { displayStatus, listPublicElections, syncElection } from "@/lib/elections";
-import { fmt, getDictionary, getLocale } from "@/lib/i18n";
+import { fmt, getDictionary, getLocale, plural } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { listCampaigns } from "@/lib/parliament";
 import { getSessionUser } from "@/lib/session";
@@ -19,7 +19,8 @@ export async function generateMetadata() {
 }
 
 export default async function VotesPage() {
-  const t = (await getDictionary()).vote;
+  const dict = await getDictionary();
+  const t = dict.vote;
   return (
     <section className="section">
       <div className="page max-w-5xl space-y-16">
@@ -28,37 +29,33 @@ export default async function VotesPage() {
           <p className="section-subtitle">{t.pageSubtitle}</p>
           <div className="mb-8 flex flex-wrap gap-3">
             <a href="#elections-archive" className="btn-ghost px-4 py-2 text-xs">
-              Elections and referendums
+              {t.jump.elections}
             </a>
             <a href="#campaigns" className="btn-ghost px-4 py-2 text-xs">
-              Campaign posters
+              {t.jump.campaigns}
             </a>
             <a href="#role-privileges" className="btn-ghost px-4 py-2 text-xs">
-              Who can do what
+              {t.jump.roles}
             </a>
           </div>
-          <Suspense fallback={<div className="card h-40 animate-pulse" />}>
+          <Suspense fallback={<VoteListSkeleton />}>
             <VoteList />
           </Suspense>
         </div>
 
         <div id="campaigns" className="scroll-mt-24 border-t border-border pt-12">
-          <p className="eyebrow">From #campaigns</p>
-          <h2 className="section-title">Campaigns and manifestos</h2>
-          <p className="section-subtitle">
-            Party posters, coalition lists and candidate manifestos from Furnovskyland&apos;s parliamentary, Senate and municipal elections. Candidates and party leaders can publish new posts below.
-          </p>
+          <p className="eyebrow text-center">{dict.campaigns.eyebrow}</p>
+          <h2 className="section-title">{dict.campaigns.title}</h2>
+          <p className="section-subtitle">{dict.campaigns.subtitle}</p>
           <Suspense fallback={<div className="card h-64 animate-pulse" />}>
             <CampaignsBlock />
           </Suspense>
         </div>
 
         <div id="role-privileges" className="scroll-mt-24 border-t border-border pt-12">
-          <p className="eyebrow">Permissions</p>
-          <h2 className="section-title">Who can do what on the website</h2>
-          <p className="section-subtitle">
-            What you can do here depends on your roles on the Furnovskyland Discord server, which the site checks live through the server bot. The tables below list each role and what it allows.
-          </p>
+          <p className="eyebrow text-center">{dict.permissions.eyebrow}</p>
+          <h2 className="section-title">{dict.permissions.title}</h2>
+          <p className="section-subtitle">{dict.permissions.subtitle}</p>
           <RolePrivilegesTable />
         </div>
       </div>
@@ -68,7 +65,7 @@ export default async function VotesPage() {
 
 async function CampaignsBlock() {
   await connection();
-  const [campaigns, user] = await Promise.all([listCampaigns(), getSessionUser()]);
+  const [campaigns, user, dict, locale] = [await listCampaigns(), await getSessionUser(), await getDictionary(), await getLocale()];
   const member = user ? await getMember(user.id).catch(() => null) : null;
   const canPublish = canPublishCampaign(member);
   const canDeleteAll = isAdmin(member) || isEmperor(member);
@@ -79,7 +76,24 @@ async function CampaignsBlock() {
       canPublish={canPublish}
       canDeleteAll={canDeleteAll}
       currentUserId={user?.id ?? null}
+      lang={locale}
+      t={dict.campaigns}
+      colors={dict.colors}
+      failed={dict.vote.error}
+      close={dict.nav.close}
     />
+  );
+}
+
+/** At least as tall as the screen, so that nothing in view jumps when the list arrives. */
+function VoteListSkeleton() {
+  return (
+    <div className="min-h-dvh animate-pulse space-y-3">
+      <div className="mb-4 h-8 w-40 rounded bg-border" />
+      {Array.from({ length: 6 }, (_, i) => (
+        <div key={i} className="card h-24" />
+      ))}
+    </div>
   );
 }
 
@@ -116,8 +130,8 @@ async function VoteList() {
                       <p className="font-serif text-lg font-bold text-heading">{e.title}</p>
                       <p className="text-sm text-muted">
                         {fmt(typeLabel(e, t), { n: e.maxPicks })}
-                        {e.seats > 0 ? ` · ${e.seats} Seats (D'Hondt)` : ""} ·{" "}
-                        {displayStatus(e, now) === "scheduled" ? t.opens : t.closes}{" "}
+                        {e.seats > 0 ? ` · ${plural(locale, t.seats, e.seats)} (D'Hondt)` : ""} ·{" "}
+                        {displayStatus(e, now) === "scheduled" ? t.opens : e.closesAt <= now ? t.closed : t.closes}{" "}
                         <LocalDate date={displayStatus(e, now) === "scheduled" ? e.opensAt : e.closesAt} locale={locale} />
                       </p>
                     </div>

@@ -303,7 +303,7 @@ export const HISTORICAL_VOTES: HistoricalVote[] = [
     kind: "law",
     title: "Public Referendum on the 2026 Constitution of Furnovskyland",
     description:
-      "Citizen referendum in #citizen-polls on the new Constitution of Furnovskyland establishing a unicameral 15-seat Parliament elected every two months by D'Hondt proportional representation. Passed by both Parliament and Senate and signed into law by Emperor Furnovsky I on October 23, 2026 (effective October 24, 2026).",
+      "Citizen referendum in #citizen-polls on the new Constitution of Furnovskyland establishing a unicameral 15-seat Parliament elected every four months by D'Hondt proportional representation. Passed by both Parliament and Senate and signed into law by Emperor Furnovsky I on October 23, 2026 (effective October 24, 2026).",
     opensAt: "2026-10-22T18:21:00Z",
     closesAt: "2026-10-23T18:13:00Z",
     majority: "two_thirds",

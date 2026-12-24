@@ -47,7 +47,8 @@ export async function saveElection(_prev: SaveState, form: FormData): Promise<Sa
   const vetoHours = type === "law" ? boundedInt(form.get("vetoHours"), MAX_VETO_HOURS) : 0;
 
   if (!title) return { error: t.title };
-  if (labels.length < 2 || new Set(labels).size !== labels.length) return { error: t.options };
+  if (labels.length < 2) return { error: t.options };
+  if (new Set(labels).size !== labels.length) return { error: t.duplicateOptions };
   if (isNaN(opensAt.getTime()) || isNaN(closesAt.getTime()) || closesAt <= opensAt) return { error: t.dates };
   if (publish && closesAt <= new Date()) return { error: t.dates };
   if (!Number.isInteger(maxPicks) || maxPicks < 1 || maxPicks > labels.length) return { error: t.maxPicks };

@@ -1,4 +1,5 @@
-import React from "react";
+import { textOn } from "@/lib/color";
+import { fmt } from "@/lib/i18n-config";
 
 export type HemicycleSeat = {
   seatNumber: number;
@@ -72,21 +73,24 @@ export function HemicycleChart({
   onSelectSeat,
   title,
   subtitle,
+  seatLabel,
 }: {
   seats: HemicycleSeat[];
   selectedSeat?: number | null;
   onSelectSeat?: (seatNumber: number) => void;
-  title?: string;
+  title: string;
   subtitle?: string;
+  /** "Seat #{n}" in the page's language. */
+  seatLabel: string;
 }) {
   const positions = computeHemicyclePositions(seats.length);
 
   return (
     <div className="flex flex-col items-center">
-      {title && <h4 className="mb-1 text-center font-serif text-base font-bold text-heading">{title}</h4>}
+      <h3 className="mb-1 text-center font-serif text-base font-bold text-heading">{title}</h3>
       {subtitle && <p className="mb-3 text-center text-xs text-muted">{subtitle}</p>}
       <div className="w-full max-w-[360px] rounded-lg border border-border bg-bg-alt/70 p-3 shadow-inner">
-        <svg viewBox="0 0 360 198" className="w-full overflow-visible" role="img" aria-label={title ?? `Parliamentary hemicycle (${seats.length} seats)`}>
+        <svg viewBox="0 0 360 198" className="w-full overflow-visible" role="img" aria-label={title}>
           {positions.map((pos, idx) => {
             const seat = seats[idx];
             if (!seat) return null;
@@ -104,7 +108,7 @@ export function HemicycleChart({
                 style={{ transformOrigin: `${pos.x}px ${pos.y}px` }}
               >
                 <title>
-                  {`Seat #${seat.seatNumber}${seat.label ? ` — ${seat.label}` : ""}${seat.sublabel ? ` (${seat.sublabel})` : ""}`}
+                  {`${fmt(seatLabel, { n: seat.seatNumber })}${seat.label ? ` — ${seat.label}` : ""}${seat.sublabel ? ` (${seat.sublabel})` : ""}`}
                 </title>
                 <circle
                   cx={pos.x}
@@ -117,10 +121,10 @@ export function HemicycleChart({
                 {onSelectSeat && (
                   <text
                     x={pos.x}
-                    y={pos.y + 4}
+                    y={pos.y + 5.5}
                     textAnchor="middle"
-                    className="pointer-events-none select-none text-[10px] font-bold"
-                    fill={isLight ? "#1e293b" : "#ffffff"}
+                    className="pointer-events-none select-none text-[16px] font-bold"
+                    fill={textOn(seat.color)}
                   >
                     {seat.seatNumber}
                   </text>

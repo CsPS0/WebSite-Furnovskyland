@@ -5,17 +5,21 @@ import { refresh } from "next/cache";
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
 import { canManageParliament, canPublishCampaign, getMember, isAdmin, isEmperor } from "@/lib/discord";
+import { dictionaryFor } from "@/lib/i18n";
 import { hexColor, isSafeImageUrl } from "@/lib/sanitize";
 import { getSessionUser } from "@/lib/session";
 
-export async function updateParliamentSeat(form: FormData) {
+/** What the seat and campaign forms get back: saved, or why not, so they can stay open with the typed text. */
+export type FormState = { ok?: boolean; error?: string } | null;
+
+export async function updateParliamentSeat(_prev: FormState, form: FormData): Promise<FormState> {
+  const t = dictionaryFor(String(form.get("lang")));
   const user = await getSessionUser();
-  if (!user) throw new Error("Unauthorized");
-  const member = await getMember(user.id).catch(() => null);
-  if (!canManageParliament(member)) throw new Error("Forbidden");
+  const member = user && (await getMember(user.id).catch(() => null));
+  if (!canManageParliament(member)) return { error: t.auth.expired };
 
   const seatNumber = Number(form.get("seatNumber"));
-  if (!Number.isInteger(seatNumber) || seatNumber < 1 || seatNumber > 15) return;
+  if (!Number.isInteger(seatNumber) || seatNumber < 1 || seatNumber > 15) return { error: t.vote.error };
 
   const memberName = String(form.get("memberName") ?? "").trim();
   const userId = String(form.get("userId") ?? "").trim() || null;
@@ -24,7 +28,7 @@ export async function updateParliamentSeat(form: FormData) {
   const role = String(form.get("role") ?? "").trim() || "Member of Parliament";
   const color = hexColor(form.get("color"), "#d60000");
 
-  if (!memberName || !party) return;
+  if (!memberName || !party) return { error: t.parliament.errors.required };
 
   const db = await getDb();
   await db
@@ -53,13 +57,14 @@ export async function updateParliamentSeat(form: FormData) {
     });
 
   refresh();
+  return { ok: true };
 }
 
-export async function createCampaign(form: FormData) {
+export async function createCampaign(_prev: FormState, form: FormData): Promise<FormState> {
+  const t = dictionaryFor(String(form.get("lang")));
   const user = await getSessionUser();
-  if (!user) throw new Error("Unauthorized");
-  const member = await getMember(user.id).catch(() => null);
-  if (!canPublishCampaign(member)) throw new Error("Forbidden");
+  const member = user && (await getMember(user.id).catch(() => null));
+  if (!user || !canPublishCampaign(member)) return { error: t.auth.expired };
 
   const electionTitle = String(form.get("electionTitle") ?? "").trim();
   const party = String(form.get("party") ?? "").trim();
@@ -69,8 +74,8 @@ export async function createCampaign(form: FormData) {
   const imageUrl = imageUrlRaw || null;
   const color = hexColor(form.get("color"), "#c8102e");
 
-  if (!electionTitle || !party || !title) return;
-  if (imageUrl && !isSafeImageUrl(imageUrl)) return;
+  if (!electionTitle || !party || !title) return { error: t.campaigns.errors.required };
+  if (imageUrl && !isSafeImageUrl(imageUrl)) return { error: t.campaigns.errors.image };
 
   const db = await getDb();
   await db.insert(schema.campaigns).values({
@@ -85,6 +90,7 @@ export async function createCampaign(form: FormData) {
   });
 
   refresh();
+  return { ok: true };
 }
 
 export async function deleteCampaign(form: FormData) {

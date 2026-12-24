@@ -85,7 +85,7 @@ export default async function CulturePage() {
                     href={inst.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary dark:hover:text-link"
                   >
                     {inst.cta}
                     <ExternalLink className="size-3.5" />
@@ -99,7 +99,7 @@ export default async function CulturePage() {
         <div>
           <div className="mb-8 flex items-center justify-center gap-2.5">
             <Calendar className="size-6 text-secondary" />
-            <h2 className="text-center font-serif text-2xl font-bold text-heading sm:text-3xl">{t.pageTitle}</h2>
+            <h2 className="text-center font-serif text-2xl font-bold text-heading sm:text-3xl">{t.calendarTitle}</h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {calendar.map(([group, month, keys]) => {
