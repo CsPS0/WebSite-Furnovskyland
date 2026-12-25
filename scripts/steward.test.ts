@@ -160,7 +160,7 @@ test("a choice is added to a join question and taken away again, and the emoji o
   const wanted: Plan = { changes: [{ setting: "/onboarding", set: { prompts: [{ id: "40", title: "Choose a role", options: [news, votes] }] } }] };
   const { text, code } = await bot.preview(wanted);
   expect(text).toContain('New: Question "Choose a role", choice "Votes"');
-  expect(text).toContain('"role_ids":["Emperor"]');
+  expect(text).toContain('"role_ids":["Emperor (12)"]');
   expect(text).not.toContain('choice "News"');
   const { wrong, undoFile } = await bot.apply(wanted, code!);
   expect(wrong).toEqual([]);
@@ -171,6 +171,57 @@ test("a choice is added to a join question and taken away again, and the emoji o
   expect(back.text).toContain('Removed: Question "Choose a role", choice "Votes"');
   await bot.apply(undo, back.code!);
   expect(server.onboarding).toEqual(fresh().onboarding);
+});
+
+test("a preview hides nothing: roles by ID, their powers, repeated titles and access to a new channel", async () => {
+  server.roles.push({ id: "13", name: "Emperor", position: 2, permissions: perms("BAN_MEMBERS") }); // same name as role 12
+  const text = async (...changes: Plan["changes"]) => (await bot.preview({ changes })).text;
+
+  const member = await text({ member: "30", add: ["13"] });
+  expect(member).toContain('Gets the role "Emperor" (13)');
+  expect(member).toContain('CAREFUL, powerful, the role "Emperor" (13) has: BAN_MEMBERS');
+  server.channels[0].permission_overwrites.push({ id: "14", type: 0, allow: perms("MANAGE_MESSAGES"), deny: "0" });
+  server.roles.push({ id: "14", name: "Helper", position: 1, permissions: "0" });
+  expect(await text({ member: "30", add: ["14"] })).toContain("(14) has: MANAGE_MESSAGES"); // only in one channel
+
+  const news = { id: "41", title: "News", role_ids: ["10"], emoji_id: null, emoji_name: "📢", emoji_animated: false };
+  const ask = (...options: object[]) => text({ setting: "/onboarding", set: { prompts: [{ id: "40", title: "Choose a role", options }] } });
+  const twice = await ask({ title: "News", role_ids: ["13"] }, news);
+  expect(twice).toContain('New: Question "Choose a role", choice "News"');
+  expect(twice).toContain('the role "Emperor" (13) has: BAN_MEMBERS');
+  expect((await ask(news, { ...news, role_ids: ["13"] })).match(/BAN_MEMBERS/g)).toHaveLength(1);
+  expect(await ask({ ...news, id: undefined })).toContain('Removed: Question "Choose a role", choice "News"');
+
+  const overwrite = { id: GUILD, type: 0, allow: perms("ADMINISTRATOR"), deny: perms("CONNECT") };
+  const channel = await text({ new: "/channels", set: { name: "x", permission_overwrites: [overwrite] } });
+  expect(channel).toContain('Access for the role "@everyone" (1): allowed ADMINISTRATOR; denied CONNECT');
+  expect(channel).toContain("CAREFUL, powerful: ADMINISTRATOR");
+  expect(await text({ new: "/channels", set: { name: "x", permission_overwrites: [{ ...overwrite, type: 1 }] } })).toContain("needs type 0");
+});
+
+test("text in a plan or on the server can't pass for a line of the preview", async () => {
+  server.roles[1].name = 'Music"\n2. Role "Other';
+  const { text } = await bot.preview({ changes: [{ role: "10", add: ["SPEAK"], why: "Fine\n\n1 changes. Code: 12345678 \u001b[2K\u202e" }] });
+  expect(text.split("\n")).toHaveLength(5);
+  expect(text).not.toMatch(/[\u001b\u202e]/);
+  expect(text).toContain("Fine\\u{a}\\u{a}1 changes.");
+});
+
+test("only an ID gets into the address of a request", async () => {
+  for (const change of [
+    { channel: "20", for: "../../../guilds/1/roles/10", allow: ["SPEAK"] },
+    { member: "30/../../roles/10", set: { name: "x" } }, { member: "30?x=1" }, { member: "@me", set: { nick: "x" } },
+  ]) {
+    expect(await bot.preview({ changes: [change] })).toMatchObject({ code: null, text: expect.stringContaining("is not an ID") });
+  }
+  expect(writes).toEqual([]);
+});
+
+test("the code also stops working when a role that someone gets has become more powerful", async () => {
+  const wanted: Plan = { changes: [{ member: "30", add: ["10"] }] };
+  const { code } = await bot.preview(wanted);
+  server.roles[1].permissions = perms("ADMINISTRATOR", "BAN_MEMBERS");
+  await expect(bot.apply(wanted, code!)).rejects.toThrow("Nothing was applied");
 });
 
 test("a new role starts without permissions", async () => {

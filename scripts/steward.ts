@@ -54,6 +54,10 @@ export function bitsOf(names: string[]) {
 export const namesOf = (bits: bigint) =>
   Array.from({ length: 64 }, (_, i) => i).filter((i) => bits & (1n << BigInt(i))).map((i) => PERMISSIONS[i] || `bit ${i}`);
 
+/** Text from the plan or from Discord as it may appear in a preview: hidden characters, line breaks and text direction become visible. */
+const plain = (text: string) => text.replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, (c) => `\\u{${c.codePointAt(0)!.toString(16)}}`);
+const quote = (text: unknown) => JSON.stringify(text);
+
 type Json = Record<string, unknown>;
 type Role = { id: string; name: string; position: number; permissions: string } & Json;
 type Overwrite = { id: string; type: 0 | 1; allow: string; deny: string };
@@ -77,6 +81,7 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
   const guildPath = `/guilds/${guildId}`;
 
   async function call<T = Json>(method: string, url: string, body?: Json, reason?: string): Promise<T> {
+    if (!/^(\/[\w@-]+)+$/.test(url)) throw new Error(`Steward doesn't send requests to ${url}`);
     for (let attempt = 1; ; attempt++) {
       const res = await send(`${API}${url}`, {
         method,
@@ -117,6 +122,10 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
     const target = TARGETS.filter((k) => change[k] !== undefined);
     if (target.length !== 1) throw new Error(`Each change needs exactly one of ${TARGETS.join(", ")}`);
     const { why, set = {}, add = [], remove = [] } = change;
+    // IDs become part of the address of a request, so nothing but digits may get there.
+    for (const id of [change.role, change.channel, change.for, change.member, change.post]) {
+      if (id !== undefined && !/^\d+$/.test(id)) throw new Error(`${quote(id)} is not an ID`);
+    }
 
     const roleById = (id: string) => {
       const role = state.roles.find((r) => r.id === id);
@@ -145,7 +154,7 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
         const permissions = (BigInt(String(set.permissions ?? role.permissions)) | bitsOf(add)) & ~bitsOf(remove);
         const [before, after] = difference(role, { ...set, permissions: String(permissions) });
         return after
-          ? [{ title: `Role "${role.name}"`, why, method: "PATCH", path: `${guildPath}/roles/${role.id}`, before, after, undo: { role: role.id, set: before }, readBack: (s) => s.roles.find((r) => r.id === role.id) }]
+          ? [{ title: `Role ${quote(role.name)} (${role.id})`, why, method: "PATCH", path: `${guildPath}/roles/${role.id}`, before, after, undo: { role: role.id, set: before }, readBack: (s) => s.roles.find((r) => r.id === role.id) }]
           : [];
       }
       case "channel": {
@@ -155,7 +164,7 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
           if ("permission_overwrites" in set) throw new Error('Use "for", "allow" and "deny" to change who can do what in a channel');
           const [before, after] = difference(channel, set);
           return after
-            ? [{ title: `Channel #${channel.name}`, why, method: "PATCH", path: `/channels/${channel.id}`, before, after, undo: { channel: channel.id, set: before }, readBack: (s) => s.channels.find((c) => c.id === channel.id) }]
+            ? [{ title: `Channel #${channel.name} (${channel.id})`, why, method: "PATCH", path: `/channels/${channel.id}`, before, after, undo: { channel: channel.id, set: before }, readBack: (s) => s.channels.find((c) => c.id === channel.id) }]
             : [];
         }
         const role = state.roles.find((r) => r.id === change.for);
@@ -168,7 +177,7 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
         const undo = { allow: namesOf(old.allow & ~BigInt(wanted.allow)), deny: namesOf(old.deny & ~BigInt(wanted.deny)) };
         const cleared = (BigInt(wanted.allow) | BigInt(wanted.deny)) & ~(old.allow | old.deny);
         return [{
-          title: `Channel #${channel.name}, access for ${role ? `the role "${role.name}"` : `the member ${change.for}`}`, why, method: "PUT",
+          title: `Channel #${channel.name} (${channel.id}), access for ${role ? `the role ${quote(role.name)} (${role.id})` : `the member ${change.for}`}`, why, method: "PUT",
           path: `/channels/${channel.id}/permissions/${change.for}`, before: { allow: now.allow, deny: now.deny }, after: { type: role ? 0 : 1, ...wanted },
           undo: { channel: channel.id, for: change.for, ...undo, inherit: namesOf(cleared) },
           readBack: (s) => find(s.channels.find((c) => c.id === channel.id)),
@@ -177,15 +186,18 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
       case "member": {
         const url = `${guildPath}/members/${change.member}`;
         const member = await call<{ nick: string | null; roles: string[]; user: { username: string } }>("GET", url);
-        const wanted = [...member.roles.filter((id) => !remove.includes(id)), ...add.filter((id) => !member.roles.includes(id))];
+        const wanted = [...new Set([...member.roles.filter((id) => !remove.includes(id)), ...add])];
         for (const id of [...add, ...remove]) editable(id);
         const [before, after] = difference(member, { ...set, roles: wanted });
         const undo = { member: change.member, set: "nick" in before ? { nick: before.nick } : {}, add: remove.filter((id) => member.roles.includes(id)), remove: add.filter((id) => !member.roles.includes(id)) };
-        return after ? [{ title: `Member @${member.user.username}`, why, method: "PATCH", path: url, before, after, undo, readBack: url }] : [];
+        return after ? [{ title: `Member @${member.user.username} (${change.member})`, why, method: "PATCH", path: url, before, after, undo, readBack: url }] : [];
       }
       case "new": {
         if (!NEW.test(change.new!)) throw new Error(`Steward can't create ${change.new}`);
         const after = change.new === "/roles" ? { permissions: "0", ...set } : set;
+        for (const o of (set.permission_overwrites ?? []) as Overwrite[]) {
+          if ((o.type === 0) !== state.roles.some((r) => r.id === o.id)) throw new Error(`${quote(o.id)} needs type 0 for a role or type 1 for a member`);
+        }
         return [{ title: `New: ${change.new}`, why, method: "POST", path: guildPath + change.new, before: null, after, undo: null, readBack: null }];
       }
       case "post": {
@@ -193,7 +205,7 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
         if (!channel) throw new Error(`There is no channel with the ID ${change.post}`);
         // A post never pings anyone unless the plan says so itself.
         const after = { allowed_mentions: { parse: [] }, ...set };
-        return [{ title: `New message in #${channel.name}`, why, method: "POST", path: `/channels/${channel.id}/messages`, before: null, after, undo: null, readBack: null }];
+        return [{ title: `New message in #${channel.name} (${channel.id})`, why, method: "POST", path: `/channels/${channel.id}/messages`, before: null, after, undo: null, readBack: null }];
       }
     }
   }
@@ -214,8 +226,10 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
     const paths = steps.filter((s) => s.before).map((s) => s.path);
     const twice = paths.filter((p, i) => paths.indexOf(p) !== i);
     if (twice.length > 0) problems.push(`The plan changes the same thing twice: ${[...new Set(twice)].join(", ")}`);
-    const code = createHash("sha256").update(JSON.stringify(steps.map((s) => [s.method, s.path, s.before, s.after]))).digest("hex").slice(0, 8);
-    return { state, steps, problems, code };
+    const lines = steps.map((s, i) => [`${i + 1}. ${s.title}`, ...(s.why ? [`   Why: ${s.why}`] : []), ...describe(s, state).map((l) => `   ${l}`)].map(plain).join("\n"));
+    // Also covers the text that was shown, such as what a role that someone gets may do.
+    const code = createHash("sha256").update(JSON.stringify([lines, steps.map((s) => [s.method, s.path, s.before, s.after])])).digest("hex").slice(0, 8);
+    return { state, steps, lines, problems: problems.map(plain), code };
   }
 
   const stamp = () => new Date().toISOString().slice(0, 19).replaceAll(":", "-");
@@ -234,11 +248,10 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
     },
 
     async preview(plan: Plan) {
-      const { steps, problems, code, state } = await prepare(plan);
-      const text = steps.map((s, i) => `${i + 1}. ${s.title}${s.why ? `\n   Why: ${s.why}` : ""}\n${describe(s, state).map((l) => `   ${l}`).join("\n")}`);
-      if (problems.length > 0) return { code: null, text: [...text, "", "These changes can't be made, so nothing can be applied yet:", ...problems].join("\n") };
+      const { steps, problems, code, lines } = await prepare(plan);
+      if (problems.length > 0) return { code: null, text: [...lines, "", "These changes can't be made, so nothing can be applied yet:", ...problems].join("\n") };
       if (steps.length === 0) return { code: null, text: "The server already looks like this plan. Nothing to change." };
-      return { code, text: [...text, "", `${steps.length} changes. Nothing has been changed yet. Code: ${code}`].join("\n") };
+      return { code, text: [...lines, "", `${steps.length} changes. Nothing has been changed yet. Code: ${code}`].join("\n") };
     },
 
     async apply(plan: Plan, code: string) {
@@ -282,14 +295,14 @@ export function steward({ token, guildId, folder, send = fetch }: { token: strin
         ...wrong.map((title) => `Not as planned: ${title}`),
         ...(byHand.length > 0 ? [`Undo can't remove what is new: ${byHand.join(", ")}`] : []),
         ...(undoFile ? [`Undo plan: ${undoFile}`] : []),
-      ].join("\n");
+      ].map(plain).join("\n");
       return { done, wrong, failure, undoFile, text };
     },
   };
 }
 
-type Choice = { title: string; emoji?: { id: string | null; name: string | null; animated?: boolean } | null; role_ids?: string[] } & Json;
-type Question = { title: string; options: Choice[] } & Json;
+type Choice = { id?: string; title: string; emoji?: { id: string | null; name: string | null; animated?: boolean } | null; role_ids?: string[] } & Json;
+type Question = { id?: string; title: string; options: Choice[] } & Json;
 
 /** Discord shows the emoji of a join question's choice as an object, but only takes it back as separate fields. */
 function sendable(now: Json): Json {
@@ -307,15 +320,26 @@ function difference(now: Json, wanted: Json): [Json, Json | null] {
 
 /** Whether `now` has everything `wanted` asks for; Discord adds fields of its own to nested settings. */
 function matches(now: unknown, wanted: unknown): boolean {
-  if (Array.isArray(wanted)) return Array.isArray(now) && now.length === wanted.length && wanted.every((w, i) => (typeof w === "string" ? now.includes(w) : matches(now[i], w)));
+  if (Array.isArray(wanted)) return Array.isArray(now) && now.length === wanted.length && wanted.every((w, i) => (typeof w === "string" ? now.includes(w) && wanted.includes(now[i]) : matches(now[i], w)));
   if (wanted && typeof wanted === "object") return !!now && typeof now === "object" && Object.entries(wanted).every(([k, w]) => matches((now as Json)[k], w));
   return (now ?? null) === (wanted ?? null);
 }
 
 function describe({ before, after }: Step, state: State): string[] {
-  const roleNames = (ids: unknown) => (ids as string[]).map((id) => state.roles.find((r) => r.id === id)?.name ?? id);
-  const show = (value: unknown) => (value === null || value === "" ? "nothing" : typeof value === "string" ? `"${value}"` : JSON.stringify(value));
+  const roleName = (id: string) => `${quote(state.roles.find((r) => r.id === id)?.name ?? "unknown")} (${id})`;
+  const show = (value: unknown) => (value === null || value === "" ? "nothing" : quote(value));
   const lines: string[] = [];
+  const warn = (bits: bigint, of = "") => {
+    const strong = namesOf(bits).filter((name) => POWERFUL.has(name));
+    if (strong.length > 0) lines.push(`CAREFUL, powerful${of}: ${strong.join(", ")}`);
+  };
+  /** Whoever gets a role gets what it may do on the whole server and in single channels. */
+  const warnOfRoles = (ids: string[]) => {
+    for (const id of new Set(ids)) {
+      const inChannels = state.channels.flatMap((c) => c.permission_overwrites ?? []).filter((o) => o.id === id);
+      warn(inChannels.reduce((bits, o) => bits | BigInt(o.allow), BigInt(state.roles.find((r) => r.id === id)?.permissions ?? 0)), `, the role ${roleName(id)} has`);
+    }
+  };
   for (const [key, value] of Object.entries(after)) {
     if (key === "type" && "allow" in after) continue;
     if (["permissions", "allow", "deny"].includes(key)) {
@@ -324,24 +348,37 @@ function describe({ before, after }: Step, state: State): string[] {
       const word = { permissions: ["Gets", "Loses"], allow: ["Allowed now", "No longer explicitly allowed"], deny: ["Denied now", "No longer denied"] }[key]!;
       if (gained.length > 0) lines.push(`${word[0]}: ${gained.join(", ")}`);
       if (lost.length > 0) lines.push(`${word[1]}: ${lost.join(", ")}`);
-      const strong = key === "deny" ? [] : gained.filter((name) => POWERFUL.has(name));
-      if (strong.length > 0) lines.push(`CAREFUL, powerful: ${strong.join(", ")}`);
+      if (key !== "deny") warn(now & ~old);
     } else if (key === "roles") {
-      const [old, now] = [roleNames(before?.roles ?? []), roleNames(value)];
-      lines.push(...now.filter((n) => !old.includes(n)).map((n) => `Gets the role "${n}"`), ...old.filter((n) => !now.includes(n)).map((n) => `Loses the role "${n}"`));
+      const [old, now] = [(before?.roles ?? []) as string[], value as string[]];
+      const gained = now.filter((id) => !old.includes(id));
+      lines.push(...gained.map((id) => `Gets the role ${roleName(id)}`), ...old.filter((id) => !now.includes(id)).map((id) => `Loses the role ${roleName(id)}`));
+      warnOfRoles(gained);
+    } else if (key === "permission_overwrites") {
+      for (const o of value as Overwrite[]) {
+        const [allow, deny] = [BigInt(o.allow ?? 0), BigInt(o.deny ?? 0)];
+        lines.push(`Access for ${o.type === 0 ? `the role ${roleName(o.id)}` : `the member ${o.id}`}: allowed ${namesOf(allow).join(", ") || "nothing"}; denied ${namesOf(deny).join(", ") || "nothing"}`);
+        warn(allow);
+      }
     } else if (key === "prompts") {
-      // One line for each question or choice that differs, instead of the whole list twice.
+      // One line for each question or choice that differs, instead of the whole list twice. Found by ID, because titles can repeat.
       const parts = (questions: unknown) =>
-        new Map((questions as Question[]).flatMap(({ options, ...q }) => [
-          [`Question "${q.title}"`, JSON.stringify(q)],
-          ...options.map((o) => [`Question "${q.title}", choice "${o.title}"`, JSON.stringify({ ...o, role_ids: roleNames(o.role_ids ?? []) })]),
-        ] as [string, string][]));
-      const [old, now] = [parts(before?.prompts ?? []), parts(value)];
-      const found = [
-        ...[...now].filter(([name, text]) => old.get(name) !== text).map(([name, text]) => (old.has(name) ? `${name}: ${old.get(name)} -> ${text}` : `New: ${name}: ${text}`)),
-        ...[...old.keys()].filter((name) => !now.has(name)).map((name) => `Removed: ${name}`),
-      ];
-      lines.push(...(found.length > 0 ? found : [`prompts: ${show(before?.prompts)} -> ${show(value)}`]));
+        (questions as Question[]).flatMap(({ options, ...q }) => [
+          { id: q.id, name: `Question ${quote(q.title)}`, text: JSON.stringify(q), roles: [] as string[] },
+          ...options.map((o) => ({ id: o.id, name: `Question ${quote(q.title)}, choice ${quote(o.title)}`, text: JSON.stringify({ ...o, role_ids: (o.role_ids ?? []).map((id) => roleName(id).replaceAll('"', "")) }), roles: o.role_ids ?? [] })),
+        ]);
+      const [left, now, count] = [parts(before?.prompts ?? []), parts(value), lines.length];
+      const order = (list: typeof now, other: typeof now) => list.map((p) => p.id).filter((id) => id && other.some((p) => p.id === id)).join();
+      if (order(left, now) !== order(now, left)) lines.push("The order of the questions or choices changes");
+      for (const part of now) {
+        const at = left.findIndex((p) => p.id && p.id === part.id);
+        const [old] = at < 0 ? [] : left.splice(at, 1); // each only once, so a second one with the same ID shows up as new
+        if (!old) lines.push(`New: ${part.name}: ${part.text}`);
+        else if (old.text !== part.text || old.name !== part.name) lines.push(`${old.name}: ${old.text} -> ${part.name}: ${part.text}`);
+        warnOfRoles(part.roles.filter((id) => !old?.roles.includes(id)));
+      }
+      lines.push(...left.map((p) => `Removed: ${p.name}`));
+      if (lines.length === count) lines.push(`prompts: ${show(before?.prompts)} -> ${show(value)}`);
     } else {
       lines.push(before ? `${key}: ${show(before[key])} -> ${show(value)}` : `${key}: ${show(value)}`);
     }
