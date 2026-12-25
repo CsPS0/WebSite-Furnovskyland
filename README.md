@@ -52,7 +52,8 @@ The goal of this project is to solve those problems in a single, self-contained 
 - State transitions use atomic conditional SQL updates so concurrent background jobs and page requests never double-count or double-post announcements.
 - Discord hears when a vote opens, a day before it closes, and when it is cancelled, counted, vetoed or final. The bot posts to the vote's channel, or a webhook does if the bot may not write there. A post that fails is tried again for about three and a half hours.
 - Posts come in English and Hungarian (`ANNOUNCE_LANG`). Results include the turnout. If `VOTER_ROLE_ID` is set, that role is pinged when a vote for all citizens opens and a day before it closes; nothing else ever pings.
-- A law that passed and was not vetoed is listed on the Politics page and posted in the gazette channel. Only votes with a veto window count as laws; confidence votes and referendums don't.
+- If a vote's results are restricted, everyone else only sees that it is closed: no "veto window", "final" or "vetoed" status and no such post in Discord, because these would tell that a law passed.
+- A law that passed and was not vetoed is listed on the Politics page and posted in the gazette channel, unless its results are restricted. Only votes with a veto window count as laws; confidence votes and referendums don't.
 
 ### Bot Commands (`app/api/discord/route.ts`)
 - `/votes` lists open and upcoming votes, `/law` searches the laws passed by vote. Only the person who typed the command sees the answer.

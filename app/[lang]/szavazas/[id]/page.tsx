@@ -10,7 +10,7 @@ import { DiscordIcon } from "@/components/icons";
 import { Results } from "@/components/results";
 import { canVoteIn, getMember, isAdmin, isEmperor, roleNames } from "@/lib/discord";
 import { turnout } from "@/lib/discord-post";
-import { displayStatus, getElection, getUserBallot, needsSync, syncElection } from "@/lib/elections";
+import { getElection, getUserBallot, needsSync, shownStatus, syncElection } from "@/lib/elections";
 import { channelName } from "@/lib/governance-config";
 import { fmt, getDictionary, getLocale, plural } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -61,7 +61,6 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
   const viewerHasEligibleRole = canVoteIn(member, election.eligibleRoleIds);
 
   const t = dict.vote;
-  const status = displayStatus(election, now);
   const label = (optionId: number) => {
     const o = election.options.find((x) => x.id === optionId);
     return o ? optionLabel(election, o.label, t) : "?";
@@ -77,6 +76,7 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
   // The result exists only once the vote has closed; until then nobody sees a count, admins included.
   const { result, resultsVisibility: vis } = election;
   const canSeeResult = vis === "after_close" || viewerIsAdmin || (vis === "eligible_only" && viewerHasEligibleRole);
+  const status = shownStatus(election, canSeeResult, now);
 
   return (
     <article className="space-y-8">

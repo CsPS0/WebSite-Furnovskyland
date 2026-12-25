@@ -6,7 +6,8 @@ import { KeepAnchor } from "@/components/keep-anchor";
 import { LocalDate } from "@/components/local-date";
 import { RolePrivilegesTable } from "@/components/role-privileges";
 import { canPublishCampaign, getMember, isAdmin, isEmperor } from "@/lib/discord";
-import { displayStatus, listPublicElections, needsSync, syncElection } from "@/lib/elections";
+import { displayStatus, listPublicElections, needsSync, shownStatus, syncElection } from "@/lib/elections";
+import { resultsArePublic } from "@/lib/governance-config";
 import { fmt, getDictionary, getLocale, plural } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { listCampaigns } from "@/lib/parliament";
@@ -138,7 +139,7 @@ async function VoteList() {
                         <LocalDate date={displayStatus(e, now) === "scheduled" ? e.opensAt : e.closesAt} locale={locale} />
                       </p>
                     </div>
-                    <StatusBadge status={displayStatus(e, now)} labels={dict.admin.status} />
+                    <StatusBadge status={shownStatus(e, resultsArePublic(e.resultsVisibility), now)} labels={dict.admin.status} />
                   </Link>
                 </li>
               ))}

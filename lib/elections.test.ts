@@ -32,7 +32,7 @@ mock.module("./announce", () => ({ announce }));
 let eligible: number | null = 10;
 mock.module("./turnout", () => ({ countEligibleVoters: async () => eligible }));
 
-const { cancelElection, displayStatus, getElection, getUserBallot, needsSync, saveBallot, sendDuePosts, syncElection, vetoElection } = await import("./elections");
+const { cancelElection, displayStatus, getElection, getUserBallot, needsSync, saveBallot, sendDuePosts, shownStatus, syncElection, vetoElection } = await import("./elections");
 const { listPassedLaws } = await import("./laws");
 
 await migrate(db, { migrationsFolder: "drizzle" });
@@ -369,6 +369,36 @@ test("a vote saved with one of the old live settings is hidden until it closes",
     expect((await makeVote({ resultsVisibility: old as "after_close" })).resultsVisibility).toBe("after_close");
   }
   expect((await makeVote({ resultsVisibility: "admin_only" })).resultsVisibility).toBe("admin_only");
+});
+
+test("outsiders can't tell whether a law with restricted results passed, was vetoed or failed", async () => {
+  /** What an outsider reads on the site and in Discord during and after the time for a veto. */
+  const seen = async (resultsVisibility: "admin_only" | "eligible_only" | "after_close", choice: string, veto = false) => {
+    const told = { announcedOpenAt: fromNow(-72), opensAt: fromNow(-72) };
+    const vote = await makeVote({ ...told, vetoHours: 1, resultsVisibility });
+    await cast(vote.id, "ada", vote.options.find((o) => o.label === choice)!.id);
+    announce.mockClear();
+    await syncElection(vote.id, vote.closesAt);
+    const during = shownStatus((await getElection(vote.id))!, false);
+    if (veto) expect(await vetoElection(vote.id)).toBe(true);
+    await syncElection(vote.id, fromNow(2.5));
+    const after = (await getElection(vote.id))!;
+    expect(shownStatus(after, true, fromNow(2.5))).toBe(veto ? "vetoed" : "final"); // who may see the result sees this too
+    return [during, shownStatus(after, false, fromNow(2.5)), ...posted()];
+  };
+  for (const vis of ["admin_only", "eligible_only"] as const) {
+    for (const [choice, veto] of [["yes"], ["yes", true], ["no"]] as [string, boolean?][]) {
+      expect(await seen(vis, choice, veto)).toEqual(["closed", "closed", "result"]);
+    }
+  }
+  expect((await seen("after_close", "yes", true)).slice(2)).toEqual(["result", "vetoed"]);
+});
+
+test("the neutral status only replaces the ones that come after the count", async () => {
+  for (const status of ["scheduled", "open", "cancelled"] as const) {
+    const vote = await makeVote({ status, resultsVisibility: "admin_only", ...(status === "scheduled" && { opensAt: fromNow(0.5) }) });
+    expect(shownStatus(vote, false)).toBe(status);
+  }
 });
 
 describe("veto window", () => {

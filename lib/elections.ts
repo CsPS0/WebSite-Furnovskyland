@@ -190,8 +190,9 @@ export function duePosts(e: Election, now = new Date()): { kind: PostKind; field
 
   const counted = !!e.result && ["veto_window", "final", "vetoed"].includes(e.status);
   add("result", "announcedResultAt", counted && recent(e.closesAt));
-  // Without a veto window the result post was already the last word.
-  const decided = counted && e.status !== "veto_window" && !!e.vetoEndsAt && recent(e.vetoEndsAt);
+  // Without a veto window the result post was already the last word. Only a law that passed has one, so for a restricted
+  // vote this post would give the result away.
+  const decided = counted && e.status !== "veto_window" && !!e.vetoEndsAt && recent(e.vetoEndsAt) && resultsArePublic(e.resultsVisibility);
   add(e.status === "vetoed" ? "vetoed" : "final", "announcedFinalAt", decided);
   add("gazette", "announcedGazetteAt", isPassedLaw(e) && e.announceChannelId !== GAZETTE_CHANNEL_ID && recent(e.vetoEndsAt));
   return due;
@@ -245,6 +246,12 @@ export function displayStatus(e: Election, now = new Date()): ElectionStatus {
   if (e.status === "scheduled" && e.opensAt <= now) return "open";
   if (e.status === "veto_window" && e.vetoEndsAt && e.vetoEndsAt <= now) return "final";
   return e.status;
+}
+
+/** The status as shown to someone: "veto window" and "vetoed" tell that a law passed, so who may not see the result reads "closed". */
+export function shownStatus(e: Election, canSeeResult: boolean, now = new Date()): ElectionStatus {
+  const status = displayStatus(e, now);
+  return !canSeeResult && ["veto_window", "final", "vetoed"].includes(status) ? "closed" : status;
 }
 
 /** Whether syncElection has something to do. A vote that is still "closed" was interrupted before its result was saved. */
