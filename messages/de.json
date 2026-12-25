@@ -5,7 +5,7 @@
     "history": "Geschichte",
     "politics": "Politik",
     "culture": "Kultur",
-    "other": "Sonstiges",
+    "other": "Dokumente",
     "language": "Sprache",
     "votes": "Abstimmungen",
     "login": "Anmelden",
@@ -16,7 +16,38 @@
     "skip": "Zum Inhalt springen",
     "main": "Hauptmenü",
     "close": "Schließen",
-    "closeMenu": "Menü schließen"
+    "closeMenu": "Menü schließen",
+    "sectionsOf": "{page}: Abschnitte",
+    "sections": {
+      "structure": "Staatsaufbau",
+      "assembly": "Nationalversammlung",
+      "government": "Regierung",
+      "lawmaking": "Gesetzgebung",
+      "lawRegister": "Geltende Gesetze",
+      "courts": "Gerichte",
+      "parties": "Parteien",
+      "foreign": "Außenbeziehungen",
+      "campaigns": "Kampagnen",
+      "roles": "Wer was darf",
+      "symbols": "Staatssymbole",
+      "foundation": "Gründung (2018)",
+      "expansion": "Aufstieg des Commonwealth (2018–2021)",
+      "reform": "Reformen (2022–2026)",
+      "geography": "Geografie und Regionen",
+      "districts": "Bezirke und Adel",
+      "server": "Serverstatus",
+      "settlements": "Siedlungen und Bürgermeister",
+      "buildings": "Großbauten",
+      "gallery": "Galerie",
+      "holidays": "Nationalfeiertage",
+      "institutions": "Presse, Sport und Kultur",
+      "calendar": "Kalender",
+      "laws": "Gesetzesarchiv",
+      "maps": "Karten und Symbole",
+      "channels": "Discord-Kanäle",
+      "guides": "Leitfäden",
+      "faq": "Fragen und Beitritt"
+    }
   },
   "hero": {
     "welcome": "Commonwealth-Kaiserreich Furnovskyland",
@@ -127,6 +158,14 @@
       "title": "Der Oberste Gerichtshof",
       "content": "Gemäß Artikel 22–27 der Verfassung von 2026 ist der Oberste Gerichtshof das einheitliche oberste Organ für den Schutz der Verfassung und die Rechtspflege. Er besteht aus drei unabhängigen, parteilosen Berufsrichtern: dem Präsidenten des Obersten Gerichtshofs (auf Vorschlag des Kaisers von der Nationalversammlung mit Zweidrittelmehrheit für 6 Monate gewählt) und zwei von der Nationalversammlung ernannten Richtern. Das Gericht prüft Gesetze und Bürgermeisterdekrete auf ihre Verfassungsmäßigkeit, entscheidet in Straf-, Zivil- und Verwaltungssachen, verhandelt Einsprüche gegen Grenzablehnungen der Verteidigungskräfte und führt Verbannungsverfahren (Ostracization) durch."
     },
+    "laws": {
+      "title": "Durch Abstimmung beschlossene Gesetze",
+      "subtitle": "Gesetze, gegen die der Kaiser kein Veto eingelegt hat. Ein neues Gesetz erscheint hier, sobald seine Veto-Frist abgelaufen ist.",
+      "none": "Bisher wurde kein Gesetz durch Abstimmung beschlossen.",
+      "law": "Gesetz",
+      "inForce": "In Kraft seit",
+      "votes": "Stimmen"
+    },
     "current_gov": {
       "title": "Aktuelle Regierung (XIV. Bundesregierung)",
       "table": {
@@ -169,7 +208,9 @@
       }
     },
     "roles": {
+      "pm": "Premierminister",
       "acting_pm": "Kommissarischer Premierminister",
+      "state_secretary": "Staatssekretär",
       "pm_on_leave": "Premierminister (beurlaubt)",
       "deputy_pm": "Stellvertretender Premierminister",
       "minister": "Minister",
@@ -639,6 +680,14 @@
     },
     "calendarTitle": "Kalender"
   },
+  "bot": {
+    "votes": "Laufende und kommende Abstimmungen",
+    "law": "Ein durch Abstimmung beschlossenes Gesetz finden",
+    "query": "Teil des Gesetzestitels",
+    "noVotes": "Derzeit ist keine Abstimmung offen oder geplant.",
+    "noLaw": "Kein Gesetz zu „{query}“ gefunden. Alle Gesetze:",
+    "failed": "Das hat nicht geklappt. Bitte versuche es gleich noch einmal."
+  },
   "vote": {
     "pageTitle": "Abstimmungen",
     "pageSubtitle": "Wahlen und Gesetzesabstimmungen in Furnovskyland",
@@ -672,6 +721,8 @@
     "secret": "Die Abstimmung ist geheim: Nur die Summen werden veröffentlicht.",
     "results": "Ergebnis",
     "resultsHidden": "Das Ergebnis wird nach dem Ende angezeigt.",
+    "cancelledNote": "Diese Abstimmung wurde abgesagt. Die bereits getroffenen Entscheidungen wurden gelöscht.",
+    "turnout": "Beteiligung: {n} von {total} ({percent})",
     "resultsRestricted": "Das Ergebnis dieser Abstimmung ist eingeschränkt und nur für berechtigte Mitglieder auf der Website sichtbar.",
     "ballots": {
       "one": "{n} Stimme",
@@ -702,6 +753,9 @@
     "quorum": "Quorum: {ballots}",
     "announce": {
       "opened": "🗳️ Neue Abstimmung: {title}",
+      "reminder": "⏰ Letzter Tag zum Abstimmen: {title}",
+      "cancelled": "🚫 Abgesagt: {title}",
+      "gazette": "📜 Neues Gesetz: {title}",
       "result": "📊 Ergebnis: {title}",
       "vetoed": "⛔ Veto: {title}",
       "final": "✅ Endgültig: {title}"
@@ -719,14 +773,6 @@
       "elections": "Wahlen und Referenden",
       "campaigns": "Wahlplakate",
       "roles": "Wer darf was"
-    },
-    "live": {
-      "badgePublic": "Öffentlicher Zwischenstand",
-      "badgeAdmin": "Live-Vorschau der Kanzlei (nur für Admins)",
-      "leading": "Derzeit vorn: {names}",
-      "level": "Derzeit gleichauf: {names}",
-      "none": "Noch keine Stimmen",
-      "quorum": "Quorum noch nicht erreicht"
     },
     "errors": {
       "empty": "Wähle eine Option, bevor du abstimmst.",
@@ -763,7 +809,7 @@
       "closesAt": "Ende",
       "majority": "Benötigte Mehrheit",
       "quorum": "Mindestanzahl an Stimmen (leer = keine)",
-      "vetoHours": "Veto-Frist des Kaisers in Stunden (0 = keine)",
+      "vetoHours": "Veto-Frist des Kaisers in Stunden (0 = keine, und die Abstimmung wird nicht als Gesetz veröffentlicht)",
       "channel": "Discord-Kanal für Bekanntmachungen",
       "channelDefault": "Standard-Webhook (DISCORD_WEBHOOK_URL)",
       "seats": "Nach D'Hondt zu verteilende Sitze (0 = keine, 15 = Parlament)",
@@ -896,16 +942,6 @@
         "short": "Nach dem Ende öffentlich",
         "description": "Während der Abstimmung sieht niemand den Stand. Nach dem Ende werden das Kreisdiagramm und das D'Hondt-Sitzdiagramm öffentlich."
       },
-      "live_public": {
-        "label": "Öffentlicher Live-Stand während und nach der Abstimmung",
-        "short": "Öffentliche Live-Ergebnisse",
-        "description": "Alle können während der Abstimmung den aktuellen Stand, die Prozentwerte und die voraussichtlichen Sitze sehen."
-      },
-      "live_admin_only": {
-        "label": "Kaiser und Admins sehen es live, nach dem Ende öffentlich",
-        "short": "Admins sehen es live, danach öffentlich",
-        "description": "Der Kaiser und die Votum Admins können den Stand während der Abstimmung verfolgen. Alle anderen sehen das Ergebnis nach dem Ende."
-      },
       "eligible_only": {
         "label": "Nur Stimmberechtigte und Admins",
         "short": "Nur für Stimmberechtigte und Admins",
@@ -1021,7 +1057,7 @@
           "Jede Wahl und jedes Referendum anlegen, bearbeiten, planen, absagen und löschen",
           "Gegen ein angenommenes Gesetz während der Veto-Frist nach der Abstimmung ein Veto einlegen (Sanctio Regia)",
           "Alle 15 Sitze im Parlamentsdiagramm und die Kabinettsliste vergeben und ändern",
-          "Jeden Live-Stand, jede eingeschränkte Abstimmung und die Warnhinweise zu Abstimmenden sehen"
+          "Die Ergebnisse jeder eingeschränkten Abstimmung und die Warnhinweise zu Abstimmenden sehen"
         ]
       },
       "admins": {
@@ -1081,17 +1117,17 @@
       "referendum": {
         "type": "Nationales Referendum (Art. 9)",
         "rule": "Ja / Nein / Enthaltung; nur mit Quorum gültig (>50 % der Zielschwelle)",
-        "visibility": "Während der Abstimmung verborgen (oder je nach Einstellung live öffentlich); danach öffentlich"
+        "visibility": "Während der Abstimmung verborgen; danach öffentlich"
       },
       "bill": {
         "type": "Einfacher Gesetzentwurf (Art. 5)",
         "rule": "Einfache Mehrheit (>50 % der Anwesenden, Quorum ≥ 8 Abgeordnete), danach eine Sanctio-Regia-Frist von 120 Stunden",
-        "visibility": "Kaiser und Admins sehen es live; nach dem Ende öffentlich in #federal-gazette"
+        "visibility": "Während der Abstimmung verborgen; nach dem Ende öffentlich in #federal-gazette"
       },
       "cardinal": {
         "type": "Kardinalgesetz oder Verfassungsänderung (Art. S, Art. 5 Abs. 4)",
         "rule": "Zweidrittelmehrheit (≥2/3 der Abgeordneten), danach kaiserliche Zustimmung in #throne-hall",
-        "visibility": "Kaiser und Admins sehen es live; nach der Verkündung öffentlich"
+        "visibility": "Während der Abstimmung verborgen; nach der Verkündung öffentlich"
       },
       "mayor": {
         "type": "Bürgermeisterwahl (Art. 32)",

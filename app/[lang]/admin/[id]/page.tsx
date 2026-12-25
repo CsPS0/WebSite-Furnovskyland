@@ -9,7 +9,7 @@ import { LocalDate } from "@/components/local-date";
 import { Results } from "@/components/results";
 import { getAdmin, getVoters } from "@/lib/admin";
 import { getGuildRoles, isAdmin } from "@/lib/discord";
-import { displayStatus, getElection, syncElection } from "@/lib/elections";
+import { displayStatus, getElection, needsSync, syncElection } from "@/lib/elections";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { optionLabel, StatusBadge } from "../../szavazas/status";
 import { NotAdmin } from "@/components/not-admin";
@@ -37,7 +37,7 @@ async function AdminVote({ params }: { params: PageProps<"/[lang]/admin/[id]">["
   let election = await getElection(id);
   if (!election) notFound();
   const now = new Date();
-  if (displayStatus(election, now) !== election.status) {
+  if (needsSync(election, now)) {
     await syncElection(id, now);
     election = (await getElection(id))!;
   }

@@ -39,8 +39,6 @@ test("isVoteChannelId accepts listed channels only", () => {
 test("restricted visibilities keep the tally out of public announcements", () => {
   expect(Object.fromEntries(resultsVisibilities.map((v) => [v, resultsArePublic(v)]))).toEqual({
     after_close: true,
-    live_public: true,
-    live_admin_only: true,
     eligible_only: false,
     admin_only: false,
   });

@@ -15,6 +15,7 @@ colors:
   border: "#dcd2c2"
   heading: "#3d0812"
   link: "#6e1222"
+  ermine: "#f6f1e6"
   night-primary: "#8a182c"
   night-primary-dark: "#1d090e"
   night-secondary: "#c92a42"
@@ -118,7 +119,7 @@ components:
 
 The site looks like the public portal of a small monarchy. Colors come from the Imperial Banner: crimson and burgundy for authority, gold for rank and emphasis, parchment as the ground. A serif carries every heading, and a neutral sans-serif carries everything people read or operate.
 
-Pages are calm and orderly. Content sits in bordered cards on a plain ground, under centered titles with a short gold rule. The home hero is the only place with a full-width burgundy gradient. The dark theme keeps the same structure on a near-black, wine-tinted ground.
+Pages are calm and orderly. Content sits in bordered cards on a plain ground, under centered titles with a short gold rule. The header is a solid burgundy band whose lower edge comes from the mantle in the coat of arms. The home hero is one plain burgundy surface with the coat of arms large on it; there are no glows or gradients behind content. The dark theme keeps the same structure on a near-black, wine-tinted ground.
 
 **Key Characteristics:**
 - Crimson for action, gold for emphasis, parchment or near-black for the ground
@@ -133,15 +134,16 @@ A warm heraldic palette, with every role defined for light and dark.
 
 ### Primary
 - **Imperial Crimson** (`primary`, #6e1222; dark #8a182c): links in the light theme, timeline markers, the "Final" badge.
-- **Sovereign Burgundy** (`primary-dark`, #3d0812; dark #1d090e): footer, table headers, mobile menu, the start of the hero gradient. Also the heading color in the light theme.
+- **Sovereign Burgundy** (`primary-dark`, #3d0812; dark #1d090e): header, footer, table headers, full-screen menu. Also the heading color in the light theme.
 
 ### Secondary
-- **Action Crimson** (`secondary`, #9e1b32; dark #c92a42): primary buttons, icons, the current page in the navigation, highlighted figures.
+- **Action Crimson** (`secondary`, #9e1b32; dark #c92a42): primary buttons, icons, highlighted figures.
 - **Action Crimson as text** (`text-secondary`; dark #f27a8c): links, icons and labels in crimson. The dark theme uses a lighter tone than for button fills, so that small text stays readable.
 - **Action Crimson, raised** (`secondary-light`, #b8233d; dark #df3b54): hover on primary buttons.
 
 ### Tertiary
-- **Crown Gold** (`accent`, #c59b27; dark #dfc15d): the rule under titles, top border of the header and fact cards, focus outlines on dark grounds, hover borders, the hero's main button.
+- **Crown Gold** (`accent`, #c59b27; dark #dfc15d): the rule under titles, the fringe line under the header, top border of the fact cards, focus outlines on dark grounds, hover borders, the hero's main button.
+- **Ermine** (`ermine`, #f6f1e6 in both themes): the header's lower edge and the tab of the current page, always with burgundy text or black tails on it.
 - **Light Gold** (`accent-light`, the accent mixed with 30% white): text and hover on the hero.
 
 ### Neutral
@@ -155,7 +157,7 @@ A warm heraldic palette, with every role defined for light and dark.
 Green, red and amber from Tailwind's default palette mark success, errors, warnings and online or offline states.
 
 ### Named Rules
-**The Gold on Dark Rule.** Gold text appears only on dark grounds: the footer, the mobile menu, and links in the dark theme. On parchment and white, gold is a line, a border or a fill, never text (its contrast on parchment is 2.4:1).
+**The Gold on Dark Rule.** Gold text appears only on dark grounds: the footer, the full-screen menu, and links in the dark theme. On parchment and white, gold is a line, a border or a fill, never text (its contrast on parchment is 2.4:1).
 
 **The Party Colors Are Data Rule.** Colors for parties, coalitions and vote options are set in code or stored with each seat and campaign. They belong to charts and party markers and are not part of the palette.
 
@@ -179,8 +181,8 @@ The serif gives the page its official tone. Inter keeps forms, tables and long t
 - **Container:** centered, with 16px side gutters, 24px from 640px up. Maximum widths: 1280px header; 1152px Home, History, Minecraft and Culture; 1024px Politics, Votes, Other and the admin list; 896px for one admin vote; 768px for a single vote and the vote form.
 - **Sections:** 56px vertical padding, 80px from 640px up. Large blocks on a page are 40 to 64px apart.
 - **Grids:** one column on phones, 2 or 3 from 640 or 768px, and 3 to 5 from 1024px. Gaps are mostly 16 or 24px.
-- **Breakpoints:** Tailwind defaults (640, 768, 1024, 1280px). The full navigation appears at 1280px; below that there is a full-screen menu. The site name is hidden visually below 440px.
-- The header stays at the top while scrolling and is slightly translucent with a blur.
+- **Breakpoints:** Tailwind defaults (640, 768, 1024, 1280px). The row of pages shows from 768px and its section lists from 1024px; below 1024px there is also a full-screen menu with every page and section. The site name is always visible.
+- **Header while scrolling:** below 768px the whole header stays. From 768px the row with the coat of arms scrolls away and only the row of pages stays; keyboard focus brings the upper row back. `scroll-padding-top` (88px) clears both.
 
 ## Elevation & Depth
 
@@ -189,7 +191,7 @@ Mostly flat. Depth comes from borders and from three ground tones: ground, surfa
 ### Shadow Vocabulary
 - **Resting** (`shadow-xs`, `shadow-sm`): cards, primary buttons, timeline items.
 - **Raised** (`shadow-md`): cards on hover, which also lift by 2px and gain a gold border; gallery thumbnails.
-- **Floating** (`shadow-lg` and above): the language menu, the Minecraft banner, the hero emblem and the poster lightbox.
+- **Floating** (`shadow-lg` and above): the language menu, the section lists, the Minecraft banner and the poster lightbox.
 
 ### Motion
 - Cards fade in and rise 24px as they scroll into view, only in browsers with scroll-driven animations and only without a reduced-motion preference.
@@ -198,7 +200,7 @@ Mostly flat. Depth comes from borders and from three ground tones: ground, surfa
 
 ## Shapes
 
-Soft but not round: 12px on cards, 8px on buttons, inputs and inner panels, 6px on badges and filters. Full rounding is for seat dots, party dots, avatars and a few pills. Borders are 1px. Gold marks importance with a 2px top border on the header and fact cards, and a 2px timeline line.
+Soft but not round: 12px on cards, 8px on buttons, inputs and inner panels, 6px on badges and filters. Full rounding is for seat dots, party dots, avatars and a few pills. Borders are 1px. Gold marks importance with a 2px line under the header, a 2px top border on fact cards, and a 2px timeline line.
 
 ## Components
 
@@ -228,9 +230,11 @@ Filled with the page ground color, 1px border, 8px corners, with a semibold labe
 Burgundy header row with small uppercase serif labels and a gold underline, then lightly striped rows. In a space narrower than about 670px, each row of a table with three or more columns becomes a block with the column names repeated as small labels (`stack-table`).
 
 ### Navigation
-- **Desktop:** icon and label links with a gold underline that grows on hover and stays under the current page.
-- **Below 1280px:** a full-screen burgundy menu with large links, built as a dialog that keeps the keyboard and scrolling inside.
-- **Subtitle:** the small line under the site name shows from 640px. From 1280px, where the full navigation needs the room, only English keeps it.
+- **Upper row:** coat of arms (72px high, 44px on phones), site name, and from 1024px the small line under it. Tools on the right.
+- **Row of pages, from 768px:** text links without icons. The current page is an ermine tab that runs into the header's edge.
+- **Section lists, from 1024px:** the arrow beside a page opens the parts of that page. Each entry is an anchor (`#government`); an id is used on one page only, because Next.js can keep the previous page hidden in the document.
+- **Below 1024px:** a button with the word "Menu" opens a full-screen burgundy menu, built as a dialog that keeps the keyboard and scrolling inside. Each page can be opened out to its sections. On phones it also holds login, theme and language.
+- **Edge:** a 2px gold line, then a 12px strip of ermine with its black tails (`.ermine`). Used only on the header.
 - **Skip link:** "Skip to content" appears at the top left when it gets keyboard focus.
 - **Header tools:** language menu, theme switch, and Discord login or the user's avatar with logout.
 
@@ -250,7 +254,8 @@ Burgundy header row with small uppercase serif labels and a gold underline, then
 
 ### Don't:
 - **Don't** set gold text on parchment or white.
-- **Don't** repeat the hero gradient on other sections.
+- **Don't** use the ermine strip anywhere but the header's edge.
+- **Don't** add glows, blurs or translucent bars.
 - **Don't** use party colors for interface elements.
 
 ## Known Gaps

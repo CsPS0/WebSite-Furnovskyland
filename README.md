@@ -24,7 +24,9 @@ The goal of this project is to solve those problems in a single, self-contained 
 ### Identity and Role Verification
 - Citizens sign in with Discord OAuth2 (`identify` scope).
 - Session state is stored in an HTTP-only, HMAC-SHA256 signed cookie (`lib/session.ts`).
-- A lightweight Discord bot reads the voter's current membership and roles directly from the Discord guild API (`lib/discord.ts`). The bot does not need administrative permissions on the server; it only reads member and role lists.
+- A lightweight Discord bot reads the voter's current membership and roles directly from the Discord guild API (`lib/discord.ts`). The bot does not need administrative permissions on the server; it reads member and role lists and posts about votes.
+- Members in quarantine or not yet verified have no powers on the site, whatever other roles they hold.
+- The government table shows whoever holds the government roles on Discord right now (`lib/government.ts`). Portfolios are kept by hand in `data/government.ts`, which is also what the site shows while Discord can't be reached.
 - Each vote can be opened to every server member or restricted to a specific set of Discord roles. An optional server-wide login whitelist (`LOGIN_ROLE_IDS`) can also restrict platform access during testing or closed sessions.
 
 ### Ballot Types and Counting (`lib/tally.ts`)
@@ -34,19 +36,32 @@ The goal of this project is to solve those problems in a single, self-contained 
 - **Ranked-Choice Election (`ranked`):** Instant-runoff voting where voters number candidates in order of preference. If no candidate reaches a majority in round one, the lowest-polling candidates are eliminated round by round and their ballots transfer to the next ranked preference until a winner is decided or a tie is reached.
 
 ### Secret Ballot and Alt-Account Protection (`lib/flags.ts`)
-- Public pages never reveal individual ballots, and results remain hidden until the vote closes.
+- No page shows how someone voted, and nobody, administrators included, sees how a vote is going before it closes. A running count would give votes away: each new name on the voter roll could be matched to the option that just went up.
+- When a vote closes, the same database statement that saves the result erases the choice on every ballot. The voter roll and the totals stay, but a recount is not possible. Cancelling a vote erases the choices too.
 - Administrators can view the voter roll (who voted and when) without ever seeing what a voter chose.
 - To guard against duplicate voting with alternate accounts, each ballot records a device token and an HMAC-SHA256 hash of the client IP address (raw IP addresses are never stored). The admin panel automatically flags ballots that:
   - Share a device cookie with another voter in the same election
   - Share a hashed IP connection with another voter in the same election
   - Come from a Discord account created less than 30 days before the vote
   - Come from a member who joined the Discord server less than 7 days before the vote
+- Changing a vote from another device or connection keeps the earlier ones on record, so a warning can't be made to disappear.
 - Administrators can void (or restore) flagged ballots at any point before the election closes.
 
 ### Lifecycle Scheduling and Discord Announcements (`lib/elections.ts`, `lib/announce.ts`)
-- Each published vote transitions automatically through `scheduled -> open -> veto_window (if applicable) -> final` (or `vetoed` / `cancelled`).
+- Each published vote transitions automatically through `scheduled -> open -> closed (being counted) -> veto_window (if applicable) -> final` (or `vetoed` / `cancelled`).
 - State transitions use atomic conditional SQL updates so concurrent background jobs and page requests never double-count or double-post announcements.
-- When a vote opens, closes with results, is vetoed, or becomes final, the server posts an embed via Discord webhook to the configured channel(s).
+- Discord hears when a vote opens, a day before it closes, and when it is cancelled, counted, vetoed or final. The bot posts to the vote's channel, or a webhook does if the bot may not write there. A post that fails is tried again for about three and a half hours.
+- Posts come in English and Hungarian (`ANNOUNCE_LANG`). Results include the turnout. If `VOTER_ROLE_ID` is set, that role is pinged when a vote for all citizens opens and a day before it closes; nothing else ever pings.
+- A law that passed and was not vetoed is listed on the Politics page and posted in the gazette channel. Only votes with a veto window count as laws; confidence votes and referendums don't.
+
+### Bot Commands (`app/api/discord/route.ts`)
+- `/votes` lists open and upcoming votes, `/law` searches the laws passed by vote. Only the person who typed the command sees the answer.
+- To turn them on, deploy the site and run `bun scripts/register-commands.ts https://your-domain.example`. It shows what it would change; add `--apply` to do it.
+
+### Server Settings (`scripts/steward.ts`)
+- Steward changes roles, channels, permissions and settings on the Discord server from an administrator's own computer. It uses the website's bot and its token from `.env.local`.
+- For that, give the bot a role with the Administrator permission, placed above every role it should change. Take the role away again afterwards: the website itself never needs it, and whoever got hold of the token while the bot has it would control the whole server.
+- `bun run steward preview plan.json` shows every change and a code. `bun run steward apply plan.json CODE` makes exactly those changes, checks them and writes an undo plan to `docs/steward/`. If the plan or the server has changed since the preview, nothing is applied. It can't delete anything. The format of a plan is described at the top of the script.
 
 ---
 
@@ -106,6 +121,7 @@ Then visit `http://localhost:3000/api/auth/login/?dev_user=1001&dev_name=Admin` 
 3. **Configure and Invite the Bot:**
    - Open the **Bot** tab, reset and copy the bot token (`DISCORD_BOT_TOKEN`).
    - Enable **Server Members Intent** under *Privileged Gateway Intents* and save.
+   - In each channel where votes are announced, allow the bot to view the channel, send messages and embed links.
    - Invite the bot to your Discord server using:
      `https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&scope=bot&permissions=0&guild_id=YOUR_GUILD_ID`
 4. **Configure Webhooks and Role IDs:**
@@ -135,7 +151,7 @@ This application is a standard Next.js 16 server application using PostgreSQL vi
 ## Development and Branching Workflow
 
 ```bash
-bun test        # Run unit tests (vote tallying, alt-account flags, session signing)
+bun test        # Run unit tests (vote counting and secrecy, Discord posts, permissions, alt-account flags, sessions)
 bun run lint    # Run ESLint
 bun run build   # Run database migrations and production build
 ```

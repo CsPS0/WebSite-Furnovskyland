@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n-config";
-import { siteUrl } from "@/lib/metadata";
+import { siteUrl } from "@/lib/site-url";
 
 const PAGES = ["", "politika/", "szavazas/", "tortenelem/", "minecraft/", "kultura/", "egyeb/"];
 

@@ -8,9 +8,9 @@ import { getDb } from "@/db";
 import { ballots, elections, electionTypes, options, resultsVisibilities, type ElectionType, type ResultsVisibility } from "@/db/schema";
 import { requireAdmin, requireEmperor } from "@/lib/admin";
 import { isVoteChannelId } from "@/lib/governance-config";
-import { cancelElection, getElection, vetoElection } from "@/lib/elections";
+import { cancelElection, duePosts, getElection, vetoElection } from "@/lib/elections";
 import { dictionaryFor, hasLocale } from "@/lib/i18n";
-import { electionLifecycle } from "@/workflows/election";
+import { electionLifecycle, retryPosts } from "@/workflows/election";
 
 export type SaveState = { error?: string } | null;
 
@@ -112,9 +112,16 @@ export async function deleteVote(form: FormData) {
   redirect(`/${hasLocale(lang) ? lang : "en"}/admin/`);
 }
 
+/** Cancelling and vetoing post right away; if Discord didn't take it, a background job keeps trying. */
+async function retryFailedPosts(id: number) {
+  const election = await getElection(id);
+  if (election && duePosts(election).length > 0) await start(retryPosts, [id]);
+}
+
 export async function cancelVote(form: FormData) {
   await requireAdmin();
-  await cancelElection(Number(form.get("id")));
+  const id = Number(form.get("id"));
+  if (await cancelElection(id)) await retryFailedPosts(id);
   refresh();
 }
 
@@ -129,17 +136,15 @@ export async function setBallotVoided(form: FormData) {
   const db = await getDb();
   await db
     .update(ballots)
-    .set({
-      voided,
-      voidedBy: voided ? admin.id : null,
-      voidReason: voided ? String(form.get("reason") ?? "").trim() || null : null,
-    })
+    // Restoring keeps who voided the ballot and why, so that it leaves a trace.
+    .set(voided ? { voided, voidedBy: admin.id, voidReason: String(form.get("reason") ?? "").trim() || null } : { voided })
     .where(and(eq(ballots.id, Number(form.get("ballotId"))), eq(ballots.electionId, electionId)));
   refresh();
 }
 
 export async function veto(form: FormData) {
   await requireEmperor();
-  await vetoElection(Number(form.get("id")));
+  const id = Number(form.get("id"));
+  if (await vetoElection(id)) await retryFailedPosts(id);
   refresh();
 }

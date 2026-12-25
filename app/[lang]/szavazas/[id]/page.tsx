@@ -8,13 +8,13 @@ import { LocalDate } from "@/components/local-date";
 import { LoginLink } from "@/components/login-link";
 import { DiscordIcon } from "@/components/icons";
 import { Results } from "@/components/results";
-import { canLogin, getMember, isAdmin, isEmperor, roleNames } from "@/lib/discord";
-import { computeLiveTally, displayStatus, getElection, getUserBallot, syncElection } from "@/lib/elections";
+import { canVoteIn, getMember, isAdmin, isEmperor, roleNames } from "@/lib/discord";
+import { turnout } from "@/lib/discord-post";
+import { displayStatus, getElection, getUserBallot, needsSync, syncElection } from "@/lib/elections";
 import { channelName } from "@/lib/governance-config";
-import { fmt, getDictionary, getLocale, plural, type Dictionary } from "@/lib/i18n";
+import { fmt, getDictionary, getLocale, plural } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { getSessionUser } from "@/lib/session";
-import type { TallyResult } from "@/lib/tally";
 import { optionLabel, StatusBadge, typeLabel } from "../status";
 
 /** The vote for this address, or null. Drafts count as unknown so that nobody can find them by number. */
@@ -50,7 +50,7 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
   if (!election) notFound();
   const id = election.id;
   const now = new Date();
-  if (displayStatus(election, now) !== election.status) {
+  if (needsSync(election, now)) {
     await syncElection(id, now);
     election = (await getElection(id))!;
   }
@@ -58,10 +58,7 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
   const [dict, locale, user] = [await getDictionary(), await getLocale(), await getSessionUser()];
   const member = user ? await getMember(user.id).catch(() => null) : null;
   const viewerIsAdmin = isAdmin(member) || isEmperor(member);
-  const viewerHasEligibleRole =
-    election.eligibleRoleIds.length === 0
-      ? !!member && canLogin(member)
-      : !!member && member.roles.some((r) => election.eligibleRoleIds.includes(r));
+  const viewerHasEligibleRole = canVoteIn(member, election.eligibleRoleIds);
 
   const t = dict.vote;
   const status = displayStatus(election, now);
@@ -75,25 +72,11 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
   const imported = election.announcedOpenAt?.getTime() === election.closesAt.getTime();
   const allowedRoles = election.eligibleRoleIds.length > 0 ? await roleNames(election.eligibleRoleIds) : null;
 
-  // Determine whether results (live or finalized) should be shown to this viewer
-  const vis = election.resultsVisibility ?? "after_close";
-  let activeResult = election.result;
-  let isLivePreview = false;
+  const votersOf = (total: number) => turnout(total, election.eligibleCount, dict, locale);
 
-  if (status === "open" && !activeResult) {
-    if (vis === "live_public" || (vis === "live_admin_only" && viewerIsAdmin)) {
-      // Without the quorum, so that the leaders are known before enough people have voted.
-      activeResult = await computeLiveTally({ ...election, quorum: null });
-      isLivePreview = true;
-    }
-  }
-
-  const canSeeFinalResults =
-    vis === "after_close" ||
-    vis === "live_public" ||
-    vis === "live_admin_only" ||
-    (vis === "eligible_only" && (viewerIsAdmin || viewerHasEligibleRole)) ||
-    (vis === "admin_only" && viewerIsAdmin);
+  // The result exists only once the vote has closed; until then nobody sees a count, admins included.
+  const { result, resultsVisibility: vis } = election;
+  const canSeeResult = vis === "after_close" || viewerIsAdmin || (vis === "eligible_only" && viewerHasEligibleRole);
 
   return (
     <article className="space-y-8">
@@ -163,46 +146,37 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
       {status === "scheduled" && <p className="card text-muted">{t.resultsHidden}</p>}
       {status === "cancelled" && <p className="card text-muted">{t.outcome.cancelled}</p>}
 
-      {activeResult && canSeeFinalResults && (
+      {result && canSeeResult && (
         <div className="card">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-2xl">{t.results}</h2>
-            {isLivePreview && (
-              <span className="rounded-full bg-secondary/15 px-3 py-1 text-xs font-bold text-secondary">
-                {vis === "live_admin_only" ? t.live.badgeAdmin : t.live.badgePublic}
-              </span>
-            )}
-          </div>
+          <h2 className="mb-2 text-2xl">{t.results}</h2>
           <p className="mb-6 text-lg font-semibold text-secondary">
-            {isLivePreview
-              ? liveStatus(activeResult, election.quorum, label, t)
-              : status === "vetoed"
+            {status === "vetoed"
               ? t.outcome.vetoed
               : status === "veto_window" && election.vetoEndsAt
                 ? t.outcome.veto_window.split("{date}").flatMap((part, i) =>
                     i === 0 ? [part] : [<LocalDate key={i} date={election.vetoEndsAt!} locale={locale} />, part],
                   )
-                : activeResult.kind === "law"
-                  ? t.outcome[activeResult.outcome]
-                  : activeResult.outcome === "decided"
-                    ? `${t.elected}: ${activeResult.winners.map(label).join(", ")}`
-                    : activeResult.outcome === "tie"
-                      ? `${t.outcome.tie}: ${activeResult.tied.map(label).join(", ")}`
+                : result.kind === "law"
+                  ? t.outcome[result.outcome]
+                  : result.outcome === "decided"
+                    ? `${t.elected}: ${result.winners.map(label).join(", ")}`
+                    : result.outcome === "tie"
+                      ? `${t.outcome.tie}: ${result.tied.map(label).join(", ")}`
                       : t.outcome.quorum_failed}
           </p>
+          {votersOf(result.total) && <p className="mb-6 text-sm text-muted">{votersOf(result.total)}</p>}
           <Results
-            result={activeResult}
+            result={result}
             label={label}
             t={dict}
             locale={locale}
             seats={election.seats}
             maxPicks={election.type === "multi" ? election.maxPicks : 1}
-            live={isLivePreview}
           />
         </div>
       )}
 
-      {activeResult && !canSeeFinalResults && (
+      {result && !canSeeResult && (
         <div className="card flex items-center gap-3 text-muted">
           <Lock className="size-5 text-secondary shrink-0" />
           <p className="text-sm">
@@ -212,30 +186,6 @@ async function Vote({ params }: { params: PageProps<"/[lang]/szavazas/[id]">["pa
       )}
     </article>
   );
-}
-
-/** While a vote is open nothing is decided, so this only says who is ahead. */
-function liveStatus(result: TallyResult, quorum: number | null, label: (id: number) => string, t: Dictionary["vote"]) {
-  if (result.total === 0) return t.live.none;
-  let ahead: string[];
-  let level: string[];
-  if (result.kind === "law") {
-    const { yes, no } = result.counts;
-    ahead = yes === no ? [] : [yes > no ? t.yes : t.no];
-    level = yes === no ? [t.yes, t.no] : [];
-  } else {
-    // With several picks, options nobody chose can count as "tied" for the last places.
-    const none = new Set(result.kind === "plurality" ? result.counts.filter((c) => c.votes === 0).map((c) => c.optionId) : []);
-    ahead = result.winners.filter((id) => !none.has(id)).map(label);
-    level = result.tied.filter((id) => !none.has(id)).map(label);
-  }
-  return [
-    ahead.length > 0 && fmt(t.live.leading, { names: ahead.join(", ") }),
-    level.length > 0 && fmt(t.live.level, { names: level.join(", ") }),
-    quorum !== null && result.total < quorum && t.live.quorum,
-  ]
-    .filter(Boolean)
-    .join(" · ");
 }
 
 async function Ballot({
@@ -257,7 +207,7 @@ async function Ballot({
 
   const member = await getMember(user.id).catch(() => null);
   if (!member) return <p className="text-muted">{t.notMember}</p>;
-  if (!canLogin(member) || (election.eligibleRoleIds.length && !member.roles.some((r) => election.eligibleRoleIds.includes(r)))) {
+  if (!canVoteIn(member, election.eligibleRoleIds)) {
     return <p className="text-muted">{t.notEligible}</p>;
   }
 

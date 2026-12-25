@@ -3,9 +3,9 @@
     "home": "Domov",
     "minecraft": "Minecraft",
     "history": "História",
-    "politics": "Pravidlá",
+    "politics": "Politika",
     "culture": "Kultúra",
-    "other": "Ostatné",
+    "other": "Dokumenty",
     "language": "Jazyk",
     "votes": "Hlasovania",
     "login": "Prihlásiť sa",
@@ -16,7 +16,38 @@
     "skip": "Preskočiť na obsah",
     "main": "Hlavné menu",
     "close": "Zavrieť",
-    "closeMenu": "Zavrieť menu"
+    "closeMenu": "Zavrieť menu",
+    "sectionsOf": "{page}: sekcie",
+    "sections": {
+      "structure": "Štruktúra štátu",
+      "assembly": "Národné zhromaždenie",
+      "government": "Vláda",
+      "lawmaking": "Ako vznikajú zákony",
+      "lawRegister": "Platné zákony",
+      "courts": "Súdy",
+      "parties": "Politické strany",
+      "foreign": "Zahraničné vzťahy",
+      "campaigns": "Kampane",
+      "roles": "Kto čo môže",
+      "symbols": "Štátne symboly",
+      "foundation": "Založenie (2018)",
+      "expansion": "Vzostup Spoločenstva (2018–2021)",
+      "reform": "Reformy (2022–2026)",
+      "geography": "Geografia a regióny",
+      "districts": "Okresy a šľachta",
+      "server": "Stav servera",
+      "settlements": "Sídla a starostovia",
+      "buildings": "Veľké stavby",
+      "gallery": "Galéria",
+      "holidays": "Štátne sviatky",
+      "institutions": "Tlač, šport a kultúra",
+      "calendar": "Kalendár",
+      "laws": "Právne predpisy",
+      "maps": "Mapy a symboly",
+      "channels": "Kanály Discordu",
+      "guides": "Návody",
+      "faq": "Otázky a vstup"
+    }
   },
   "hero": {
     "welcome": "Cisárstvo Spoločenstva Furnovskyland",
@@ -127,6 +158,14 @@
       "title": "Najvyšší súd",
       "content": "Podľa článkov 22–27 Ústavy z roku 2026 je Najvyšší súd jednotným najvyšším orgánom ochrany Ústavy a výkonu spravodlivosti. Pozostáva z troch nezávislých, nestraníckych profesionálnych sudcov: predsedu Najvyššieho súdu (voleného Národným zhromaždením dvojtretinovou väčšinou na 6 mesiacov na návrh cisára) a dvoch sudcov vymenovaných Národným zhromaždením. Najvyšší súd preskúmava ústavnosť zákonov a nariadení starostov, rozhoduje v trestných, súkromnoprávnych a správnych veciach, posudzuje odvolania proti zamietnutiu vstupu na hraniciach a vedie konania o ostrakizácii (vylúčení)."
     },
+    "laws": {
+      "title": "Zákony prijaté hlasovaním",
+      "subtitle": "Zákony, ktoré cisár nevetoval. Nový zákon sem pribudne hneď po uplynutí lehoty na veto.",
+      "none": "Hlasovaním zatiaľ nebol prijatý žiadny zákon.",
+      "law": "Zákon",
+      "inForce": "Účinný od",
+      "votes": "Hlasy"
+    },
     "current_gov": {
       "title": "Súčasná vláda (XIV. federálna vláda)",
       "table": {
@@ -169,7 +208,9 @@
       }
     },
     "roles": {
+      "pm": "Premiér",
       "acting_pm": "Zastupujúci premiér",
+      "state_secretary": "Štátny tajomník",
       "pm_on_leave": "Premiér (dočasne mimo funkcie)",
       "deputy_pm": "Podpredseda vlády",
       "minister": "Minister",
@@ -639,6 +680,14 @@
     "copyright": "Národná federatívna ríša Furnovskyland",
     "maintainedBy": "Spravuje"
   },
+  "bot": {
+    "votes": "Prebiehajúce a nadchádzajúce hlasovania",
+    "law": "Vyhľadať zákon prijatý hlasovaním",
+    "query": "Časť názvu zákona",
+    "noVotes": "Momentálne neprebieha ani nie je naplánované žiadne hlasovanie.",
+    "noLaw": "Pre „{query}“ sa nenašiel žiadny zákon. Všetky zákony:",
+    "failed": "Nepodarilo sa. Skús to o chvíľu znova."
+  },
   "vote": {
     "pageTitle": "Hlasovania",
     "pageSubtitle": "Voľby a hlasovania o zákonoch vo Furnovskylande",
@@ -672,6 +721,8 @@
     "secret": "Hlasovanie je tajné: zverejňujú sa len súčty.",
     "results": "Výsledky",
     "resultsHidden": "Výsledky sa zobrazia po skončení hlasovania.",
+    "cancelledNote": "Toto hlasovanie bolo zrušené. Už odovzdané voľby boli vymazané.",
+    "turnout": "Účasť: {n} z {total} ({percent})",
     "resultsRestricted": "Výsledky tohto hlasovania sú obmedzené a na webe ich vidia iba oprávnení členovia.",
     "ballots": {
       "one": "{n} hlas",
@@ -702,6 +753,9 @@
     "quorum": "Kvórum: {ballots}",
     "announce": {
       "opened": "🗳️ Nové hlasovanie: {title}",
+      "reminder": "⏰ Posledný deň hlasovania: {title}",
+      "cancelled": "🚫 Zrušené: {title}",
+      "gazette": "📜 Nový zákon: {title}",
       "result": "📊 Výsledok: {title}",
       "vetoed": "⛔ Vetované: {title}",
       "final": "✅ Konečné: {title}"
@@ -719,14 +773,6 @@
       "elections": "Voľby a referendá",
       "campaigns": "Volebné plagáty",
       "roles": "Kto čo môže"
-    },
-    "live": {
-      "badgePublic": "Verejný priebežný stav",
-      "badgeAdmin": "Živý náhľad kancelárie (len pre adminov)",
-      "leading": "Priebežne na čele: {names}",
-      "level": "Zatiaľ nerozhodne: {names}",
-      "none": "Zatiaľ žiadne hlasy",
-      "quorum": "Kvórum zatiaľ nie je dosiahnuté"
     },
     "errors": {
       "empty": "Pred hlasovaním vyber niektorú možnosť.",
@@ -763,7 +809,7 @@
       "closesAt": "Koniec",
       "majority": "Potrebná väčšina",
       "quorum": "Minimálny počet hlasov (prázdne = žiadny)",
-      "vetoHours": "Lehota na cisárske veto v hodinách (0 = žiadna)",
+      "vetoHours": "Lehota na cisárske veto v hodinách (0 = žiadna a hlasovanie sa nezverejní ako zákon)",
       "channel": "Discord kanál pre oznámenia",
       "channelDefault": "Predvolený webhook (DISCORD_WEBHOOK_URL)",
       "seats": "Mandáty rozdeľované metódou D'Hondt (0 = žiadne, 15 = parlament)",
@@ -896,16 +942,6 @@
         "short": "Verejné po skončení",
         "description": "Počas hlasovania nikto nevidí stav. Po skončení sa zverejní koláčový graf a graf mandátov D'Hondt."
       },
-      "live_public": {
-        "label": "Verejný priebežný stav počas hlasovania aj po ňom",
-        "short": "Verejné priebežné výsledky",
-        "description": "Počas hlasovania môže ktokoľvek vidieť priebežný stav, percentá a predpokladané mandáty."
-      },
-      "live_admin_only": {
-        "label": "Cisár a admini ho vidia naživo, po skončení verejné",
-        "short": "Admini vidia naživo, potom verejné",
-        "description": "Cisár a Votum Admini môžu sledovať stav počas hlasovania. Všetci ostatní uvidia výsledky po skončení."
-      },
       "eligible_only": {
         "label": "Iba oprávnení voliči a admini",
         "short": "Len pre oprávnených voličov a adminov",
@@ -1021,7 +1057,7 @@
           "Vytvárať, upravovať, plánovať, rušiť a odstraňovať akékoľvek voľby či referendum",
           "Vetovať schválený zákon (Sanctio Regia) počas lehoty na veto po hlasovaní",
           "Prideľovať a meniť všetkých 15 mandátov v grafe parlamentu a zoznam vlády",
-          "Vidieť každý priebežný stav, každé obmedzené hlasovanie a upozornenia na hlasujúcich"
+          "Vidieť výsledky každého obmedzeného hlasovania a upozornenia na hlasujúcich"
         ]
       },
       "admins": {
@@ -1081,17 +1117,17 @@
       "referendum": {
         "type": "Celoštátne referendum (čl. 9)",
         "rule": "Áno / Nie / Zdržiavam sa; platné iba s kvórom (>50 % cieľovej hranice)",
-        "visibility": "Počas hlasovania skryté (alebo podľa nastavenia verejné naživo); po skončení verejné"
+        "visibility": "Počas hlasovania skryté; po skončení verejné"
       },
       "bill": {
         "type": "Bežný návrh zákona (čl. 5)",
         "rule": "Jednoduchá väčšina (>50 % prítomných, kvórum ≥ 8 poslancov), potom 120-hodinová lehota Sanctio Regia",
-        "visibility": "Cisár a admini vidia naživo; po skončení verejné v #federal-gazette"
+        "visibility": "Počas hlasovania skryté; po skončení verejné v #federal-gazette"
       },
       "cardinal": {
         "type": "Kardinálny zákon alebo zmena Ústavy (čl. S, čl. 5 ods. 4)",
         "rule": "Dvojtretinová väčšina (≥2/3 poslancov), potom cisársky súhlas v #throne-hall",
-        "visibility": "Cisár a admini vidia naživo; po vyhlásení verejné"
+        "visibility": "Počas hlasovania skryté; po vyhlásení verejné"
       },
       "mayor": {
         "type": "Voľba starostu (čl. 32)",

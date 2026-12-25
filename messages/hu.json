@@ -5,7 +5,7 @@
     "history": "Történelem",
     "politics": "Politika",
     "culture": "Kultúra",
-    "other": "Egyéb",
+    "other": "Dokumentumok",
     "language": "Nyelv",
     "votes": "Szavazások",
     "login": "Belépés",
@@ -16,7 +16,38 @@
     "skip": "Ugrás a tartalomra",
     "main": "Főmenü",
     "close": "Bezárás",
-    "closeMenu": "Menü bezárása"
+    "closeMenu": "Menü bezárása",
+    "sectionsOf": "{page}: szakaszok",
+    "sections": {
+      "structure": "Államszerkezet",
+      "assembly": "Országgyűlés",
+      "government": "Kormány",
+      "lawmaking": "Törvényhozás",
+      "lawRegister": "Hatályos törvények",
+      "courts": "Bíróságok",
+      "parties": "Pártok",
+      "foreign": "Külkapcsolatok",
+      "campaigns": "Kampányok",
+      "roles": "Ki mit tehet",
+      "symbols": "Állami jelképek",
+      "foundation": "Államalapítás (2018)",
+      "expansion": "A Nemzetszövetség felemelkedése (2018–2021)",
+      "reform": "Reformok (2022–2026)",
+      "geography": "Földrajz és régiók",
+      "districts": "Közigazgatás és nemesség",
+      "server": "A szerver állapota",
+      "settlements": "Települések és polgármesterek",
+      "buildings": "Nagy építkezések",
+      "gallery": "Galéria",
+      "holidays": "Nemzeti ünnepek",
+      "institutions": "Sajtó, sport és kultúra",
+      "calendar": "Naptár",
+      "laws": "Jogszabálytár",
+      "maps": "Térképek és jelképek",
+      "channels": "Discord-csatornák",
+      "guides": "Útmutatók",
+      "faq": "Kérdések és csatlakozás"
+    }
   },
   "hero": {
     "welcome": "Furnovskyföld Nemzetszövetségének Birodalma",
@@ -127,6 +158,14 @@
       "title": "A Legfelsőbb Bíróság",
       "content": "A 2026-os Alkotmány 22–27. cikkei alapján a Legfelsőbb Bíróság Furnovskyföld igazságszolgáltatásának és alkotmányvédelmének egységes legfőbb szerve. Három független, pártonkívüli hivatásos tagból áll: a Legfelsőbb Bíróság elnökéből (akit a Császár javaslatára az Országgyűlés választ kétharmados többséggel 6 hónapra) és két, az Országgyűlés által kinevezett bíróból. A Legfelsőbb Bíróság vizsgálja a törvények és polgármesteri rendeletek alkotmányosságát, dönt büntető-, magánjogi és közigazgatási ügyekben, elbírálja a Honvédség határbeléptetési elutasítása elleni jogorvoslatokat, valamint lefolytatja a száműzetési (Ostracization) eljárásokat."
     },
+    "laws": {
+      "title": "Szavazással elfogadott törvények",
+      "subtitle": "Azok a törvények, amelyeket a Császár nem vétózott meg. Az új törvény a vétóidő leteltével kerül ide.",
+      "none": "Még nem fogadtak el törvényt szavazással.",
+      "law": "Törvény",
+      "inForce": "Hatályos",
+      "votes": "Szavazatok"
+    },
     "current_gov": {
       "title": "Jelenlegi kormány (XIV. Szövetségi Kormány)",
       "table": {
@@ -169,7 +208,9 @@
       }
     },
     "roles": {
+      "pm": "Miniszterelnök",
       "acting_pm": "Megbízott miniszterelnök",
+      "state_secretary": "Államtitkár",
       "pm_on_leave": "Miniszterelnök (átmenetileg távol)",
       "deputy_pm": "Miniszterelnök-helyettes",
       "minister": "Miniszter",
@@ -639,6 +680,14 @@
     "copyright": "Furnovskyland Nemzetszövetségének Birodalma",
     "maintainedBy": "Karbantartja:"
   },
+  "bot": {
+    "votes": "Folyamatban lévő és közelgő szavazások",
+    "law": "Szavazással elfogadott törvény keresése",
+    "query": "A törvény címének egy része",
+    "noVotes": "Jelenleg nincs folyamatban lévő vagy kitűzött szavazás.",
+    "noLaw": "Nincs találat erre: „{query}”. Az összes törvény:",
+    "failed": "Ez most nem sikerült. Próbáld újra egy kicsit később."
+  },
   "vote": {
     "pageTitle": "Szavazások",
     "pageSubtitle": "Furnovskyland választásai és törvényszavazásai",
@@ -672,6 +721,8 @@
     "secret": "A szavazás titkos: csak az összesítés nyilvános.",
     "results": "Eredmény",
     "resultsHidden": "Az eredmény a zárás után látható.",
+    "cancelledNote": "Ezt a szavazást visszavonták. A már leadott választásokat töröltük.",
+    "turnout": "Részvétel: {n} / {total} ({percent})",
     "resultsRestricted": "A szavazás eredménye korlátozott: csak a jogosult tagok láthatják a weboldalon.",
     "ballots": {
       "one": "{n} szavazat",
@@ -702,6 +753,9 @@
     "quorum": "Határozatképesség: {ballots}",
     "announce": {
       "opened": "🗳️ Új szavazás: {title}",
+      "reminder": "⏰ Utolsó nap a szavazásra: {title}",
+      "cancelled": "🚫 Visszavonva: {title}",
+      "gazette": "📜 Új törvény: {title}",
       "result": "📊 Eredmény: {title}",
       "vetoed": "⛔ Megvétózva: {title}",
       "final": "✅ Végleges: {title}"
@@ -719,14 +773,6 @@
       "elections": "Választások és népszavazások",
       "campaigns": "Kampányplakátok",
       "roles": "Ki mit tehet"
-    },
-    "live": {
-      "badgePublic": "Nyilvános élő állás",
-      "badgeAdmin": "Kancelláriai élő előnézet (csak adminoknak)",
-      "leading": "Jelenleg vezet: {names}",
-      "level": "Jelenleg egyenlő az állás: {names}",
-      "none": "Még nincs szavazat",
-      "quorum": "A határozatképesség még nincs meg"
     },
     "errors": {
       "empty": "Szavazás előtt válassz egy lehetőséget.",
@@ -763,7 +809,7 @@
       "closesAt": "Zárás",
       "majority": "Szükséges többség",
       "quorum": "Minimum szavazatszám (üresen: nincs)",
-      "vetoHours": "Császári vétóidő órában (0 = nincs)",
+      "vetoHours": "Császári vétóidő órában (0 = nincs, és a szavazás nem jelenik meg törvényként)",
       "channel": "Discord-csatorna a közleményekhez",
       "channelDefault": "Alapértelmezett webhook (DISCORD_WEBHOOK_URL)",
       "seats": "D'Hondt-módszerrel kiosztott mandátumok (0 = nincs, 15 = Országgyűlés)",
@@ -896,16 +942,6 @@
         "short": "A zárás után nyilvános",
         "description": "A szavazás alatt senki sem látja az állást. A zárás után a kördiagram és a D'Hondt-mandátumábra nyilvánossá válik."
       },
-      "live_public": {
-        "label": "Nyilvános élő állás a szavazás alatt és után",
-        "short": "Nyilvános élő eredmény",
-        "description": "A szavazás alatt bárki láthatja az aktuális állást, a százalékokat és a várható mandátumokat."
-      },
-      "live_admin_only": {
-        "label": "A Császár és az adminok élőben látják, a zárás után nyilvános",
-        "short": "Az adminok élőben látják, a zárás után nyilvános",
-        "description": "A Császár és a Votum Adminok a szavazás alatt is követhetik az állást. Mindenki más a zárás után látja az eredményt."
-      },
       "eligible_only": {
         "label": "Csak a szavazásra jogosultak és az adminok",
         "short": "Csak jogosultaknak és adminoknak",
@@ -1021,7 +1057,7 @@
           "Bármely választást vagy népszavazást létrehozhatja, szerkesztheti, ütemezheti, visszavonhatja és törölheti",
           "Az elfogadott törvényt a szavazás utáni vétóidőben megvétózhatja (Sanctio Regia)",
           "Kioszthatja és módosíthatja a parlamenti ábra mind a 15 mandátumát és a kormány névsorát",
-          "Látja az összes élő állást, a korlátozott szavazásokat és a szavazókra vonatkozó figyelmeztetéseket"
+          "Látja a korlátozott szavazások eredményét és a szavazókra vonatkozó figyelmeztetéseket"
         ]
       },
       "admins": {
@@ -1081,17 +1117,17 @@
       "referendum": {
         "type": "Országos népszavazás (9. cikk)",
         "rule": "Igen / Nem / Tartózkodom; csak határozatképesség esetén érvényes (a célküszöb több mint 50%-a)",
-        "visibility": "A szavazás alatt rejtett (vagy beállítástól függően élőben nyilvános); a zárás után nyilvános"
+        "visibility": "A szavazás alatt rejtett; a zárás után nyilvános"
       },
       "bill": {
         "type": "Egyszerű törvényjavaslat (5. cikk)",
         "rule": "Egyszerű többség (a jelenlévők >50%-a, határozatképesség ≥ 8 képviselő), majd 120 órás Sanctio Regia időszak",
-        "visibility": "A Császár és az adminok élőben látják; a zárás után a #federal-gazette csatornában nyilvános"
+        "visibility": "A szavazás alatt rejtett; a zárás után a #federal-gazette csatornában nyilvános"
       },
       "cardinal": {
         "type": "Sarkalatos törvény vagy alkotmánymódosítás (S) cikk, 5. cikk (4) bek.)",
         "rule": "Kétharmados többség (a képviselők ≥2/3-a), majd császári jóváhagyás a #throne-hall csatornában",
-        "visibility": "A Császár és az adminok élőben látják; a kihirdetés után nyilvános"
+        "visibility": "A szavazás alatt rejtett; a kihirdetés után nyilvános"
       },
       "mayor": {
         "type": "Polgármester-választás (32. cikk)",

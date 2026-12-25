@@ -345,10 +345,10 @@ export const politicalParties: Record<Locale, PoliticalParty[]> = {
 };
 
 export interface NationPortalCopy {
-  chancelleryBadge: string;
   factSheetTitle: string;
   factSheetSubtitle: string;
-  facts: { label: string; value: string; detail: string }[];
+  /** `{name}` is the current holder of `office`; `name` is shown while Discord can't be reached. */
+  facts: { label: string; value: string; detail: string; office?: "pm" | "speaker" | "chiefJustice"; name?: string }[];
   whyJoinTitle: string;
   whyJoinSubtitle: string;
   whyJoinCards: {
@@ -421,16 +421,15 @@ export interface NationPortalCopy {
 
 export const nationPortal: Record<Locale, NationPortalCopy> = {
   en: {
-    chancelleryBadge: "State Portal of the Commonwealth",
     factSheetTitle: "National Fact Sheet of the Commonwealth",
     factSheetSubtitle: "Basic facts under the Constitution of October 24, 2026",
     facts: [
       { label: "Official State Name", value: "Empire of Furnovskyland's Commonwealth", detail: "Founded Oct 31, 2018 · Commonwealth since Apr 15, 2021" },
       { label: "Constitutional Order", value: "Democratic Parliamentary Monarchy", detail: "Constitution in force since Oct 24, 2026" },
       { label: "Head of State", value: "H.M. Emperor Furnovsky I", detail: "Commander-in-Chief & Chair of the Server Council" },
-      { label: "Head of Government", value: "Acting Prime Minister Azurkapro (@azurkapro)", detail: "XIV. Federal Government (AfF Majority)" },
-      { label: "Legislature", value: "15-Seat National Assembly", detail: "Unicameral · D'Hondt Proportional · Speaker Levi444" },
-      { label: "Judiciary", value: "Supreme Court of the Commonwealth", detail: "Chief Justice Mig (@migaspincasterwill)" },
+      { label: "Head of Government", value: "{name}", detail: "XIV. Federal Government (AfF Majority)", office: "pm", name: "Acting Prime Minister Azurkapro (@azurkapro)" },
+      { label: "Legislature", value: "15-Seat National Assembly", detail: "Unicameral · D'Hondt Proportional · Speaker {name}", office: "speaker", name: "Levi444" },
+      { label: "Judiciary", value: "Supreme Court of the Commonwealth", detail: "Chief Justice {name}", office: "chiefJustice", name: "Mig (@migaspincasterwill)" },
       { label: "Capital & Territory", value: "Furn-Hauptstadt · 546,861 km²", detail: "36 districts in 4 territories" },
       { label: "Population & Currency", value: "54.1M (RP) · 250+ Discord Citizens", detail: "Furn-Brule (Fß) · Central Bank of Furnovskyland" },
       { label: "Official Languages", value: "Hungarian, English, Slovak, German", detail: "Protected under Article H of the Constitution" },
@@ -654,16 +653,15 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
     },
   },
   hu: {
-    chancelleryBadge: "A Nemzetszövetség állami portálja",
     factSheetTitle: "A Nemzetközösség névjegye",
     factSheetSubtitle: "Alapadatok a 2026. október 24-i Alaptörvény szerint",
     facts: [
       { label: "Hivatalos államnév", value: "Furnovskyföld Nemzetszövetségének Birodalma", detail: "Alapítva: 2018. okt. 31. · Nemzetszövetség: 2021. ápr. 15." },
       { label: "Államforma", value: "Demokratikus parlamentáris monarchia", detail: "Hatályos Alkotmány: 2026. október 24." },
       { label: "Államfő", value: "Őfelsége I. Furnovsky Császár", detail: "Főparancsnok és a Szerver Tanács elnöke" },
-      { label: "Kormányfő", value: "Azurkapro megbízott miniszterelnök (@azurkapro)", detail: "XIV. Szövetségi Kormány (AfF kormánytöbbség)" },
-      { label: "Törvényhozás", value: "15 fős egykamarás Országgyűlés", detail: "D'Hondt arányos listás rendszer · Házelnök: Levi444" },
-      { label: "Igazságszolgáltatás", value: "A Nemzetszövetség Legfelsőbb Bírósága", detail: "Főbíró: Mig (@migaspincasterwill)" },
+      { label: "Kormányfő", value: "{name}", detail: "XIV. Szövetségi Kormány (AfF kormánytöbbség)", office: "pm", name: "Azurkapro megbízott miniszterelnök (@azurkapro)" },
+      { label: "Törvényhozás", value: "15 fős egykamarás Országgyűlés", detail: "D'Hondt arányos listás rendszer · Házelnök: {name}", office: "speaker", name: "Levi444" },
+      { label: "Igazságszolgáltatás", value: "A Nemzetszövetség Legfelsőbb Bírósága", detail: "Főbíró: {name}", office: "chiefJustice", name: "Mig (@migaspincasterwill)" },
       { label: "Főváros és terület", value: "Furn-Hauptstadt · 546 861 km²", detail: "36 kerület 4 nemzetszövetségi tartományban" },
       { label: "Népesség és valuta", value: "54,1 millió (RP) · 250+ Discord-polgár", detail: "Furn-Brule (Fß) · Furnovskyföldi Központi Bank" },
       { label: "Hivatalos nyelvek", value: "Magyar, angol, szlovák, német", detail: "Az Alkotmány H) cikke védi őket" },
@@ -887,16 +885,15 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
     },
   },
   de: {
-    chancelleryBadge: "Staatsportal des Commonwealth",
     factSheetTitle: "Staatsprofil des Commonwealth Furnovskyland",
     factSheetSubtitle: "Eckdaten nach dem Grundgesetz vom 24. Oktober 2026",
     facts: [
       { label: "Offizieller Staatsname", value: "Commonwealth-Kaiserreich Furnovskyland", detail: "Gegründet am 31. Okt. 2018 · Commonwealth seit 15. Apr. 2021" },
       { label: "Staatsform", value: "Demokratische parlamentarische Monarchie", detail: "Verfassung in Kraft seit 24. Oktober 2026" },
       { label: "Staatsoberhaupt", value: "S.M. Kaiser Furnovsky I.", detail: "Oberbefehlshaber & Vorsitzender des Serverrats" },
-      { label: "Regierungschef", value: "Kommissarischer Premierminister Azurkapro (@azurkapro)", detail: "XIV. Bundesregierung (AfF-Mehrheit)" },
-      { label: "Legislative", value: "15-köpfige Nationalversammlung", detail: "Einkammerparlament · D'Hondt-Verfahren · Sprecher Levi444" },
-      { label: "Judikative", value: "Oberster Gerichtshof des Commonwealth", detail: "Oberster Richter Mig (@migaspincasterwill)" },
+      { label: "Regierungschef", value: "{name}", detail: "XIV. Bundesregierung (AfF-Mehrheit)", office: "pm", name: "Kommissarischer Premierminister Azurkapro (@azurkapro)" },
+      { label: "Legislative", value: "15-köpfige Nationalversammlung", detail: "Einkammerparlament · D'Hondt-Verfahren · Sprecher {name}", office: "speaker", name: "Levi444" },
+      { label: "Judikative", value: "Oberster Gerichtshof des Commonwealth", detail: "Oberster Richter {name}", office: "chiefJustice", name: "Mig (@migaspincasterwill)" },
       { label: "Hauptstadt & Fläche", value: "Furn-Hauptstadt · 546.861 km²", detail: "36 Bezirke in 4 Commonwealth-Territorien" },
       { label: "Bevölkerung & Währung", value: "54,1 Mio. (RP) · 250+ Discord-Bürger", detail: "Furn-Brule (Fß) · Zentralbank von Furnovskyland" },
       { label: "Amtssprachen", value: "Ungarisch, Englisch, Slowakisch, Deutsch", detail: "Geschützt nach Artikel H der Verfassung" },
@@ -1120,16 +1117,15 @@ export const nationPortal: Record<Locale, NationPortalCopy> = {
     },
   },
   sk: {
-    chancelleryBadge: "Štátny portál Spoločenstva",
     factSheetTitle: "Štátny profil Spoločenstva Furnovskyland",
     factSheetSubtitle: "Základné údaje podľa Ústavy z 24. októbra 2026",
     facts: [
       { label: "Oficiálny názov štátu", value: "Cisárstvo Spoločenstva Furnovskyland", detail: "Založené 31. okt. 2018 · Spoločenstvo od 15. apr. 2021" },
       { label: "Štátne zriadenie", value: "Demokratická parlamentná monarchia", detail: "Ústava účinná od 24. októbra 2026" },
       { label: "Hlava štátu", value: "J.V. cisár Furnovsky I.", detail: "Hlavný veliteľ a predseda Serverovej rady" },
-      { label: "Predseda vlády", value: "Zastupujúci premiér Azurkapro (@azurkapro)", detail: "XIV. federálna vláda (väčšina AfF)" },
-      { label: "Zákonodarný zbor", value: "15-členné Národné zhromaždenie", detail: "Jednokomorový parlament · D'Hondtov systém · Predseda Levi444" },
-      { label: "Súdnictvo", value: "Najvyšší súd Spoločenstva", detail: "Hlavný sudca Mig (@migaspincasterwill)" },
+      { label: "Predseda vlády", value: "{name}", detail: "XIV. federálna vláda (väčšina AfF)", office: "pm", name: "Zastupujúci premiér Azurkapro (@azurkapro)" },
+      { label: "Zákonodarný zbor", value: "15-členné Národné zhromaždenie", detail: "Jednokomorový parlament · D'Hondtov systém · Predseda {name}", office: "speaker", name: "Levi444" },
+      { label: "Súdnictvo", value: "Najvyšší súd Spoločenstva", detail: "Hlavný sudca {name}", office: "chiefJustice", name: "Mig (@migaspincasterwill)" },
       { label: "Hlavné mesto a rozloha", value: "Furn-Hauptstadt · 546 861 km²", detail: "36 okresov v 4 teritóriách Spoločenstva" },
       { label: "Obyvateľstvo a mena", value: "54,1 mil. (RP) · 250+ Discord občanov", detail: "Furn-Brule (Fß) · Centrálna banka Furnovskylandu" },
       { label: "Úradné jazyky", value: "Maďarčina, angličtina, slovenčina, nemčina", detail: "Chránené podľa článku H Ústavy" },

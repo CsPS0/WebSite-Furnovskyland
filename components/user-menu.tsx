@@ -12,18 +12,18 @@ export async function UserMenu() {
 
   if (!user) {
     return (
-      <LoginLink className="btn-primary px-3 py-2 text-sm">
+      <LoginLink className="btn ml-1 border border-white/40 px-4 py-2 text-sm text-white hover:border-white hover:bg-white hover:text-primary-dark max-md:ml-0">
         <DiscordIcon className="size-4" />
-        <span className="max-sm:sr-only">{t.nav.login}</span>
+        {t.nav.login}
       </LoginLink>
     );
   }
 
   const admin = isAdmin(await getMember(user.id).catch(() => null));
   return (
-    <div className="flex items-center gap-1 sm:gap-2">
+    <div className="flex items-center gap-1">
       {admin && (
-        <Link href={`/${locale}/admin/`} title={t.nav.admin} className="p-2 text-heading hover:text-secondary">
+        <Link href={`/${locale}/admin/`} title={t.nav.admin} className="flex size-11 cursor-pointer items-center justify-center rounded-lg text-white hover:bg-white/10 hover:text-white">
           <Shield className="size-5" />
           <span className="sr-only">{t.nav.admin}</span>
         </Link>
@@ -31,7 +31,7 @@ export async function UserMenu() {
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny Discord avatar, not worth image optimization */}
       <img src={avatarUrl(user.id, user.avatar)} alt={user.name} title={user.name} className="size-8 rounded-full" />
       <form action={logout}>
-        <button title={t.nav.logout} className="p-2 text-heading hover:text-secondary">
+        <button title={t.nav.logout} className="flex size-11 cursor-pointer items-center justify-center rounded-lg text-white hover:bg-white/10 hover:text-white">
           <LogOut className="size-5" />
           <span className="sr-only">{t.nav.logout}</span>
         </button>

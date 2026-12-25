@@ -1,14 +1,16 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { ExternalLink, Globe, Landmark, Scale, ShieldCheck, Users } from "lucide-react";
+import { LawRegister } from "@/components/law-register";
 import { ParliamentChamber } from "@/components/parliament-chamber";
 import { Rich } from "@/components/rich";
 import { RolePrivilegesTable } from "@/components/role-privileges";
-import { government, senate } from "@/data/government";
+import { senate } from "@/data/government";
 import { nationPortal, politicalParties } from "@/data/nation";
 import { canManageParliament, getMember } from "@/lib/discord";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
+import { getOffices } from "@/lib/offices";
 import { listParliamentSeats } from "@/lib/parliament";
 import { getSessionUser } from "@/lib/session";
 
@@ -42,6 +44,7 @@ export default async function PoliticsPage() {
   const affairs = t.senate.affairs;
   const extras = nationPortal[locale].politicsExtras;
   const parties = politicalParties[locale];
+  const { government, speaker } = await getOffices();
 
   return (
     <section className="section">
@@ -51,7 +54,7 @@ export default async function PoliticsPage() {
           <p className="section-subtitle">{t.pageSubtitle}</p>
         </div>
 
-        <article className="card reveal">
+        <article id="structure" className="card reveal">
           <h2 className="mb-3 text-2xl">{t.state_structure.title}</h2>
           <Rich html={t.state_structure.content} className="leading-relaxed" />
           <div className="mt-6 grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
@@ -79,7 +82,7 @@ export default async function PoliticsPage() {
           </div>
         </article>
 
-        <article className="space-y-4">
+        <article id="assembly" className="space-y-4">
           <div>
             <p className="eyebrow">{dict.parliament.eyebrow}</p>
             <h2 className="mb-2 text-2xl">{extras.parliamentCompositionTitle}</h2>
@@ -90,7 +93,7 @@ export default async function PoliticsPage() {
           </Suspense>
         </article>
 
-        <article className="card reveal overflow-hidden p-0 sm:p-0">
+        <article id="government" className="card reveal overflow-hidden p-0 sm:p-0">
           <h2 id="gov-table-heading" className="p-6 pb-4 text-2xl sm:px-8">
             {t.current_gov.title}
           </h2>
@@ -108,7 +111,7 @@ export default async function PoliticsPage() {
                   <tr key={row.name}>
                     <td className="font-semibold text-heading">{t.roles[row.role]}</td>
                     <td data-label={t.current_gov.table.name}>{row.name}</td>
-                    <td data-label={t.current_gov.table.responsibilities}>{t.duties[row.duty]}</td>
+                    <td data-label={t.current_gov.table.responsibilities}>{row.duty ? t.duties[row.duty] : "–"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -132,7 +135,7 @@ export default async function PoliticsPage() {
                 {senate.map((row) => (
                   <tr key={row.role}>
                     <td className="font-semibold text-heading">{t.roles[row.role]}</td>
-                    <td>{row.name}</td>
+                    <td>{(row.role === "senator" && speaker) || row.name}</td>
                   </tr>
                 ))}
               </tbody>
@@ -152,7 +155,7 @@ export default async function PoliticsPage() {
             <Rich html={t.senate.p2} className="text-sm leading-relaxed" />
           </article>
 
-          <article className="card reveal flex flex-col justify-between">
+          <article id="lawmaking" className="card reveal flex flex-col justify-between">
             <div>
               <h2 className="mb-3 text-2xl">{lp.title}</h2>
               <Rich html={lp.intro} className="mb-3 text-sm" />
@@ -171,8 +174,18 @@ export default async function PoliticsPage() {
           </article>
         </div>
 
+        <article id="laws" className="card reveal overflow-hidden p-0 sm:p-0">
+          <div className="p-6 pb-4 sm:px-8">
+            <h2 id="laws-heading" className="text-2xl">{t.laws.title}</h2>
+            <p className="mt-1 text-sm text-muted">{t.laws.subtitle}</p>
+          </div>
+          <Suspense fallback={<div className="h-48 animate-pulse" />}>
+            <LawRegister />
+          </Suspense>
+        </article>
+
         <div className="grid gap-8 md:grid-cols-2">
-          <article className="card reveal">
+          <article id="courts" className="card reveal">
             <h2 className="mb-3 text-2xl">{t.supreme_court.title}</h2>
             <Rich html={t.supreme_court.content} className="text-sm leading-relaxed" />
           </article>
@@ -195,7 +208,7 @@ export default async function PoliticsPage() {
           </article>
         </div>
 
-        <article className="card reveal">
+        <article id="parties" className="card reveal">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
@@ -245,7 +258,7 @@ export default async function PoliticsPage() {
           </div>
         </article>
 
-        <article className="card reveal">
+        <article id="foreign" className="card reveal">
           <div className="mb-4 flex items-center gap-2">
             <Globe className="size-6 text-secondary" />
             <h2 className="text-2xl">{t.foreign.title}</h2>

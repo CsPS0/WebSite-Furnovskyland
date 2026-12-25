@@ -6,7 +6,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { LoginNotice } from "@/components/login-notice";
 import { getDictionary, getLocale, locales } from "@/lib/i18n";
-import { siteUrl } from "@/lib/metadata";
+import { siteUrl } from "@/lib/site-url";
 import "../globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });

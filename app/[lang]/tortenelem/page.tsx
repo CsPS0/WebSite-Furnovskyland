@@ -15,7 +15,15 @@ export default async function HistoryPage() {
   const [dict, locale] = [await getDictionary(), await getLocale()];
   const t = dict.history;
   const extras = nationPortal[locale].historyExtras;
-  const sections = ["foundation", "expansion", "modernEra", "geography", "government", "flag"] as const;
+  // The ids differ from the ones on Politics: Next.js can keep the previous page hidden in the document.
+  const sections = [
+    ["foundation", "foundation"],
+    ["expansion", "expansion"],
+    ["reform", "modernEra"],
+    ["geography", "geography"],
+    ["districts", "government"],
+    ["flag", "flag"],
+  ] as const;
 
   return (
     <section className="section">
@@ -23,7 +31,7 @@ export default async function HistoryPage() {
         <h1 className="section-title">{t.pageTitle}</h1>
         <p className="section-subtitle">{t.pageSubtitle}</p>
 
-        <article className="card reveal mx-auto mb-14 max-w-4xl">
+        <article id="symbols" className="card reveal mx-auto mb-14 max-w-4xl">
           <h2 className="mb-6 text-center text-2xl">{extras.heraldryShowcaseTitle}</h2>
           <div className="grid gap-8 md:grid-cols-2">
             <div className="flex flex-col items-center rounded-xl border border-border bg-surface-alt p-6 text-center">
@@ -57,8 +65,8 @@ export default async function HistoryPage() {
         </article>
 
         <div className="timeline">
-          {sections.map((key) => (
-            <article key={key} className="timeline-item reveal">
+          {sections.map(([id, key]) => (
+            <article key={id} id={id} className="timeline-item reveal">
               <h2 className="mb-3 text-2xl">{t.sections[key].title}</h2>
               <Rich html={t.sections[key].content} className="leading-relaxed" />
             </article>

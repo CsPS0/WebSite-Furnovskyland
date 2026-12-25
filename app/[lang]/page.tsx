@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Box, Landmark, Lock, Scale, Shield, Sparkles, Vote } from "lucide-react";
+import { ArrowRight, Box, Landmark, Lock, Scale, Shield, Vote } from "lucide-react";
 import { DiscordIcon } from "@/components/icons";
 import { DiscordOnline, MC_SERVER, MinecraftPlayersNote, MinecraftState, Skeleton } from "@/components/live-status";
 import { Rich } from "@/components/rich";
 import { DISCORD_LINKS, nationPortal } from "@/data/nation";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { fmt, getDictionary, getLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
+import { getOffices } from "@/lib/offices";
 import banner from "@/public/IMG/banner.webp";
 import flag from "@/public/IMG/zaszlo.webp";
 
@@ -18,27 +19,19 @@ export async function generateMetadata() {
 export default async function Home() {
   const [t, locale] = [await getDictionary(), await getLocale()];
   const portal = nationPortal[locale];
+  const { pm, speaker, chiefJustice } = await getOffices();
+  const holder = { pm: pm && `${t.politics.roles[pm.role]}: ${pm.name}`, speaker, chiefJustice };
+  const facts = portal.facts.map((fact) => {
+    const name = (fact.office && holder[fact.office]) || fact.name || "";
+    return { label: fact.label, value: fmt(fact.value, { name }), detail: fmt(fact.detail, { name }) };
+  });
 
   return (
     <>
-      <section className="relative overflow-hidden border-b-2 border-accent/40 bg-linear-135 from-primary-dark via-primary to-[#540d1a] py-20 text-white [--color-focus:var(--color-accent)] sm:py-24">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(197,155,39,0.22),transparent_60%)]" />
-        <div className="page relative z-10">
+      <section className="border-b-2 border-accent bg-primary py-10 text-white [--color-focus:var(--color-accent)] sm:py-14 dark:bg-primary/75">
+        <div className="page">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-            <div className="mb-6 flex items-center gap-4">
-              <Image
-                src={banner}
-                alt={t.hero.coatAlt}
-                width={84}
-                height={84}
-                priority
-                className="rounded-xl border-2 border-accent/70 bg-primary-dark/60 p-1.5 shadow-xl"
-              />
-            </div>
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/50 bg-primary-dark/70 px-4 py-1 text-xs font-semibold tracking-widest text-accent-light uppercase">
-              <Sparkles className="size-3.5" />
-              {portal.chancelleryBadge}
-            </span>
+            <Image src={banner} alt={t.hero.coatAlt} sizes="(min-width: 640px) 272px, 224px" priority className="mb-7 h-auto w-56 sm:w-68" />
             <h1 className="mb-5 text-[min(2.25rem,8.9vw)] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
               {t.hero.welcome}
             </h1>
@@ -140,7 +133,7 @@ export default async function Home() {
           <h2 className="section-title">{portal.factSheetTitle}</h2>
           <p className="section-subtitle">{portal.factSheetSubtitle}</p>
           <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {portal.facts.map((fact) => (
+            {facts.map((fact) => (
               <div
                 key={fact.label}
                 className="reveal flex flex-col justify-between rounded-xl border border-border border-t-2 border-t-accent bg-bg p-5 shadow-xs"

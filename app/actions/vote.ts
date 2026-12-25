@@ -3,11 +3,8 @@
 import { createHmac, randomBytes } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { refresh } from "next/cache";
-import { sql } from "drizzle-orm";
-import { getDb } from "@/db";
-import { ballots } from "@/db/schema";
-import { canLogin, getMember } from "@/lib/discord";
-import { getElection } from "@/lib/elections";
+import { canVoteIn, getMember } from "@/lib/discord";
+import { getElection, saveBallot } from "@/lib/elections";
 import { dictionaryFor } from "@/lib/i18n";
 import { cookieOptions, getSessionUser } from "@/lib/session";
 import { isValidChoice } from "@/lib/tally";
@@ -46,9 +43,7 @@ export async function castVote(_prev: VoteState, form: FormData): Promise<VoteSt
     return { error: t.error };
   }
   if (!member) return { error: t.notMember };
-  if (!canLogin(member) || (election.eligibleRoleIds.length && !member.roles.some((r) => election.eligibleRoleIds.includes(r)))) {
-    return { error: t.notEligible };
-  }
+  if (!canVoteIn(member, election.eligibleRoleIds)) return { error: t.notEligible };
 
   const choice = readChoice(form, election.type);
   if (choice === "duplicateRank") return { error: t.errors.duplicateRank };
@@ -58,26 +53,18 @@ export async function castVote(_prev: VoteState, form: FormData): Promise<VoteSt
   }
 
   const jar = await cookies();
-  let deviceId = jar.get(DEVICE_COOKIE)?.value;
-  if (!deviceId) {
-    deviceId = randomBytes(16).toString("base64url");
-    jar.set(DEVICE_COOKIE, deviceId, { ...cookieOptions, maxAge: 2 * 365 * 24 * 3600 });
-  }
+  const knownDevice = jar.get(DEVICE_COOKIE)?.value;
+  const deviceId = knownDevice || randomBytes(16).toString("base64url");
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
   // Without a secret the IPv4 space could be brute-forced back out of the hash.
   if (!process.env.IP_HASH_SECRET) throw new Error("IP_HASH_SECRET is not set");
   const ipHash = createHmac("sha256", process.env.IP_HASH_SECRET).update(ip).digest("base64url");
 
-  const db = await getDb();
-  await db
-    .insert(ballots)
-    .values({ electionId: election.id, userId: user.id, choice, deviceId, ipHash, memberJoinedAt: member.joinedAt })
-    .onConflictDoUpdate({
-      target: [ballots.electionId, ballots.userId],
-      // A changed vote keeps any admin decision (voided) and the original vote time.
-      set: { choice, deviceId, ipHash, memberJoinedAt: member.joinedAt, updatedAt: sql`now()` },
-    });
+  const saved = await saveBallot({ electionId: election.id, userId: user.id, choice, deviceId, ipHash, memberJoinedAt: member.joinedAt });
+  if (!saved) return { error: t.notOpen };
 
+  // Only after saving: a new cookie reloads the page, and on a closed vote that would remove the form with the message above.
+  if (!knownDevice) jar.set(DEVICE_COOKIE, deviceId, { ...cookieOptions, maxAge: 2 * 365 * 24 * 3600 });
   refresh();
   return { ok: true };
 }

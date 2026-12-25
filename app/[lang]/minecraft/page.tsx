@@ -65,7 +65,7 @@ export default async function MinecraftPage() {
           </div>
         </div>
 
-        <div className="card reveal">
+        <div id="server" className="card reveal">
           <h2 className="mb-6 text-center text-2xl">{t.status.title}</h2>
           <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-lg border border-border bg-surface-alt p-4">
@@ -95,7 +95,7 @@ export default async function MinecraftPage() {
           </dl>
         </div>
 
-        <div>
+        <div id="settlements">
           <h2 className="section-title">{extras.settlementsTitle}</h2>
           <p className="section-subtitle">{extras.settlementsSubtitle}</p>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -129,7 +129,7 @@ export default async function MinecraftPage() {
           </div>
         </div>
 
-        <div>
+        <div id="buildings">
           <h2 className="section-title">{extras.infraTitle}</h2>
           <p className="section-subtitle">{extras.infraSubtitle}</p>
           <div className="grid gap-6 md:grid-cols-2">
@@ -151,7 +151,7 @@ export default async function MinecraftPage() {
           </div>
         </div>
 
-        <div>
+        <div id="gallery">
           <h2 className="section-title">{t.gallery.title}</h2>
           <Gallery
             images={[

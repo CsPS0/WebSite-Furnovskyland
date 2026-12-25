@@ -6,7 +6,7 @@ const OLD_ID = "175928847299117063";
 const idCreatedAt = (date: Date) => String((BigInt(date.getTime()) - 1420070400000n) << 22n);
 
 const now = new Date("2026-10-01T12:00:00Z");
-const base = { deviceId: "d", ipHash: "i", memberJoinedAt: new Date("2025-01-01"), createdAt: now };
+const base = { deviceId: "d", ipHash: "i", earlierDeviceIds: [], earlierIpHashes: [], memberJoinedAt: new Date("2025-01-01"), createdAt: now };
 
 test("snowflake decoding", () => {
   expect(discordCreatedAt(OLD_ID).getUTCFullYear()).toBe(2016);
@@ -22,6 +22,16 @@ test("shared device and connection flag both ballots", () => {
   expect(a.flags).toEqual(["same_device"]);
   expect(b.flags).toEqual(["same_device", "same_ip"]);
   expect(c.flags).toEqual(["same_ip"]);
+});
+
+test("voting again from another device or connection doesn't clear the warning, in either order", () => {
+  const other = { ...base, userId: "175928847299117064", deviceId: "shared", ipHash: "shared-ip" };
+  const movedAway = { ...base, userId: OLD_ID, deviceId: "clean", ipHash: "clean-ip", earlierDeviceIds: ["shared"], earlierIpHashes: ["shared-ip"] };
+  const movedTo = { ...base, userId: OLD_ID, deviceId: "shared", ipHash: "shared-ip", earlierDeviceIds: ["clean"], earlierIpHashes: ["clean-ip"] };
+  for (const voter of [movedAway, movedTo]) {
+    expect(flagBallots([voter, other]).map((b) => b.flags)).toEqual([["same_device", "same_ip"], ["same_device", "same_ip"]]);
+  }
+  expect(flagBallots([movedAway])[0].flags).toEqual([]); // one person with two devices is fine
 });
 
 test("young account and recent server join", () => {

@@ -29,7 +29,9 @@ A real voting system behind an online state. Discord roles decide who may vote, 
 ## Operating Context
 
 - Citizens sign in with Discord. The site checks their membership and roles through a server bot.
-- Votes run on a schedule: scheduled, open, veto window for laws, final. Openings and results are announced in Discord channels.
+- Votes run on a schedule: scheduled, open, veto window for laws, final. Discord channels hear, in English and Hungarian, when a vote opens, a day before it closes, and when it is cancelled, counted, vetoed or final.
+- Who holds a government office comes from the Discord roles; portfolios are kept by hand.
+- Laws passed by vote on the site are listed on the Politics page by themselves and posted in the gazette channel.
 - Discord is the community's home. The site links out to its channels for verification, parties, campaigns, companies and roleplay.
 - Laws and constitutions are Google Docs. The site lists and links them; it does not host the text.
 
@@ -38,7 +40,7 @@ A real voting system behind an online state. Discord roles decide who may vote, 
 - Pages: Home, Politics, Votes, History, Minecraft, Culture, Other (legal archive, maps, FAQ), plus Admin.
 - Languages: English, Hungarian, German and Slovak, with the language in the URL. Every text change needs all four.
 - Light and dark theme. The first visit follows the system setting.
-- Individual ballots are never shown, not even to admins, who see only who voted and when. Results stay hidden while a vote is open unless its settings allow a live count.
+- Individual ballots are never shown, not even to admins, who see only who voted and when. Nobody, admins included, sees how a vote is going while it is open; only the totals appear after it closes, and what each person picked is erased from the database once the vote is counted or cancelled.
 - Old Hungarian page addresses (`/politika/`, `/szavazas/` and so on) must keep working.
 - Terms to keep: Emperor, National Assembly, Federal Government, Sanctio Regia, Federal Gazette, Furn-Brule (Fß).
 

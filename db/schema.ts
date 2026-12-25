@@ -13,7 +13,7 @@ export const users = pgTable("users", {
 
 export const electionTypes = ["law", "single", "multi", "ranked"] as const;
 export const electionStatuses = ["draft", "scheduled", "open", "closed", "veto_window", "final", "vetoed", "cancelled"] as const;
-export const resultsVisibilities = ["after_close", "live_public", "live_admin_only", "eligible_only", "admin_only"] as const;
+export const resultsVisibilities = ["after_close", "eligible_only", "admin_only"] as const;
 export type ElectionType = (typeof electionTypes)[number];
 export type ElectionStatus = (typeof electionStatuses)[number];
 export type ResultsVisibility = (typeof resultsVisibilities)[number];
@@ -36,12 +36,16 @@ export const elections = pgTable("elections", {
   vetoEndsAt: timestamp("veto_ends_at", { withTimezone: true }),
   status: text("status", { enum: electionStatuses }).notNull().default("draft"),
   result: jsonb("result").$type<TallyResult>(),
+  eligibleCount: integer("eligible_count"), // members who could vote when it closed; null if Discord couldn't say
   createdBy: text("created_by").notNull().references(() => users.id),
   createdAt: createdAt(),
   // Set once each Discord post is sent, so a retried job never posts twice.
   announcedOpenAt: timestamp("announced_open_at", { withTimezone: true }),
   announcedResultAt: timestamp("announced_result_at", { withTimezone: true }),
   announcedFinalAt: timestamp("announced_final_at", { withTimezone: true }),
+  announcedReminderAt: timestamp("announced_reminder_at", { withTimezone: true }),
+  announcedCancelledAt: timestamp("announced_cancelled_at", { withTimezone: true }),
+  announcedGazetteAt: timestamp("announced_gazette_at", { withTimezone: true }),
 });
 
 export const options = pgTable("options", {
@@ -57,9 +61,12 @@ export const ballots = pgTable(
     id: serial("id").primaryKey(),
     electionId: integer("election_id").notNull().references(() => elections.id, { onDelete: "cascade" }),
     userId: text("user_id").notNull().references(() => users.id),
-    choice: integer("choice").array().notNull(), // option ids; order matters for ranked votes
+    choice: integer("choice").array().notNull(), // option ids; order matters for ranked votes; emptied when the vote is counted or cancelled
     deviceId: text("device_id").notNull(),
     ipHash: text("ip_hash").notNull(),
+    // What the voter used before changing their vote, so that voting again can't make an alt-account warning disappear.
+    earlierDeviceIds: text("earlier_device_ids").array().notNull().default([]),
+    earlierIpHashes: text("earlier_ip_hashes").array().notNull().default([]),
     memberJoinedAt: timestamp("member_joined_at", { withTimezone: true }),
     voided: boolean("voided").notNull().default(false),
     voidedBy: text("voided_by").references(() => users.id),

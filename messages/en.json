@@ -5,7 +5,7 @@
     "history": "History",
     "politics": "Politics",
     "culture": "Culture",
-    "other": "Other",
+    "other": "Documents",
     "language": "Language",
     "votes": "Votes",
     "login": "Log in",
@@ -16,7 +16,38 @@
     "skip": "Skip to content",
     "main": "Main menu",
     "close": "Close",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "sectionsOf": "{page}: sections",
+    "sections": {
+      "structure": "State structure",
+      "assembly": "National Assembly",
+      "government": "Government",
+      "lawmaking": "How laws are made",
+      "lawRegister": "Laws in force",
+      "courts": "Courts",
+      "parties": "Parties",
+      "foreign": "Foreign relations",
+      "campaigns": "Campaigns",
+      "roles": "Who can do what",
+      "symbols": "State symbols",
+      "foundation": "Founding (2018)",
+      "expansion": "Rise of the Commonwealth (2018–2021)",
+      "reform": "Reform (2022–2026)",
+      "geography": "Geography and regions",
+      "districts": "Districts and nobility",
+      "server": "Server status",
+      "settlements": "Settlements and mayors",
+      "buildings": "Major buildings",
+      "gallery": "Gallery",
+      "holidays": "National holidays",
+      "institutions": "Press, sports and culture",
+      "calendar": "Calendar",
+      "laws": "Legal archive",
+      "maps": "Maps and symbols",
+      "channels": "Discord channels",
+      "guides": "Guides",
+      "faq": "Questions and joining"
+    }
   },
   "hero": {
     "welcome": "Empire of Furnovskyland's Commonwealth",
@@ -127,6 +158,14 @@
       "title": "The Supreme Court",
       "content": "Under Articles 22–27 of the 2026 Constitution, the Supreme Court is both the highest court and the body that protects the Constitution. It has three professional judges, who must be independent, impartial, and non-partisan: the President of the Supreme Court (elected by a two-thirds majority of the National Assembly for a 6-month term on the Emperor's proposal) and two judges appointed by the National Assembly. The Court reviews laws and mayoral decrees for constitutionality, decides criminal, private-law, and administrative cases, hears appeals against border entry refusals by the Furnovskyland Defence Force, and conducts Ostracization proceedings."
     },
+    "laws": {
+      "title": "Laws passed by vote",
+      "subtitle": "Laws the Emperor has not vetoed. A new law is added here as soon as its veto window has ended.",
+      "none": "No law has been passed by vote yet.",
+      "law": "Law",
+      "inForce": "In force since",
+      "votes": "Votes"
+    },
     "current_gov": {
       "title": "Current Government (XIV. Federal Government)",
       "table": {
@@ -169,7 +208,9 @@
       }
     },
     "roles": {
+      "pm": "Prime Minister",
       "acting_pm": "Acting Prime Minister",
+      "state_secretary": "State Secretary",
       "pm_on_leave": "Prime Minister (on leave)",
       "deputy_pm": "Deputy Prime Minister",
       "minister": "Minister",
@@ -639,6 +680,14 @@
     },
     "calendarTitle": "Calendar"
   },
+  "bot": {
+    "votes": "Votes that are open or coming up",
+    "law": "Find a law passed by vote",
+    "query": "Part of the law's title",
+    "noVotes": "No vote is open or planned right now.",
+    "noLaw": "No law found for “{query}”. Every law:",
+    "failed": "This didn't work. Please try again in a moment."
+  },
   "vote": {
     "pageTitle": "Votes",
     "pageSubtitle": "Elections and law votes of Furnovskyland",
@@ -672,6 +721,8 @@
     "secret": "Votes are secret: only the totals are published.",
     "results": "Results",
     "resultsHidden": "Results are shown when the vote closes.",
+    "cancelledNote": "This vote was cancelled. The choices already made have been erased.",
+    "turnout": "Turnout: {n} of {total} ({percent})",
     "resultsRestricted": "The results of this vote are restricted and can only be viewed on the website by eligible members.",
     "ballots": {
       "one": "{n} ballot",
@@ -702,6 +753,9 @@
     "quorum": "Quorum: {ballots}",
     "announce": {
       "opened": "🗳️ New vote: {title}",
+      "reminder": "⏰ Last day to vote: {title}",
+      "cancelled": "🚫 Cancelled: {title}",
+      "gazette": "📜 New law: {title}",
       "result": "📊 Result: {title}",
       "vetoed": "⛔ Vetoed: {title}",
       "final": "✅ Final: {title}"
@@ -719,14 +773,6 @@
       "elections": "Elections and referendums",
       "campaigns": "Campaign posters",
       "roles": "Who can do what"
-    },
-    "live": {
-      "badgePublic": "Live Public Tally",
-      "badgeAdmin": "Chancellery Live Preview (Admin Only)",
-      "leading": "Leading so far: {names}",
-      "level": "Level so far: {names}",
-      "none": "No ballots yet",
-      "quorum": "Quorum not reached yet"
     },
     "errors": {
       "empty": "Choose an option before you vote.",
@@ -763,7 +809,7 @@
       "closesAt": "Closes at",
       "majority": "Majority needed",
       "quorum": "Minimum number of ballots (empty = none)",
-      "vetoHours": "Emperor veto window in hours (0 = none)",
+      "vetoHours": "Emperor veto window in hours (0 = none, and the vote is not published as a law)",
       "channel": "Discord channel for announcements",
       "channelDefault": "Default Webhook (DISCORD_WEBHOOK_URL)",
       "seats": "Seats to share out by D'Hondt (0 for none, 15 for Parliament)",
@@ -896,16 +942,6 @@
         "short": "Public after the vote closes",
         "description": "Nobody sees the count while the vote is open. When it closes, the pie chart and the D'Hondt seat chart become public."
       },
-      "live_public": {
-        "label": "Public live count, during and after the vote",
-        "short": "Live public results",
-        "description": "Anyone can see the running count, percentages and projected seats while the vote is open."
-      },
-      "live_admin_only": {
-        "label": "Emperor and admins see it live, public after the vote closes",
-        "short": "Admins see it live, public after close",
-        "description": "The Emperor and Votum Admins can follow the count while the vote is open. Everyone else sees the results when it closes."
-      },
       "eligible_only": {
         "label": "Only eligible voters and admins",
         "short": "Eligible voters and admins only",
@@ -1021,7 +1057,7 @@
           "Create, edit, schedule, cancel and delete any election or referendum",
           "Veto a passed law (Sanctio Regia) during the veto window after the vote",
           "Assign and change all 15 seats in the parliament chart and the cabinet roster",
-          "See every live count, every restricted vote and the voter warning flags"
+          "See the results of every restricted vote and the voter warning flags"
         ]
       },
       "admins": {
@@ -1081,17 +1117,17 @@
       "referendum": {
         "type": "National referendum (Art. 9)",
         "rule": "Yes / No / Abstain; valid only with a quorum (>50% of the target threshold)",
-        "visibility": "Hidden while open (or public live if so set); public after it closes"
+        "visibility": "Hidden while open; public after it closes"
       },
       "bill": {
         "type": "Ordinary bill (Art. 5)",
         "rule": "Simple majority (>50% of those present, quorum ≥ 8 MPs), then a 120-hour Sanctio Regia window",
-        "visibility": "Emperor and admins see it live; public in #federal-gazette after it closes"
+        "visibility": "Hidden while open; public in #federal-gazette after it closes"
       },
       "cardinal": {
         "type": "Cardinal law or constitutional amendment (Art. S, Art. 5(4))",
         "rule": "Two-thirds majority (≥2/3 of MPs), then imperial assent in #throne-hall",
-        "visibility": "Emperor and admins see it live; public once promulgated"
+        "visibility": "Hidden while open; public once promulgated"
       },
       "mayor": {
         "type": "Mayoral election (Art. 32)",

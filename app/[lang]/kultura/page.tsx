@@ -44,7 +44,7 @@ export default async function CulturePage() {
           <p className="section-subtitle">{t.pageSubtitle}</p>
         </div>
 
-        <article className="card reveal">
+        <article id="holidays" className="card reveal">
           <div className="mb-2 flex items-center gap-2.5 text-secondary">
             <Award className="size-6 shrink-0" />
             <h2 className="text-2xl">{extras.constitutionalTitle}</h2>
@@ -66,7 +66,7 @@ export default async function CulturePage() {
           </div>
         </article>
 
-        <div>
+        <div id="institutions">
           <h2 className="section-title">{extras.institutionsTitle}</h2>
           <p className="section-subtitle">{extras.institutionsSubtitle}</p>
           <div className="grid gap-6 md:grid-cols-3">
@@ -96,7 +96,7 @@ export default async function CulturePage() {
           </div>
         </div>
 
-        <div>
+        <div id="calendar">
           <div className="mb-8 flex items-center justify-center gap-2.5">
             <Calendar className="size-6 text-secondary" />
             <h2 className="text-center font-serif text-2xl font-bold text-heading sm:text-3xl">{t.calendarTitle}</h2>

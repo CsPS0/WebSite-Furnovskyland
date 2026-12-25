@@ -10,16 +10,24 @@ export function discordCreatedAt(userId: string): Date {
   return new Date(Number((BigInt(userId) >> 22n) + DISCORD_EPOCH));
 }
 
-type BallotSignals = { userId: string; deviceId: string; ipHash: string; memberJoinedAt: Date | null; createdAt: Date };
+type BallotSignals = {
+  userId: string;
+  deviceId: string;
+  ipHash: string;
+  earlierDeviceIds: string[];
+  earlierIpHashes: string[];
+  memberJoinedAt: Date | null;
+  createdAt: Date;
+};
 
 export function flagBallots<T extends BallotSignals>(ballots: T[]): (T & { flags: Flag[] })[] {
-  const count = (key: "deviceId" | "ipHash") => {
+  const shared = (signals: (b: T) => string[]) => {
     const users = new Map<string, Set<string>>();
-    for (const b of ballots) users.set(b[key], (users.get(b[key]) ?? new Set()).add(b.userId));
-    return (b: T) => users.get(b[key])!.size > 1;
+    for (const b of ballots) for (const s of signals(b)) users.set(s, (users.get(s) ?? new Set()).add(b.userId));
+    return (b: T) => signals(b).some((s) => users.get(s)!.size > 1);
   };
-  const sharedDevice = count("deviceId");
-  const sharedIp = count("ipHash");
+  const sharedDevice = shared((b) => [b.deviceId, ...b.earlierDeviceIds]);
+  const sharedIp = shared((b) => [b.ipHash, ...b.earlierIpHashes]);
 
   return ballots.map((b) => {
     const flags: Flag[] = [];

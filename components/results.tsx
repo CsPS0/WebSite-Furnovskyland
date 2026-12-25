@@ -266,7 +266,6 @@ export function Results({
   locale,
   seats = 0,
   maxPicks = 1,
-  live = false,
 }: {
   result: TallyResult;
   label: (id: number) => string;
@@ -275,8 +274,6 @@ export function Results({
   seats?: number;
   /** How many options one ballot could pick. Above 1 the shares don't add up to 100%, so there is no pie. */
   maxPicks?: number;
-  /** The vote is still open: nothing has passed or failed yet. */
-  live?: boolean;
 }) {
   const t = dict.vote;
   const ballots = plural(locale, t.ballots, result.total);
@@ -294,8 +291,8 @@ export function Results({
       <div className="space-y-6">
         <CircleGraph slices={slices} total={result.total || decided} ballotsLabel={ballots} t={t.charts} />
         <div className="space-y-4">
-          <Bar label={t.yes} votes={result.counts.yes} total={decided} highlight={!live && result.outcome === "passed"} color="#16a34a" />
-          <Bar label={t.no} votes={result.counts.no} total={decided} highlight={!live && result.outcome === "failed"} color="#dc2626" />
+          <Bar label={t.yes} votes={result.counts.yes} total={decided} highlight={result.outcome === "passed"} color="#16a34a" />
+          <Bar label={t.no} votes={result.counts.no} total={decided} highlight={result.outcome === "failed"} color="#dc2626" />
           <p className="text-sm text-muted">
             {t.abstain}: {result.counts.abstain} · {ballots}
           </p>

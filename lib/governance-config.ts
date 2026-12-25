@@ -80,6 +80,9 @@ export const ROLE_ACCESS_PRESETS = [
   { id: "senate", roleIds: [DISCORD_ROLES.SENATOR, DISCORD_ROLES.SENATE_PRESIDENT] },
 ] as const;
 
+/** Where laws are published once they are final. */
+export const GAZETTE_CHANNEL_ID = "1563296282712481963";
+
 /** Only listed channels: the id goes into a Bot API URL path, so anything else could reach other endpoints. */
 export const isVoteChannelId = (id: string) => DISCORD_VOTE_CHANNELS.some((c) => c.id === id);
 

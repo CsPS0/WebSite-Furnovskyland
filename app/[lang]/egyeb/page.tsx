@@ -57,7 +57,7 @@ export default async function OtherPage() {
           <p className="section-subtitle">{t.pageSubtitle}</p>
         </div>
 
-        <article className="card reveal">
+        <article id="laws" className="card reveal">
           <div className="mb-2 flex items-center gap-2.5">
             <FileText className="size-6 text-secondary" />
             <h2 className="text-2xl">{t.resources.documents.title}</h2>
@@ -73,7 +73,7 @@ export default async function OtherPage() {
           {renderDocList(laws)}
         </article>
 
-        <article className="card reveal">
+        <article id="maps" className="card reveal">
           <div className="mb-2 flex items-center gap-2.5">
             <MapIcon className="size-6 text-secondary" />
             <h2 className="text-2xl">{t.resources.sections.maps}</h2>
@@ -119,7 +119,7 @@ export default async function OtherPage() {
           </div>
         </article>
 
-        <article className="card reveal">
+        <article id="channels" className="card reveal">
           <div className="mb-2 flex items-center gap-2.5">
             <Compass className="size-6 text-secondary" />
             <h2 className="text-2xl">{extras.directoryTitle}</h2>
@@ -151,12 +151,12 @@ export default async function OtherPage() {
           </div>
         </article>
 
-        <article className="card reveal">
+        <article id="guides" className="card reveal">
           <h2 className="mb-3 text-2xl">{t.resources.guides.title}</h2>
           <Rich as="div" html={t.resources.guides.description} className="space-y-3 text-sm leading-relaxed" />
         </article>
 
-        <article className="card reveal">
+        <article id="faq" className="card reveal">
           <div className="mb-4 flex items-center gap-2.5">
             <HelpCircle className="size-6 text-secondary" />
             <h2 className="text-2xl">{t.faq.title}</h2>

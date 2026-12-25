@@ -34,6 +34,8 @@ export async function getVoters(electionId: number) {
       name: users.name,
       deviceId: ballots.deviceId,
       ipHash: ballots.ipHash,
+      earlierDeviceIds: ballots.earlierDeviceIds,
+      earlierIpHashes: ballots.earlierIpHashes,
       memberJoinedAt: ballots.memberJoinedAt,
       createdAt: ballots.createdAt,
       voided: ballots.voided,

@@ -2,10 +2,11 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { CampaignsSection } from "@/components/campaigns-section";
+import { KeepAnchor } from "@/components/keep-anchor";
 import { LocalDate } from "@/components/local-date";
 import { RolePrivilegesTable } from "@/components/role-privileges";
 import { canPublishCampaign, getMember, isAdmin, isEmperor } from "@/lib/discord";
-import { displayStatus, listPublicElections, syncElection } from "@/lib/elections";
+import { displayStatus, listPublicElections, needsSync, syncElection } from "@/lib/elections";
 import { fmt, getDictionary, getLocale, plural } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { listCampaigns } from "@/lib/parliament";
@@ -40,19 +41,21 @@ export default async function VotesPage() {
           </div>
           <Suspense fallback={<VoteListSkeleton />}>
             <VoteList />
+            <KeepAnchor />
           </Suspense>
         </div>
 
-        <div id="campaigns" className="scroll-mt-24 border-t border-border pt-12">
+        <div id="campaigns" className="border-t border-border pt-12">
           <p className="eyebrow text-center">{dict.campaigns.eyebrow}</p>
           <h2 className="section-title">{dict.campaigns.title}</h2>
           <p className="section-subtitle">{dict.campaigns.subtitle}</p>
           <Suspense fallback={<div className="card h-64 animate-pulse" />}>
             <CampaignsBlock />
+            <KeepAnchor />
           </Suspense>
         </div>
 
-        <div id="role-privileges" className="scroll-mt-24 border-t border-border pt-12">
+        <div id="role-privileges" className="border-t border-border pt-12">
           <p className="eyebrow text-center">{dict.permissions.eyebrow}</p>
           <h2 className="section-title">{dict.permissions.title}</h2>
           <p className="section-subtitle">{dict.permissions.subtitle}</p>
@@ -103,7 +106,7 @@ async function VoteList() {
   const t = dict.vote;
   const now = new Date();
   // Catch up any vote whose time has passed before the background job did.
-  await Promise.all(all.filter((e) => displayStatus(e, now) !== e.status).map((e) => syncElection(e.id, now)));
+  await Promise.all(all.filter((e) => needsSync(e, now)).map((e) => syncElection(e.id, now)));
 
   const groups: [string, Election[]][] = [
     [t.open, all.filter((e) => displayStatus(e, now) === "open")],
